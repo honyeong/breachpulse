@@ -144,14 +144,28 @@
     </div>
   </header>
 
-  <!-- ==================== COLLECTING PROGRESS BANNER (WHEN ACTIVE) ==================== -->
+  <!-- ==================== COLLECTING PROGRESS BANNER ==================== -->
   <div id="collectingBanner" class="hidden bg-cyan-500/10 border-b border-cyan-500/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2 text-cyan-200">
         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
         <span id="collectingStepText" class="font-medium">실제 위협 피드 수집 중...</span>
       </div>
-      <span class="font-mono text-[11px] text-cyan-300/80">SQLite DB 자동 동기화</span>
+      <span id="collectingModeTag" class="font-mono text-[11px] text-cyan-300/80">자동 동기화</span>
+    </div>
+  </div>
+
+  <!-- ==================== GITHUB ACTIONS FAILURE ALERT BANNER ==================== -->
+  <div id="actionsErrorBanner" class="hidden bg-rose-500/10 border-b border-rose-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="text-rose-200">
+        <span class="font-bold">GitHub Actions 최근 수집 실패 감지:</span>
+        <span id="actionsErrorDetail">최근 워크플로우 실행이 실패하여 데이터가 갱신되지 않았습니다.</span>
+      </div>
+      <a id="actionsErrorLink" href="#" target="_blank" rel="noopener noreferrer"
+        class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 font-semibold">
+        실패 로그 확인 ↗
+      </a>
     </div>
   </div>
 
@@ -168,26 +182,23 @@
       <div class="space-y-1 max-w-lg mx-auto">
         <h2 class="text-base font-bold text-white">표시할 실제 수집 데이터가 없습니다</h2>
         <p id="emptyStateDesc" class="text-xs text-slate-400 leading-relaxed">
-          더미 데이터 출력이 비활성화되어 있습니다. 아래 버튼으로 실제 위협 피드 수집을 시작하거나,
-          로컬 SQLite 서버를 실행해 DB와 연동해 주세요.
+          더미 데이터 출력이 비활성화되어 있습니다. GitHub Actions에서 첫 수집을 실행하거나,
+          로컬 SQLite 서버를 실행해 데이터를 수집해 주세요.
         </p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
         <button onclick="triggerManualUpdate()"
           class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition-colors">
-          지금 실제 데이터 수집하기
+          데이터 새로고침 / 수집 실행
         </button>
+        <a id="emptyActionsLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="hidden px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold border border-slate-700 transition-colors">
+          GitHub Actions에서 실행하기 ↗
+        </a>
         <button onclick="openSettingsModal()"
           class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
-          DB 서버 실행 가이드 / JSON 불러오기
+          연동 설정 / JSON 불러오기
         </button>
-      </div>
-      <div class="pt-2">
-        <code class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#070b14] border border-slate-800 font-mono text-[11px] text-cyan-300">
-          python breach_pulse_pipeline.py --serve --port 8000 --interval 30
-          <button onclick="copyText('python breach_pulse_pipeline.py --serve --port 8000 --interval 30', '실행 명령어가 복사되었습니다.')"
-            class="text-slate-400 hover:text-white ml-1">복사</button>
-        </code>
       </div>
     </section>
 
@@ -233,7 +244,7 @@
 
         <div class="panel rounded-2xl p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between text-xs text-slate-400">
-            <span>DB 최종 동기화</span>
+            <span>최종 데이터 동기화</span>
             <span id="kpiIntervalBadge" class="font-mono text-[11px] text-emerald-400">30분 주기</span>
           </div>
           <div class="mt-3">
@@ -245,7 +256,6 @@
 
       <!-- 2. CLEAN 2-COLUMN VISUAL SUMMARY (MAP + UNIFIED INSIGHTS) -->
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Left (7 cols): Minimal Vector World Map -->
         <div class="panel rounded-2xl p-5 lg:col-span-7 flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-4">
             <div>
@@ -266,7 +276,6 @@
           </div>
         </div>
 
-        <!-- Right (5 cols): Unified Insight Card (3 Clean Sub-tabs) -->
         <div class="panel rounded-2xl p-5 lg:col-span-5 flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-4">
             <h2 class="text-sm font-bold text-white">핵심 분석</h2>
@@ -296,7 +305,6 @@
             <span id="incidentCountLabel" class="font-mono text-xs text-slate-400">0건</span>
           </div>
 
-          <!-- Compact Filter Toolbar -->
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex-1 sm:flex-none sm:w-56">
               <input id="searchInput" type="text" placeholder="기업명, CVE, 벤더 검색..." oninput="applyFilters()"
@@ -323,10 +331,8 @@
           </div>
         </div>
 
-        <!-- Active Filter Chips (Hidden unless active) -->
         <div id="activeFiltersBar" class="hidden flex-wrap items-center gap-2 text-xs"></div>
 
-        <!-- Desktop Table -->
         <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -343,7 +349,6 @@
           </table>
         </div>
 
-        <!-- Mobile List -->
         <div id="incidentMobileList" class="md:hidden space-y-2.5"></div>
       </section>
     </div>
@@ -398,7 +403,7 @@
   </main>
 
   <!-- ==================== INCIDENT DETAIL DRAWER ==================== -->
-  <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs"></div>
+  <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 hidden bg-black/60"></div>
   <aside id="incidentDrawer"
     class="fixed top-0 right-0 z-50 h-full w-full sm:w-[500px] bg-[#0d1424] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
     <div class="p-5 border-b border-slate-800 flex items-start justify-between gap-3">
@@ -473,8 +478,8 @@
     <div class="bg-[#0d1424] border border-slate-700/80 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-5 border-b border-slate-800 flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-bold text-white">SQLite DB 연동 및 수동 수집 설정</h3>
-          <p class="text-xs text-slate-400 mt-0.5">30분 자동 스케줄링 및 수동 업데이트 실행 상태</p>
+          <h3 class="text-sm font-bold text-white">데이터 연동 및 수동 수집 설정</h3>
+          <p class="text-xs text-slate-400 mt-0.5">GitHub Actions 원격 실행 및 로컬 SQLite 서버 연동</p>
         </div>
         <button onclick="closeModal('settingsModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">✕</button>
       </div>
@@ -487,15 +492,38 @@
             <span id="settingsSourceMode" class="font-mono font-semibold text-cyan-300">-</span>
           </div>
           <div class="flex items-center justify-between">
-            <span class="text-slate-400">다음 자동 수집 예정</span>
-            <span id="settingsNextSync" class="font-mono text-slate-200">-</span>
+            <span class="text-slate-400">감지된 GitHub 저장소</span>
+            <span id="settingsDetectedRepo" class="font-mono text-slate-200">-</span>
           </div>
           <div class="flex items-center justify-between">
-            <span class="text-slate-400">로컬 서버 실행 명령</span>
-            <button onclick="copyText('python breach_pulse_pipeline.py --serve --port 8000 --interval 30', '명령어가 복사되었습니다.')"
-              class="font-mono text-[11px] text-cyan-400 hover:underline">복사하기</button>
+            <span class="text-slate-400">GitHub Actions 최근 상태</span>
+            <span id="settingsActionsStatus" class="font-mono text-slate-200">-</span>
           </div>
-          <pre class="p-2.5 rounded-lg bg-slate-950 font-mono text-[11px] text-slate-300 overflow-x-auto">python breach_pulse_pipeline.py --serve --port 8000 --interval 30</pre>
+        </div>
+
+        <!-- GitHub Actions Dispatch (for GitHub Pages) -->
+        <div class="p-4 rounded-xl bg-[#070b14] border border-cyan-500/25 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">GitHub Pages 원격 수동 수집 설정</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                GitHub Pages는 정적 웹사이트이므로, <strong>정보 수동 업데이트</strong> 버튼으로 파이썬 수집을 바로 돌리려면
+                <code class="text-cyan-300">Actions: Read and write</code> 권한의 Fine-grained PAT를 입력해 주세요.
+              </p>
+            </div>
+          </div>
+          <input id="ghRepoInput" type="text" placeholder="owner/repository (예: honyeong/breachpulse)"
+            class="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white outline-none" />
+          <input id="ghTokenInput" type="password" placeholder="github_pat_... (브라우저 로컬에만 저장됨)"
+            class="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white outline-none" />
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <a id="settingsActionsLink" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer"
+              class="text-[11px] text-cyan-400 hover:underline">토큰 발급 페이지 열기 ↗</a>
+            <div class="flex items-center gap-2">
+              <button onclick="clearGithubToken()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] text-slate-400">초기화</button>
+              <button onclick="saveGithubConfig()" class="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950">저장 후 바로 수집</button>
+            </div>
+          </div>
         </div>
 
         <!-- Recent SQLite Sync Runs -->
@@ -507,8 +535,8 @@
         <!-- Local JSON File Loader -->
         <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 flex items-center justify-between gap-3">
           <div>
-            <div class="font-semibold text-white">JSON 파일 직접 불러오기</div>
-            <p class="text-[11px] text-slate-400 mt-0.5">생성된 data/breach_data.json을 바로 확인할 수 있습니다.</p>
+            <div class="font-semibold text-white">로컬 JSON 파일 직접 불러오기</div>
+            <p class="text-[11px] text-slate-400 mt-0.5">PC에서 생성한 data/breach_data.json을 바로 확인할 수 있습니다.</p>
           </div>
           <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold shrink-0">
             파일 선택
@@ -516,26 +544,21 @@
           </label>
         </div>
 
-        <!-- Optional GitHub Actions Dispatch (for GitHub Pages Static Hosting) -->
-        <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-2.5">
-          <div>
-            <div class="font-semibold text-white">GitHub Pages 수동 실행 연동 (선택)</div>
-            <p class="text-[11px] text-slate-400 mt-0.5">내장 Python 서버 없이 GitHub Pages에서 수동 업데이트 버튼으로 Actions를 실행할 때 사용합니다.</p>
+        <!-- Local Python Server Command -->
+        <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-white">로컬 PC에서 실시간 Python 서버 실행</span>
+            <button onclick="copyText('python breach_pulse_pipeline.py --serve --port 8000 --interval 30', '실행 명령어가 복사되었습니다.')"
+              class="font-mono text-[11px] text-cyan-400 hover:underline">복사하기</button>
           </div>
-          <input id="ghRepoInput" type="text" placeholder="owner/repository (예: myid/breachpulse)"
-            class="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white outline-none" />
-          <input id="ghTokenInput" type="password" placeholder="GitHub Personal Access Token (workflow 권한)"
-            class="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white outline-none" />
-          <div class="flex justify-end">
-            <button onclick="saveGithubConfig()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-300">브라우저에 저장</button>
-          </div>
+          <pre class="p-2.5 rounded-lg bg-slate-950 font-mono text-[11px] text-slate-300 overflow-x-auto">python breach_pulse_pipeline.py --serve --port 8000 --interval 30</pre>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== TOAST ==================== -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl text-xs font-medium text-white"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl text-xs font-medium text-white max-w-md"></div>
 
   <script>
     // =========================================================================
@@ -547,7 +570,9 @@
       news: [],
       meta: null,
       collectorStatus: null,
-      sourceMode: "NONE", // "SERVER_DB" | "STATIC_JSON" | "LOCAL_FILE" | "NONE"
+      ghRepo: null,
+      ghLatestRun: null,
+      sourceMode: "NONE", // "SERVER_DB" | "GITHUB_LIVE" | "STATIC_JSON" | "LOCAL_FILE" | "NONE"
       activeTab: "overview",
       insightTab: "cve",
       scope: "ALL",
@@ -568,17 +593,34 @@
     };
 
     // =========================================================================
-    // 2. INITIALIZATION
+    // 2. INITIALIZATION & GITHUB PAGES AUTO-DETECTION
     // =========================================================================
+    function detectGithubPagesRepo() {
+      const host = (window.location.hostname || "").toLowerCase();
+      if (!host.endsWith(".github.io")) return null;
+      const owner = host.replace(".github.io", "");
+      const segments = (window.location.pathname || "/").split("/").filter(Boolean);
+      const repo = segments[0] || `${owner}.github.io`;
+      return `${owner}/${repo}`;
+    }
+
+    function getActiveGithubRepo() {
+      const saved = (localStorage.getItem("bp_gh_repo") || "").trim();
+      return saved || detectGithubPagesRepo() || "";
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      state.ghRepo = getActiveGithubRepo();
       loadSavedGithubConfig();
       initWorldMap();
       fetchRealData(false);
+      if (state.ghRepo) checkGithubActionsStatus();
 
-      // 5분마다 DB 최신 데이터 백그라운드 동기화 (30분 서버 스케줄 반영)
+      // 5분마다 최신 데이터 자동 동기화
       setInterval(() => {
-        if (state.sourceMode === "SERVER_DB" || state.sourceMode === "STATIC_JSON") {
+        if (state.sourceMode !== "LOCAL_FILE") {
           fetchRealData(false);
+          if (state.ghRepo) checkGithubActionsStatus();
         }
       }, 5 * 60 * 1000);
 
@@ -593,41 +635,63 @@
     });
 
     // =========================================================================
-    // 3. DATA LOADING (SQLite API -> Static JSON Fallback) & MANUAL COLLECT
+    // 3. DATA LOADING (SQLite API -> GitHub Live Commit -> Static JSON)
     // =========================================================================
     async function fetchRealData(showNotice = false) {
-      // 1순위: Python 내장 SQLite DB 서버 API (/api/data)
-      try {
-        const res = await fetch(`/api/data?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const payload = await res.json();
-          if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
-            applyRealPayload(payload, "SERVER_DB");
-            if (showNotice) showToast("SQLite DB에서 최신 실제 데이터를 불러왔습니다.");
-            return true;
+      // 1순위: 로컬 Python SQLite 서버 API (/api/data) — GitHub Pages에서는 건너뜀
+      if (!detectGithubPagesRepo()) {
+        try {
+          const res = await fetch(`/api/data?t=${Date.now()}`, { cache: "no-store" });
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
+              applyRealPayload(payload, "SERVER_DB");
+              if (showNotice) showToast("SQLite DB에서 최신 실제 데이터를 불러왔습니다.");
+              return true;
+            }
           }
-        }
-      } catch (_) {
-        // 정적 배포/프리뷰 환경일 수 있으므로 다음 경로 시도
+        } catch (_) {}
       }
 
-      // 2순위: 정적 배포용 JSON 파일 (./data/breach_data.json)
+      // 2순위: GitHub API로 최신 main 브랜치 커밋에서 캐시 없이 즉시 조회 (GitHub Pages 빌드 지연 우회)
+      const ghRepo = getActiveGithubRepo();
+      if (ghRepo) {
+        try {
+          const headers = { Accept: "application/vnd.github.raw+json" };
+          const token = (localStorage.getItem("bp_gh_token") || "").trim();
+          if (token) headers.Authorization = `Bearer ${token}`;
+
+          const res = await fetch(
+            `https://api.github.com/repos/${ghRepo}/contents/data/breach_data.json?ref=main&t=${Date.now()}`,
+            { headers, cache: "no-store" }
+          );
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
+              applyRealPayload(payload, "GITHUB_LIVE");
+              if (showNotice) showToast("GitHub 저장소 최신 커밋에서 실제 데이터를 불러왔습니다.");
+              return true;
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 3순위: 동일 도메인 정적 JSON 파일 (./data/breach_data.json)
       try {
         const res = await fetch(`./data/breach_data.json?t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const payload = await res.json();
           if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
             applyRealPayload(payload, "STATIC_JSON");
-            if (showNotice) showToast("breach_data.json에서 실제 데이터를 불러왔습니다.");
+            if (showNotice) showToast("data/breach_data.json에서 최신 데이터를 불러왔습니다.");
             return true;
           }
         }
       } catch (_) {}
 
-      // 실제 데이터 소스를 찾지 못한 경우 빈 상태 유지 (더미 데이터 출력 안 함)
       state.sourceMode = "NONE";
       renderEverything();
-      if (showNotice) showToast("연동된 DB 서버 또는 breach_data.json을 찾을 수 없습니다.");
+      if (showNotice) showToast("수집된 data/breach_data.json을 찾을 수 없습니다. GitHub Actions를 먼저 실행해 주세요.");
       return false;
     }
 
@@ -645,30 +709,78 @@
       renderEverything();
 
       if (state.collectorStatus && state.collectorStatus.isRunning) {
-        startStatusPolling();
+        startLocalServerPolling();
+      }
+    }
+
+    // =========================================================================
+    // 4. GITHUB ACTIONS STATUS & MANUAL UPDATE TRIGGER
+    // =========================================================================
+    async function checkGithubActionsStatus() {
+      const ghRepo = getActiveGithubRepo();
+      if (!ghRepo) return null;
+
+      try {
+        const headers = { Accept: "application/vnd.github+json" };
+        const token = (localStorage.getItem("bp_gh_token") || "").trim();
+        if (token) headers.Authorization = `Bearer ${token}`;
+
+        const res = await fetch(
+          `https://api.github.com/repos/${ghRepo}/actions/runs?per_page=1&t=${Date.now()}`,
+          { headers, cache: "no-store" }
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        const latest = (data.workflow_runs || [])[0] || null;
+        state.ghLatestRun = latest;
+        renderActionsAlertBanner();
+        renderSettingsInfo();
+        return latest;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function renderActionsAlertBanner() {
+      const banner = document.getElementById("actionsErrorBanner");
+      const detail = document.getElementById("actionsErrorDetail");
+      const link = document.getElementById("actionsErrorLink");
+      const latest = state.ghLatestRun;
+
+      if (latest && latest.status === "completed" && latest.conclusion === "failure") {
+        detail.textContent = `(${formatShortTime(latest.updated_at)}) 파이썬 수집 워크플로우가 실패했습니다. breach_pulse_pipeline.py 파일과 Actions 권한을 확인해 주세요.`;
+        link.href = latest.html_url;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
       }
     }
 
     async function triggerManualUpdate() {
-      const btn = document.getElementById("manualUpdateBtn");
-      setCollectingUI(true, "수집 요청 전송 중...");
+      setCollectingUI(true, "업데이트 연결 확인 중...", "동기화");
 
-      // 1) 내장 SQLite Python 서버 API 호출
-      try {
-        const res = await fetch("/api/collect", { method: "POST" });
-        if (res.ok) {
-          const result = await res.json();
-          showToast(result.message || "실제 위협 데이터 수집을 시작했습니다.");
-          startStatusPolling();
-          return;
-        }
-      } catch (_) {}
+      // 1) 로컬 Python SQLite 서버가 연결된 경우
+      if (state.sourceMode === "SERVER_DB" || !detectGithubPagesRepo()) {
+        try {
+          const res = await fetch("/api/collect", { method: "POST" });
+          if (res.ok) {
+            const result = await res.json();
+            showToast(result.message || "실제 위협 데이터 수집을 시작했습니다.");
+            startLocalServerPolling();
+            return;
+          }
+        } catch (_) {}
+      }
 
-      // 2) GitHub Pages 정적 환경에서 GitHub Actions 수동 실행 설정이 되어 있는 경우
-      const ghRepo = localStorage.getItem("bp_gh_repo") || "";
-      const ghToken = localStorage.getItem("bp_gh_token") || "";
+      // 2) GitHub Pages 환경: PAT가 있으면 GitHub Actions 원격 즉시 실행 후 완료까지 추적
+      const ghRepo = getActiveGithubRepo();
+      const ghToken = (localStorage.getItem("bp_gh_token") || "").trim();
       if (ghRepo && ghToken) {
         try {
+          const beforeRun = await checkGithubActionsStatus();
+          const beforeId = beforeRun ? beforeRun.id : 0;
+
+          setCollectingUI(true, "GitHub Actions 수집 파이프라인 실행 요청 중...", "GitHub Actions");
           const ghRes = await fetch(
             `https://api.github.com/repos/${ghRepo}/actions/workflows/update_breach_data.yml/dispatches`,
             {
@@ -681,29 +793,46 @@
               body: JSON.stringify({ ref: "main" })
             }
           );
+
           if (ghRes.status === 204 || ghRes.ok) {
+            showToast("GitHub Actions 수집을 시작했습니다. 완료되면 화면이 자동으로 갱신됩니다.");
+            startGithubActionsPolling(ghRepo, beforeId);
+            return;
+          } else {
+            const errJson = await ghRes.json().catch(() => ({}));
             setCollectingUI(false);
-            showToast("GitHub Actions 수집 파이프라인을 실행했습니다. 약 1분 후 자동 반영됩니다.");
+            showToast(`GitHub Actions 실행 실패 (${ghRes.status}): ${errJson.message || "토큰의 Actions 쓰기 권한을 확인해 주세요."}`);
+            openSettingsModal();
             return;
           }
-        } catch (_) {}
+        } catch (_) {
+          setCollectingUI(false);
+          showToast("GitHub API 연결에 실패했습니다.");
+          return;
+        }
       }
 
-      // 3) 정적 JSON 재조회 시도
-      const loaded = await fetchRealData(false);
+      // 3) GitHub Pages 환경이지만 PAT가 아직 없는 경우: 최신 커밋 JSON 강제 새로고침 + 상태 안내
+      setCollectingUI(true, "GitHub 저장소 최신 데이터 확인 중...", "캐시 우회 조회");
+      const [loaded, latestRun] = await Promise.all([
+        fetchRealData(false),
+        checkGithubActionsStatus()
+      ]);
       setCollectingUI(false);
+
       if (loaded) {
-        showToast("최신 data/breach_data.json을 다시 불러왔습니다.");
+        showToast("최신 저장소 데이터를 새로고침했습니다. (즉시 재수집 실행은 ⚙ 설정에서 GitHub 토큰 등록 필요)");
+      } else if (latestRun && latestRun.conclusion === "failure") {
+        showToast("최근 GitHub Actions 실행이 실패해 데이터가 없습니다. 상단 로그를 확인해 주세요.");
       } else {
-        showToast("수동 수집 실행을 위해 Python 서버(--serve)를 실행해 주세요.");
+        showToast("수집 데이터가 아직 없습니다. GitHub Actions를 실행하거나 ⚙ 설정에서 토큰을 등록해 주세요.");
         openSettingsModal();
       }
-      if (btn) btn.disabled = false;
     }
 
-    function startStatusPolling() {
+    function startLocalServerPolling() {
       if (state.pollTimer) clearInterval(state.pollTimer);
-      setCollectingUI(true, "실제 위협 피드 수집 중...");
+      setCollectingUI(true, "실제 위협 피드 수집 중...", "SQLite DB 서버");
 
       state.pollTimer = setInterval(async () => {
         try {
@@ -713,17 +842,13 @@
           state.collectorStatus = status;
 
           if (status.isRunning) {
-            setCollectingUI(true, status.currentStep || "데이터 수집 및 SQLite DB 저장 중...");
+            setCollectingUI(true, status.currentStep || "데이터 수집 및 SQLite DB 저장 중...", "SQLite DB 서버");
           } else {
             clearInterval(state.pollTimer);
             state.pollTimer = null;
             setCollectingUI(false);
             await fetchRealData(false);
-            if (status.lastError) {
-              showToast(`수집 중 오류: ${status.lastError}`);
-            } else {
-              showToast("실제 위협 데이터 수집 및 SQLite DB 업데이트가 완료되었습니다.");
-            }
+            showToast(status.lastError ? `수집 오류: ${status.lastError}` : "실제 위협 데이터 수집 및 DB 갱신이 완료되었습니다.");
           }
         } catch (_) {
           clearInterval(state.pollTimer);
@@ -733,22 +858,62 @@
       }, 1500);
     }
 
-    function setCollectingUI(active, stepText = "") {
+    function startGithubActionsPolling(ghRepo, previousRunId) {
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      let attempts = 0;
+
+      state.pollTimer = setInterval(async () => {
+        attempts += 1;
+        if (attempts > 45) {
+          clearInterval(state.pollTimer);
+          state.pollTimer = null;
+          setCollectingUI(false);
+          await fetchRealData(true);
+          return;
+        }
+
+        const latest = await checkGithubActionsStatus();
+        if (!latest || latest.id === previousRunId) {
+          setCollectingUI(true, `GitHub Actions 작업 큐 대기 중... (${attempts * 4}초)`, "GitHub Actions");
+          return;
+        }
+
+        if (latest.status !== "completed") {
+          setCollectingUI(true, `GitHub Actions 파이썬 수집 실행 중 (${latest.status})...`, "GitHub Actions");
+          return;
+        }
+
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+        setCollectingUI(false);
+
+        if (latest.conclusion === "success") {
+          await fetchRealData(false);
+          showToast("GitHub Actions 수집이 완료되어 최신 데이터로 자동 갱신했습니다!");
+        } else {
+          showToast(`GitHub Actions 실행 실패 (${latest.conclusion}). 상단 로그 버튼을 확인해 주세요.`);
+        }
+      }, 4000);
+    }
+
+    function setCollectingUI(active, stepText = "", modeTag = "") {
       const btn = document.getElementById("manualUpdateBtn");
       const icon = document.getElementById("manualUpdateIcon");
       const text = document.getElementById("manualUpdateText");
       const banner = document.getElementById("collectingBanner");
       const stepEl = document.getElementById("collectingStepText");
+      const modeEl = document.getElementById("collectingModeTag");
 
       if (btn) btn.disabled = active;
       if (icon) icon.classList.toggle("animate-spin", active);
-      if (text) text.textContent = active ? "수집 중..." : "정보 수동 업데이트";
+      if (text) text.textContent = active ? "업데이트 중..." : "정보 수동 업데이트";
       if (banner) banner.classList.toggle("hidden", !active);
       if (stepEl && stepText) stepEl.textContent = stepText;
+      if (modeEl && modeTag) modeEl.textContent = modeTag;
     }
 
     // =========================================================================
-    // 4. NAVIGATION & FILTERS
+    // 5. NAVIGATION & FILTERS
     // =========================================================================
     function switchTab(tab) {
       state.activeTab = tab;
@@ -856,11 +1021,18 @@
     }
 
     // =========================================================================
-    // 5. RENDERING ENGINE
+    // 6. RENDERING ENGINE
     // =========================================================================
     function renderEverything() {
       const hasData = state.incidents.length > 0 || state.news.length > 0 || Object.keys(state.cveDatabase).length > 0;
       document.getElementById("emptyStateBanner").classList.toggle("hidden", hasData);
+
+      const ghRepo = getActiveGithubRepo();
+      const emptyActionsLink = document.getElementById("emptyActionsLink");
+      if (ghRepo && emptyActionsLink) {
+        emptyActionsLink.href = `https://github.com/${ghRepo}/actions`;
+        emptyActionsLink.classList.remove("hidden");
+      }
 
       document.getElementById("tabNewsCount").textContent = state.news.length;
       document.getElementById("tabCveCount").textContent = Object.keys(state.cveDatabase).length;
@@ -879,6 +1051,9 @@
       if (state.sourceMode === "SERVER_DB") {
         dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-400";
         text.textContent = "SQLite DB 연동";
+      } else if (state.sourceMode === "GITHUB_LIVE") {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-400";
+        text.textContent = "GitHub 실시간 연동";
       } else if (state.sourceMode === "STATIC_JSON") {
         dot.className = "w-1.5 h-1.5 rounded-full bg-cyan-400";
         text.textContent = "정적 JSON 연동";
@@ -887,7 +1062,7 @@
         text.textContent = "로컬 JSON 로드됨";
       } else {
         dot.className = "w-1.5 h-1.5 rounded-full bg-amber-400";
-        text.textContent = "DB 미연결";
+        text.textContent = "데이터 없음";
       }
     }
 
@@ -914,14 +1089,9 @@
         cveCounts[d.cve] = (cveCounts[d.cve] || 0) + 1;
       });
       const rankedCves = Object.entries(cveCounts)
-        .map(([id, count]) => ({
-          id,
-          count,
-          meta: state.cveDatabase[id] || null
-        }))
+        .map(([id, count]) => ({ id, count, meta: state.cveDatabase[id] || null }))
         .sort((a, b) => b.count - a.count || ((b.meta && b.meta.cvss) || 0) - ((a.meta && a.meta.cvss) || 0));
 
-      // 만약 사고에 연결된 CVE가 아직 없으면 DB 내 KEV/고위험 CVE 상위 항목 표시
       const displayTop5 =
         rankedCves.length > 0
           ? rankedCves.slice(0, 5)
@@ -947,7 +1117,6 @@
         document.getElementById("kpiTopCveSub").textContent = "집계된 CVE 없음";
       }
 
-      // Sync Status KPI
       const meta = state.meta || {};
       const interval = (state.collectorStatus && state.collectorStatus.intervalMinutes) || 30;
       document.getElementById("kpiIntervalBadge").textContent = `${interval}분 주기`;
@@ -978,7 +1147,9 @@
       const maxVal = Math.max(1, list[0].count || 1);
       el.innerHTML = list
         .map((item, idx) => {
-          const pct = item.count > 0 ? Math.max(18, Math.round((item.count / maxVal) * 100)) : Math.round(((item.meta && item.meta.cvss) || 7) * 10);
+          const pct = item.count > 0
+            ? Math.max(18, Math.round((item.count / maxVal) * 100))
+            : Math.round(((item.meta && item.meta.cvss) || 7) * 10);
           const vendor = (item.meta && item.meta.vendor) || "Advisory";
           const rightLabel = item.count > 0 ? `${item.count}건` : `CVSS ${(item.meta && item.meta.cvss) || "-"}`;
           return `
@@ -1083,7 +1254,7 @@
 
       if (list.length === 0) {
         const msg = state.incidents.length === 0
-          ? "DB에 저장된 실제 침해사고가 없습니다."
+          ? "수집된 실제 침해사고가 없습니다."
           : "필터 조건에 일치하는 침해사고가 없습니다.";
         tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-500">${msg}</td></tr>`;
         mobile.innerHTML = `<div class="py-8 text-center text-xs text-slate-500">${msg}</div>`;
@@ -1142,7 +1313,7 @@
     }
 
     // =========================================================================
-    // 6. NEWS & CVE TABS
+    // 7. NEWS & CVE TABS
     // =========================================================================
     function setNewsOrigin(origin) {
       state.newsOrigin = origin;
@@ -1264,7 +1435,7 @@
     }
 
     // =========================================================================
-    // 7. WORLD MAP (D3 v7 + TopoJSON) & MONTHLY CHART (Chart.js)
+    // 8. WORLD MAP (D3 v7 + TopoJSON) & MONTHLY CHART (Chart.js)
     // =========================================================================
     function initWorldMap() {
       if (typeof d3 === "undefined" || typeof topojson === "undefined") {
@@ -1422,7 +1593,7 @@
     }
 
     // =========================================================================
-    // 8. DRAWER & MODALS
+    // 9. DRAWER & MODALS
     // =========================================================================
     function openDrawer(id) {
       const item = state.incidents.find((d) => d.id === id);
@@ -1591,16 +1762,28 @@
 
     function renderSettingsInfo() {
       const modeMap = {
-        SERVER_DB: "SQLite DB 실시간 API (/api/data)",
+        SERVER_DB: "로컬 SQLite DB 실시간 API (/api/data)",
+        GITHUB_LIVE: "GitHub 최신 커밋 실시간 조회 (캐시 우회)",
         STATIC_JSON: "정적 파일 (./data/breach_data.json)",
         LOCAL_FILE: "로컬 업로드 JSON",
-        NONE: "미연결 (수집 필요)"
+        NONE: "미연결 (수집 데이터 없음)"
       };
       document.getElementById("settingsSourceMode").textContent = modeMap[state.sourceMode] || "-";
-      document.getElementById("settingsNextSync").textContent =
-        state.collectorStatus && state.collectorStatus.nextRunAt
-          ? formatShortTime(state.collectorStatus.nextRunAt)
-          : "서버 실행 시 30분 주기 자동 예약";
+      document.getElementById("settingsDetectedRepo").textContent = getActiveGithubRepo() || "미감지";
+
+      const statusEl = document.getElementById("settingsActionsStatus");
+      const latest = state.ghLatestRun;
+      if (latest) {
+        const label =
+          latest.status !== "completed"
+            ? `실행 중 (${latest.status})`
+            : latest.conclusion === "success"
+            ? `정상 완료 (${formatShortTime(latest.updated_at)})`
+            : `실패 (${latest.conclusion} · ${formatShortTime(latest.updated_at)})`;
+        statusEl.innerHTML = `<a href="${escapeAttr(latest.html_url)}" target="_blank" rel="noopener noreferrer" class="${latest.conclusion === "failure" ? "text-rose-400" : "text-emerald-400"} hover:underline">${escapeHtml(label)} ↗</a>`;
+      } else {
+        statusEl.textContent = "실행 이력 없음";
+      }
 
       const history = (state.meta && state.meta.syncHistory) || [];
       const listEl = document.getElementById("syncHistoryList");
@@ -1614,7 +1797,7 @@
           <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#070b14] border border-slate-800">
             <div class="flex items-center gap-2">
               <span class="${h.status === "SUCCESS" ? "text-emerald-400" : "text-rose-400"} font-mono font-semibold">${escapeHtml(h.status)}</span>
-              <span class="text-slate-400">${h.triggerType === "manual" ? "수동" : h.triggerType === "auto" ? "30분 자동" : "CLI"}</span>
+              <span class="text-slate-400">${h.triggerType === "manual" ? "수동" : h.triggerType === "auto" ? "30분 자동" : "Actions/CLI"}</span>
               <span class="text-slate-300">사고 +${h.incidentsAdded} · 뉴스 +${h.newsAdded}</span>
             </div>
             <span class="font-mono text-slate-500">${formatShortTime(h.finishedAt)}</span>
@@ -1643,7 +1826,7 @@
     }
 
     function loadSavedGithubConfig() {
-      const r = localStorage.getItem("bp_gh_repo") || "";
+      const r = localStorage.getItem("bp_gh_repo") || detectGithubPagesRepo() || "";
       const t = localStorage.getItem("bp_gh_token") || "";
       const rEl = document.getElementById("ghRepoInput");
       const tEl = document.getElementById("ghTokenInput");
@@ -1656,11 +1839,20 @@
       const token = (document.getElementById("ghTokenInput").value || "").trim();
       localStorage.setItem("bp_gh_repo", repo);
       localStorage.setItem("bp_gh_token", token);
-      showToast("GitHub Actions 수동 연동 설정이 저장되었습니다.");
+      state.ghRepo = getActiveGithubRepo();
+      closeModal("settingsModal");
+      showToast("설정이 저장되었습니다. 원격 수집을 시작합니다.");
+      triggerManualUpdate();
+    }
+
+    function clearGithubToken() {
+      localStorage.removeItem("bp_gh_token");
+      document.getElementById("ghTokenInput").value = "";
+      showToast("저장된 GitHub 토큰을 삭제했습니다.");
     }
 
     // =========================================================================
-    // 9. HELPERS
+    // 10. HELPERS
     // =========================================================================
     function openModal(id) {
       const el = document.getElementById(id);
@@ -1726,7 +1918,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 4000);
     }
   </script>
 </body>
