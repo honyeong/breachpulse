@@ -1,11 +1,11 @@
 {
   "meta": {
-    "version": "4.1",
+    "version": "4.2",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-15T17:47:29.626678+09:00",
+    "generatedAt": "2026-12-15T17:53:55.585033+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 10.92,
+    "elapsedSeconds": 10.25,
     "counts": {
       "incidentsTotal": 15,
       "incidentsLast24h": 15,
@@ -17,43 +17,43 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 218,
+        "latencyMs": 308,
         "collected": 1826
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 746,
+        "latencyMs": 775,
         "collected": 15
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2326,
+        "latencyMs": 1667,
         "collected": 4
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 534,
+        "latencyMs": 418,
         "collected": 16
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 259,
+        "latencyMs": 275,
         "collected": 8
       }
     ],
     "syncHistory": [
       {
         "id": 1,
-        "startedAt": "2026-12-15T17:47:18.709587+09:00",
-        "finishedAt": "2026-12-15T17:47:29.626678+09:00",
+        "startedAt": "2026-12-15T17:53:45.330538+09:00",
+        "finishedAt": "2026-12-15T17:53:55.585033+09:00",
         "triggerType": "cli",
         "status": "SUCCESS",
         "llmProvider": "heuristic",
-        "elapsedSeconds": 10.92,
+        "elapsedSeconds": 10.25,
         "incidentsAdded": 15,
         "newsAdded": 16,
         "error": null
@@ -65,7 +65,7 @@
       "id": "INC-9177DC98",
       "dedupKey": "rimonlawcom:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.079817+00:00",
+      "publishedAt": "2026-12-15T08:53:48.145191+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -99,16 +99,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-45ADB4A4",
       "dedupKey": "lumsdenmccormick:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.079670+00:00",
+      "publishedAt": "2026-12-15T08:53:48.145090+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -142,16 +139,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-042680D0",
       "dedupKey": "lexipol:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.079518+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144986+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -185,16 +179,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-839888F7",
       "dedupKey": "zaccocom:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.079366+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144886+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "일본",
@@ -228,16 +219,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-D2486BB7",
       "dedupKey": "nelsonmullinsrileyscarborough:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.079254+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144813+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -271,16 +259,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-D3C02FE2",
       "dedupKey": "takafulae:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.079135+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144738+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -314,16 +299,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-BA323B86",
       "dedupKey": "apollo:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.078986+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144642+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -357,16 +339,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-66F0F647",
       "dedupKey": "schmiedingcom:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.078861+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144558+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -400,16 +379,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-A821B28A",
       "dedupKey": "mortenson:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.078740+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144475+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -443,16 +419,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-D6E8E21D",
       "dedupKey": "twpdlaw:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.078585+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144369+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -486,16 +459,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-4B694DA3",
       "dedupKey": "swansonmartinbell:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.078415+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144250+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -529,16 +499,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-F4B81EC3",
       "dedupKey": "fiubru:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.078291+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144167+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -572,16 +539,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-A66FC9AE",
       "dedupKey": "mi:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.078144+00:00",
+      "publishedAt": "2026-12-15T08:53:48.144073+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -615,16 +579,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-DAB65563",
       "dedupKey": "jakackibagbarrel:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.077940+00:00",
+      "publishedAt": "2026-12-15T08:53:48.143947+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -658,16 +619,13 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     },
     {
       "id": "INC-60D2455B",
       "dedupKey": "fabtekaero:2026-12",
       "date": "2026-12-15",
-      "publishedAt": "2026-12-15T08:47:22.076556+00:00",
+      "publishedAt": "2026-12-15T08:53:48.142928+00:00",
       "hoursAgo": 0,
       "scope": "GLOBAL",
       "country": "미국",
@@ -701,10 +659,7 @@
         "2026-12-15 [Ransomware.live] 침해사고 최초 수집",
         "2026-12-15 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
       ],
-      "actions": [
-        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-        "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인"
-      ]
+      "actions": []
     }
   ],
   "cveDatabase": {
@@ -728,11 +683,7 @@
           "patched": "최신 공식 보안 패치 버전"
         }
       ],
-      "remediation": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
-      ]
+      "remediation": []
     },
     "CVE-2026-136858": {
       "id": "CVE-2026-136858",
@@ -754,11 +705,7 @@
           "patched": "최신 공식 보안 패치 버전"
         }
       ],
-      "remediation": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
-      ]
+      "remediation": []
     },
     "CVE-2026-142748": {
       "id": "CVE-2026-142748",
@@ -780,11 +727,7 @@
           "patched": "최신 공식 보안 패치 버전"
         }
       ],
-      "remediation": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
-      ]
+      "remediation": []
     },
     "CVE-2026-147577": {
       "id": "CVE-2026-147577",
@@ -806,11 +749,7 @@
           "patched": "최신 공식 보안 패치 버전"
         }
       ],
-      "remediation": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
-      ]
+      "remediation": []
     },
     "CVE-2026-23871": {
       "id": "CVE-2026-23871",
@@ -832,11 +771,7 @@
           "patched": "최신 공식 보안 패치 버전"
         }
       ],
-      "remediation": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
-      ]
+      "remediation": []
     },
     "CVE-2026-52910": {
       "id": "CVE-2026-52910",
@@ -858,11 +793,7 @@
           "patched": "최신 공식 보안 패치 버전"
         }
       ],
-      "remediation": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
-      ]
+      "remediation": []
     },
     "CVE-2026-105519": {
       "id": "CVE-2026-105519",
@@ -884,11 +815,7 @@
           "patched": "최신 공식 보안 패치 버전"
         }
       ],
-      "remediation": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
-      ]
+      "remediation": []
     },
     "CVE-2026-0342": {
       "id": "CVE-2026-0342",
@@ -910,11 +837,7 @@
           "patched": "최신 공식 보안 패치 버전"
         }
       ],
-      "remediation": [
-        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
-      ]
+      "remediation": []
     }
   },
   "news": [
@@ -933,11 +856,7 @@
       "fullEn": null,
       "impact": "랜섬웨어 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-3146D21A",
@@ -954,11 +873,7 @@
       "fullEn": null,
       "impact": "랜섬웨어 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-85BAEC94",
@@ -975,11 +890,7 @@
       "fullEn": null,
       "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-3960866B",
@@ -996,18 +907,31 @@
       "fullEn": null,
       "impact": "공급망·계정탈취 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-F2F5B571",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-15T08:47:51+00:00",
+      "timeAgo": "6분 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
+      "title": "Microsoft pushes emergency hotpatch for Windows startup issues",
+      "summary": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed. [...]",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed. [...]",
+      "fullEn": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed. [...]",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
     },
     {
       "id": "NEWS-0F8BC691",
       "origin": "GLOBAL",
       "source": "SecurityWeek",
       "publishedAt": "2026-12-15T07:56:38+00:00",
-      "timeAgo": "50분 전",
+      "timeAgo": "57분 전",
       "category": "취약점·제로데이",
       "severity": "CRITICAL",
       "url": "https://www.securityweek.com/hacker-conversations-alon-noy-growing-generations-of-hackers-for-israel/",
@@ -1017,11 +941,7 @@
       "fullEn": "Israeli youngsters are conscripted into the Israel Defense Forces for a period of 32 months. Alon Noy stayed for around 150 months. The post Hacker Conversations: Alon Noy – Growing Generations of Hackers for Israel appeared first on SecurityWeek .",
       "impact": "취약점·제로데이 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-C21CD255",
@@ -1038,11 +958,7 @@
       "fullEn": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers. [...]",
       "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-BEE3B8A2",
@@ -1059,11 +975,7 @@
       "fullEn": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
       "impact": "취약점·제로데이 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-B9B5AE5D",
@@ -1080,11 +992,7 @@
       "fullEn": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
       "impact": "공급망·계정탈취 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-898C6464",
@@ -1101,18 +1009,14 @@
       "fullEn": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
       "impact": "공급망·계정탈취 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-2CB032B7",
       "origin": "GLOBAL",
       "source": "Dark Reading",
       "publishedAt": "2026-12-14T20:49:59+00:00",
-      "timeAgo": "11시간 전",
+      "timeAgo": "12시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans",
@@ -1122,32 +1026,7 @@
       "fullEn": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
       "impact": "취약점·제로데이 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
-    },
-    {
-      "id": "NEWS-BF850B94",
-      "origin": "GLOBAL",
-      "source": "BleepingComputer",
-      "publishedAt": "2026-12-14T19:32:22+00:00",
-      "timeAgo": "13시간 전",
-      "category": "취약점·제로데이",
-      "severity": "HIGH",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
-      "summary": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
-      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
-      "fullEn": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
-      "impact": "취약점·제로데이 대응 대상 자산",
-      "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-89F4FFF0",
@@ -1164,18 +1043,14 @@
       "fullEn": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of",
       "impact": "공급망·계정탈취 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-8C8F2F3F",
       "origin": "GLOBAL",
       "source": "The Hacker News",
       "publishedAt": "2026-12-14T16:52:05+00:00",
-      "timeAgo": "15시간 전",
+      "timeAgo": "16시간 전",
       "category": "랜섬웨어",
       "severity": "CRITICAL",
       "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
@@ -1185,11 +1060,7 @@
       "fullEn": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a",
       "impact": "랜섬웨어 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-23EE196D",
@@ -1206,11 +1077,7 @@
       "fullEn": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to",
       "impact": "공급망·계정탈취 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-793F71B5",
@@ -1227,11 +1094,7 @@
       "fullEn": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
       "impact": "공급망·계정탈취 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     },
     {
       "id": "NEWS-8F7260E6",
@@ -1248,11 +1111,7 @@
       "fullEn": "Active since mid-2025, the gang has hit at least 42 organizations across multiple sectors, including healthcare and government. The post Suspected Kazu Ransomware Operator Arrested in Morocco appeared first on SecurityWeek .",
       "impact": "랜섬웨어 대응 대상 자산",
       "cve": null,
-      "checkpoints": [
-        "관련 보안 공지 및 사내 노출 자산 점검",
-        "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-        "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검"
-      ]
+      "checkpoints": []
     }
   ]
 }
