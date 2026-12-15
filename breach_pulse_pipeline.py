@@ -1,33 +1,10 @@
 #!/usr/bin/env python3
 """
-BreachPulse v4.0 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
+BreachPulse v4.1 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
 ==============================================================================
 외부 pip 패키지 설치 없이 Python 3.10+ 표준 라이브러리(sqlite3, http.server 등)만으로
 실제 글로벌/국내 침해사고 데이터를 SQLite DB에 저장하고, 30분 주기 자동 수집과
 웹페이지 내 수동 업데이트 버튼 실행을 모두 지원합니다.
-
-[주요 기능]
-1. SQLite 데이터베이스 영구 저장 (`data/breach_pulse.db`)
-   - `incidents`, `cves`, `news`, `sync_runs` 4개 정규화 테이블 관리 (WAL 모드)
-   - 수집 시 DB에 Upsert하고 정적 배포 호환용 `data/breach_data.json`도 함께 동기화
-2. 내장 웹 & REST API 서버 (`--serve`)
-   - `GET  /`            : breach_pulse_portal.html (또는 index.html) 서빙
-   - `GET  /api/data`    : SQLite DB에서 실제 데이터를 실시간 조회해 JSON 반환
-   - `GET  /api/status`  : 현재 수집 진행 상태 및 다음 자동 수집 시각 반환
-   - `POST /api/collect` : 웹페이지 '정보 수동 업데이트' 버튼 클릭 시 즉시 수집 실행
-3. 30분 주기 백그라운드 자동 수집 스케줄러
-   - 서버 실행 시 기본 30분(`--interval 30`)마다 자동 실행
-   - 최초 실행 시 DB가 비어 있으면 즉시 1회 초기 수집 자동 수행
-
-[실행 방법]
-  # 1) 웹 서버 + 30분 자동 수집 + 수동 업데이트 API 함께 실행 (권장)
-  python breach_pulse_pipeline.py --serve --port 8000 --interval 30
-
-  # 2) CLI에서 1회만 수집하여 SQLite DB 및 JSON 갱신
-  python breach_pulse_pipeline.py
-
-  # 3) GitHub Actions 30분 주기 워크플로우 파일 생성
-  python breach_pulse_pipeline.py --init-github
 """
 
 from __future__ import annotations
@@ -68,7 +45,7 @@ logging.basicConfig(
 logger = logging.getLogger("BreachPulse")
 
 KST = timezone(timedelta(hours=9))
-USER_AGENT = "BreachPulse-CTI-Bot/4.0 (+https://github.com/breachpulse)"
+USER_AGENT = "BreachPulse-CTI-Bot/4.1 (+https://github.com/breachpulse)"
 DEFAULT_TIMEOUT = 15
 
 FEED_URLS = {
@@ -112,7 +89,6 @@ VERIFICATION_PRIORITY = {
     "공식 확인": 3,
 }
 
-# ISO-2 국가코드 -> (한글명, D3 TopoJSON ISO Numeric, 위도, 경도, 관할기관)
 COUNTRY_GEO_MAP: Dict[str, Tuple[str, str, float, float, str]] = {
     "KR": ("대한민국", "410", 37.56, 126.97, "KISA·개보위"),
     "US": ("미국", "840", 38.90, -77.03, "US CISA"),
@@ -165,7 +141,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 14 --max-ransom 15
+          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 14 --max-ransom 15 --max-nvd 4
 
       - name: Commit and push updated DB and JSON feed
         run: |
@@ -191,7 +167,6 @@ def http_request(
     json_body: Optional[Dict[str, Any]] = None,
     timeout: int = DEFAULT_TIMEOUT,
 ) -> Tuple[Optional[bytes], int, float]:
-    """안전한 표준 라이브러리 HTTP 요청 헬퍼."""
     req_headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
     if headers:
         req_headers.update(headers)
@@ -218,7 +193,6 @@ def http_request(
 
 
 def decode_xml_bytes(raw: bytes) -> str:
-    """국내 RSS(EUC-KR/CP949) 및 글로벌 RSS(UTF-8) 인코딩을 안전하게 디코딩합니다."""
     head = raw[:200].decode("ascii", errors="ignore").lower()
     if "euc-kr" in head or "ks_c_5601" in head or "cp949" in head:
         try:
@@ -236,7 +210,6 @@ def decode_xml_bytes(raw: bytes) -> str:
 
 
 def clean_html_text(raw: Optional[str]) -> str:
-    """HTML 태그 및 불필요한 공백을 제거합니다."""
     if not raw:
         return ""
     text = html.unescape(raw)
@@ -248,7 +221,6 @@ def clean_html_text(raw: Optional[str]) -> str:
 
 
 def parse_rfc_date(date_str: Optional[str]) -> datetime:
-    """RSS/ISO 날짜 문자열을 UTC datetime으로 파싱합니다."""
     now_utc = datetime.now(timezone.utc)
     if not date_str:
         return now_utc
@@ -309,14 +281,9 @@ def stable_id(prefix: str, seed: str) -> str:
 
 
 # ==============================================================================
-# 3. SQLite 데이터베이스 저장소 계층 (`BreachDatabase`)
+# 3. SQLite 데이터베이스 저장소 계층
 # ==============================================================================
 class BreachDatabase:
-    """
-    실제 수집된 침해사고, CVE, 보안 뉴스 및 수집 실행 이력을 SQLite DB에
-    저장·병합(Upsert)·조회하는 영속성 계층.
-    """
-
     def __init__(self, db_path: Path) -> None:
         self.db_path = db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -426,13 +393,11 @@ class BreachDatabase:
 
     def get_existing_news_ids(self) -> set[str]:
         with self._connect() as conn:
-            rows = conn.execute("SELECT id FROM news").fetchall()
-            return {r["id"] for r in rows}
+            return {r["id"] for r in conn.execute("SELECT id FROM news").fetchall()}
 
     def get_existing_cve_ids(self) -> set[str]:
         with self._connect() as conn:
-            rows = conn.execute("SELECT id FROM cves").fetchall()
-            return {r["id"] for r in rows}
+            return {r["id"] for r in conn.execute("SELECT id FROM cves").fetchall()}
 
     def is_empty(self) -> bool:
         with self._connect() as conn:
@@ -441,7 +406,6 @@ class BreachDatabase:
             return inc_cnt == 0 and news_cnt == 0
 
     def upsert_incidents(self, incoming: List[Dict[str, Any]]) -> int:
-        """신규 사고를 SQLite DB에 병합(Upsert)하고 신규 추가 건수를 반환합니다."""
         if not incoming:
             return 0
         added = 0
@@ -481,7 +445,6 @@ class BreachDatabase:
                     )
                     added += 1
                 else:
-                    # 기존 사건이 있으면 신뢰도 승격 및 누락 필드 보강
                     cur_ver = row["verification"]
                     new_ver = item["verification"]
                     best_ver = (
@@ -643,7 +606,6 @@ class BreachDatabase:
             }
 
     def export_payload(self, max_incidents: int = 250, max_news: int = 120) -> Dict[str, Any]:
-        """SQLite DB에서 최신 실제 데이터를 읽어 프론트엔드 표준 JSON 구조로 반환합니다."""
         with self._connect() as conn:
             inc_rows = conn.execute(
                 "SELECT * FROM incidents ORDER BY published_at DESC LIMIT ?", (max_incidents,)
@@ -757,7 +719,7 @@ class BreachDatabase:
 
         return {
             "meta": {
-                "version": "4.0",
+                "version": "4.1",
                 "storage": "sqlite",
                 "dbPath": str(self.db_path),
                 "generatedAt": latest_sync["finished_at"] if latest_sync else None,
@@ -783,8 +745,6 @@ class BreachDatabase:
 # 4. 위협 피드 수집기 & LLM 정형화 엔진
 # ==============================================================================
 class ThreatFeedCollector:
-    """공개 위협 피드 수집 및 상태 측정."""
-
     def __init__(self, nvd_api_key: Optional[str] = None) -> None:
         self.nvd_api_key = nvd_api_key
         self.health_metrics: List[Dict[str, Any]] = []
@@ -966,8 +926,6 @@ class ThreatFeedCollector:
 
 
 class ThreatLLMEnricher:
-    """Gemini / OpenAI 기반 번역·구조화 또는 오프라인 규칙 분류기."""
-
     def __init__(self) -> None:
         self.gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
         self.openai_key = os.getenv("OPENAI_API_KEY", "").strip()
@@ -1366,8 +1324,6 @@ def build_cve_entry(
 # 6. 수집 조율기 (동시 실행 방지 + 30분 스케줄러 + 수동 트리거)
 # ==============================================================================
 class CollectionCoordinator:
-    """SQLite DB 수집 작업의 동시 실행을 제어하고 진행 상태를 실시간 제공합니다."""
-
     def __init__(
         self,
         db: BreachDatabase,
@@ -1375,7 +1331,7 @@ class CollectionCoordinator:
         interval_minutes: int = 30,
         max_news: int = 12,
         max_ransom: int = 15,
-        max_nvd: int = 8,
+        max_nvd: int = 4,
     ) -> None:
         self.db = db
         self.output_json_path = output_json_path
@@ -1412,7 +1368,6 @@ class CollectionCoordinator:
             }
 
     def trigger_async(self, trigger_type: str = "manual") -> Tuple[bool, Dict[str, Any]]:
-        """웹 API에서 비동기로 수집을 즉시 트리거합니다."""
         with self._state_lock:
             if self.is_running:
                 return False, self.get_status()
@@ -1420,25 +1375,18 @@ class CollectionCoordinator:
             self.current_step = "수집 파이프라인 시작 중..."
             self.last_error = None
 
-        t = threading.Thread(
-            target=self._run_locked,
-            args=(trigger_type, True),
-            daemon=True,
-        )
+        t = threading.Thread(target=self._run_locked, args=(trigger_type,), daemon=True)
         t.start()
         return True, self.get_status()
 
     def run_sync(self, trigger_type: str = "cli", dry_run: bool = False) -> Dict[str, Any]:
-        """동기 방식으로 즉시 1회 수집을 실행합니다."""
         with self._state_lock:
             self.is_running = True
             self.current_step = "수집 파이프라인 시작 중..."
             self.last_error = None
-        return self._run_locked(trigger_type, False, dry_run=dry_run)
+        return self._run_locked(trigger_type, dry_run=dry_run)
 
-    def _run_locked(
-        self, trigger_type: str, already_marked: bool = False, dry_run: bool = False
-    ) -> Dict[str, Any]:
+    def _run_locked(self, trigger_type: str, dry_run: bool = False) -> Dict[str, Any]:
         with self._run_lock:
             started_at = datetime.now(KST).isoformat()
             start_ts = time.perf_counter()
@@ -1489,12 +1437,10 @@ class CollectionCoordinator:
                     epss_map = collector.fetch_epss_scores(list(discovered_cves))
                     existing_cves = self.db.get_existing_cve_ids()
 
-                    # 기존 CVE는 EPSS만 신속 갱신
                     self.db.update_cve_epss_only(
                         {cid: sc for cid, sc in epss_map.items() if cid in existing_cves}
                     )
 
-                    # 신규 CVE는 NVD 상세 보강 후 DB 저장
                     new_cve_entries: List[Dict[str, Any]] = []
                     nvd_checked = 0
                     for cid in sorted(discovered_cves - existing_cves):
@@ -1503,7 +1449,7 @@ class CollectionCoordinator:
                             nvd_detail = collector.fetch_nvd_detail(cid)
                             nvd_checked += 1
                             if not collector.nvd_api_key:
-                                time.sleep(0.65)
+                                time.sleep(1.5)
                         new_cve_entries.append(build_cve_entry(cid, kev_map, epss_map, nvd_detail))
                     self.db.upsert_cves(new_cve_entries)
 
@@ -1523,7 +1469,6 @@ class CollectionCoordinator:
                         feed_health=collector.health_metrics,
                     )
                     payload = self.db.export_payload()
-                    # 정적 호스팅 호환용 JSON 파일도 항상 DB 기준으로 내보냄
                     self.output_json_path.parent.mkdir(parents=True, exist_ok=True)
                     with self.output_json_path.open("w", encoding="utf-8") as f:
                         json.dump(payload, f, ensure_ascii=False, indent=2)
@@ -1571,7 +1516,6 @@ class CollectionCoordinator:
                 return self.db.export_payload()
 
     def start_scheduler(self) -> None:
-        """지정된 분(기본 30분) 주기로 백그라운드 자동 수집 스레드를 시작합니다."""
         def _loop() -> None:
             if self.db.is_empty():
                 logger.info("SQLite DB가 비어 있어 최초 실제 데이터 수집을 시작합니다...")
@@ -1595,8 +1539,6 @@ class CollectionCoordinator:
 # 7. 내장 웹 서버 & REST API 핸들러 (`--serve`)
 # ==============================================================================
 def create_request_handler(coordinator: CollectionCoordinator, web_root: Path):
-    """HTML 포털 서빙 + SQLite DB 조회 API + 수동 수집 실행 API 핸들러 생성."""
-
     class BreachPulseHandler(BaseHTTPRequestHandler):
         def log_message(self, fmt: str, *args: Any) -> None:
             logger.info("HTTP %s - %s", self.address_string(), fmt % args)
@@ -1693,25 +1635,17 @@ def init_github_actions_files() -> None:
 # ==============================================================================
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="BreachPulse v4.0 - SQLite DB 기반 자동/수동 위협 인텔리전스 수집기 & 웹 서버"
+        description="BreachPulse v4.1 - SQLite DB 기반 자동/수동 위협 인텔리전스 수집기 & 웹 서버"
     )
-    parser.add_argument(
-        "--db", type=Path, default=Path("data/breach_pulse.db"), help="SQLite DB 파일 경로"
-    )
-    parser.add_argument(
-        "--output", type=Path, default=Path("data/breach_data.json"), help="정적 내보내기 JSON 경로"
-    )
-    parser.add_argument(
-        "--serve", action="store_true", help="웹 포털 + SQLite 조회 API + 수동 수집 API 서버 실행"
-    )
+    parser.add_argument("--db", type=Path, default=Path("data/breach_pulse.db"), help="SQLite DB 파일 경로")
+    parser.add_argument("--output", type=Path, default=Path("data/breach_data.json"), help="정적 내보내기 JSON 경로")
+    parser.add_argument("--serve", action="store_true", help="웹 포털 + SQLite 조회 API + 수동 수집 API 서버 실행")
     parser.add_argument("--host", type=str, default="127.0.0.1", help="서버 바인드 호스트 (기본: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="서버 포트 (기본: 8000)")
-    parser.add_argument(
-        "--interval", type=int, default=30, help="서버 모드 자동 수집 주기(분, 기본: 30)"
-    )
+    parser.add_argument("--interval", type=int, default=30, help="서버 모드 자동 수집 주기(분, 기본: 30)")
     parser.add_argument("--max-news", type=int, default=12, help="1회 실행 최대 뉴스 처리 수")
     parser.add_argument("--max-ransom", type=int, default=15, help="1회 실행 최대 랜섬웨어 피해 수")
-    parser.add_argument("--max-nvd", type=int, default=8, help="1회 실행 최대 NVD API 상세 조회 수")
+    parser.add_argument("--max-nvd", type=int, default=4, help="1회 실행 최대 NVD API 상세 조회 수")
     parser.add_argument("--dry-run", action="store_true", help="DB/파일 저장 없이 수집만 테스트")
     parser.add_argument("--init-github", action="store_true", help="30분 주기 GitHub Actions 워크플로우 생성")
     return parser.parse_args()
@@ -1739,7 +1673,7 @@ def main() -> int:
             handler_cls = create_request_handler(coordinator, Path.cwd())
             server = ThreadingHTTPServer((args.host, args.port), handler_cls)
             logger.info("=" * 64)
-            logger.info("BreachPulse v4.0 서버 실행 중: http://%s:%d", args.host, args.port)
+            logger.info("BreachPulse v4.1 서버 실행 중: http://%s:%d", args.host, args.port)
             logger.info("SQLite DB 경로: %s | 자동 수집 주기: %d분", args.db, args.interval)
             logger.info("종료하려면 Ctrl+C를 누르세요.")
             logger.info("=" * 64)
