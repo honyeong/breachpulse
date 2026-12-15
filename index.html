@@ -570,6 +570,7 @@
       news: [],
       meta: null,
       collectorStatus: null,
+      lastCheckedAt: null,
       ghRepo: null,
       ghLatestRun: null,
       sourceMode: "NONE", // "SERVER_DB" | "GITHUB_LIVE" | "STATIC_JSON" | "LOCAL_FILE" | "NONE"
@@ -593,20 +594,21 @@
     };
 
     // =========================================================================
-    // 2. INITIALIZATION & GITHUB PAGES AUTO-DETECTION
+    // 2. GITHUB PAGES REPO DETECTION & INITIALIZATION
     // =========================================================================
     function detectGithubPagesRepo() {
-      const host = (window.location.hostname || "").toLowerCase();
+      const host = window.location.hostname || "";
       if (!host.endsWith(".github.io")) return null;
-      const owner = host.replace(".github.io", "");
-      const segments = (window.location.pathname || "/").split("/").filter(Boolean);
-      const repo = segments[0] || `${owner}.github.io`;
-      return `${owner}/${repo}`;
+      const owner = host.replace(/\.github\.io$/i, "");
+      const seg = (window.location.pathname || "/").split("/").filter(Boolean)[0];
+      if (!owner) return null;
+      return seg ? `${owner}/${seg}` : `${owner}/${owner}.github.io`;
     }
 
     function getActiveGithubRepo() {
       const saved = (localStorage.getItem("bp_gh_repo") || "").trim();
-      return saved || detectGithubPagesRepo() || "";
+      if (saved && /^[^/\s]+\/[^/\s]+$/.test(saved)) return saved;
+      return detectGithubPagesRepo();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -614,18 +616,16 @@
       loadSavedGithubConfig();
       initWorldMap();
       fetchRealData(false);
-      if (state.ghRepo) checkGithubActionsStatus();
+      checkGithubActionsStatus();
 
-      // 5분마다 최신 데이터 자동 동기화
+      // 5분마다 최신 데이터 자동 재조회 (수동 수집 진행 중이 아닐 때)
       setInterval(() => {
-        if (state.sourceMode !== "LOCAL_FILE") {
-          fetchRealData(false);
-          if (state.ghRepo) checkGithubActionsStatus();
-        }
+        if (!state.pollTimer) fetchRealData(false);
       }, 5 * 60 * 1000);
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
+      // ESC 키로 드로어 및 모달 닫기
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
           closeDrawer();
           closeModal("cveModal");
           closeModal("newsModal");
@@ -635,9 +635,11 @@
     });
 
     // =========================================================================
-    // 3. DATA LOADING (SQLite API -> GitHub Live Commit -> Static JSON)
+    // 3. DATA LOADING (SQLite API -> GitHub Live Commit SHA -> Static JSON)
     // =========================================================================
     async function fetchRealData(showNotice = false) {
+      const checkedNow = new Date().toISOString();
+
       // 1순위: 로컬 Python SQLite 서버 API (/api/data) — GitHub Pages에서는 건너뜀
       if (!detectGithubPagesRepo()) {
         try {
@@ -645,6 +647,7 @@
           if (res.ok) {
             const payload = await res.json();
             if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
+              state.lastCheckedAt = checkedNow;
               applyRealPayload(payload, "SERVER_DB");
               if (showNotice) showToast("SQLite DB에서 최신 실제 데이터를 불러왔습니다.");
               return true;
@@ -653,24 +656,34 @@
         } catch (_) {}
       }
 
-      // 2순위: GitHub API로 최신 main 브랜치 커밋에서 캐시 없이 즉시 조회 (GitHub Pages 빌드 지연 우회)
+      // 2순위: GitHub API로 data/breach_data.json의 최신 커밋 SHA 조회 후 raw URL로 캐시 없이 즉시 로드
       const ghRepo = getActiveGithubRepo();
       if (ghRepo) {
         try {
-          const headers = { Accept: "application/vnd.github.raw+json" };
+          const headers = { Accept: "application/vnd.github+json" };
           const token = (localStorage.getItem("bp_gh_token") || "").trim();
           if (token) headers.Authorization = `Bearer ${token}`;
 
-          const res = await fetch(
-            `https://api.github.com/repos/${ghRepo}/contents/data/breach_data.json?ref=main&t=${Date.now()}`,
-            { headers, cache: "no-store" }
+          const commitRes = await fetch(
+            `https://api.github.com/repos/${ghRepo}/commits?path=data/breach_data.json&per_page=1&_ts=${Date.now()}`,
+            { headers }
           );
-          if (res.ok) {
-            const payload = await res.json();
-            if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
-              applyRealPayload(payload, "GITHUB_LIVE");
-              if (showNotice) showToast("GitHub 저장소 최신 커밋에서 실제 데이터를 불러왔습니다.");
-              return true;
+          if (commitRes.ok) {
+            const commits = await commitRes.json();
+            const latestSha = Array.isArray(commits) && commits[0] && commits[0].sha;
+            if (latestSha) {
+              const rawRes = await fetch(
+                `https://raw.githubusercontent.com/${ghRepo}/${latestSha}/data/breach_data.json`
+              );
+              if (rawRes.ok) {
+                const payload = await rawRes.json();
+                if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
+                  state.lastCheckedAt = checkedNow;
+                  applyRealPayload(payload, "GITHUB_LIVE");
+                  if (showNotice) showToast("GitHub 저장소 최신 커밋에서 실제 데이터를 불러왔습니다.");
+                  return true;
+                }
+              }
             }
           }
         } catch (_) {}
@@ -682,6 +695,7 @@
         if (res.ok) {
           const payload = await res.json();
           if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
+            state.lastCheckedAt = checkedNow;
             applyRealPayload(payload, "STATIC_JSON");
             if (showNotice) showToast("data/breach_data.json에서 최신 데이터를 불러왔습니다.");
             return true;
@@ -689,6 +703,7 @@
         }
       } catch (_) {}
 
+      state.lastCheckedAt = checkedNow;
       state.sourceMode = "NONE";
       renderEverything();
       if (showNotice) showToast("수집된 data/breach_data.json을 찾을 수 없습니다. GitHub Actions를 먼저 실행해 주세요.");
@@ -726,8 +741,8 @@
         if (token) headers.Authorization = `Bearer ${token}`;
 
         const res = await fetch(
-          `https://api.github.com/repos/${ghRepo}/actions/runs?per_page=1&t=${Date.now()}`,
-          { headers, cache: "no-store" }
+          `https://api.github.com/repos/${ghRepo}/actions/runs?per_page=1&_ts=${Date.now()}`,
+          { headers }
         );
         if (!res.ok) return null;
         const data = await res.json();
@@ -747,55 +762,83 @@
       const link = document.getElementById("actionsErrorLink");
       const latest = state.ghLatestRun;
 
-      if (latest && latest.status === "completed" && latest.conclusion === "failure") {
-        detail.textContent = `(${formatShortTime(latest.updated_at)}) 파이썬 수집 워크플로우가 실패했습니다. breach_pulse_pipeline.py 파일과 Actions 권한을 확인해 주세요.`;
-        link.href = latest.html_url;
+      if (!banner) return;
+      if (latest && latest.status === "completed" && latest.conclusion && latest.conclusion !== "success") {
         banner.classList.remove("hidden");
+        if (detail) {
+          detail.textContent = `최근 실행(${formatShortTime(latest.updated_at)})이 '${latest.conclusion}' 상태로 종료되어 최신 데이터가 반영되지 않았습니다.`;
+        }
+        if (link && latest.html_url) link.href = latest.html_url;
       } else {
         banner.classList.add("hidden");
       }
     }
 
     async function triggerManualUpdate() {
-      setCollectingUI(true, "업데이트 연결 확인 중...", "동기화");
-
-      // 1) 로컬 Python SQLite 서버가 연결된 경우
-      if (state.sourceMode === "SERVER_DB" || !detectGithubPagesRepo()) {
+      // 1) 로컬 Python SQLite 서버 환경: POST /api/collect로 즉시 수집 실행
+      if (!detectGithubPagesRepo()) {
         try {
+          setCollectingUI(true, "로컬 SQLite 서버 수집 요청 중...", "SQLite DB 서버");
           const res = await fetch("/api/collect", { method: "POST" });
           if (res.ok) {
-            const result = await res.json();
-            showToast(result.message || "실제 위협 데이터 수집을 시작했습니다.");
+            const data = await res.json();
+            showToast(data.message || "실제 위협 데이터 수동 수집을 시작했습니다.");
             startLocalServerPolling();
             return;
           }
         } catch (_) {}
+        setCollectingUI(false);
       }
 
-      // 2) GitHub Pages 환경: PAT가 있으면 GitHub Actions 원격 즉시 실행 후 완료까지 추적
+      // 2) GitHub Pages 환경: PAT가 있으면 GitHub Actions 워크플로우를 자동 탐색해 즉시 실행 후 완료까지 추적
       const ghRepo = getActiveGithubRepo();
       const ghToken = (localStorage.getItem("bp_gh_token") || "").trim();
       if (ghRepo && ghToken) {
         try {
+          const authHeaders = {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${ghToken}`
+          };
           const beforeRun = await checkGithubActionsStatus();
           const beforeId = beforeRun ? beforeRun.id : 0;
 
+          // 기본 브랜치 및 실제 워크플로우 파일 자동 감지
+          let defaultBranch = "main";
+          let workflowRef = "update_breach_data.yml";
+          try {
+            const [repoRes, wfRes] = await Promise.all([
+              fetch(`https://api.github.com/repos/${ghRepo}`, { headers: authHeaders }),
+              fetch(`https://api.github.com/repos/${ghRepo}/actions/workflows`, { headers: authHeaders })
+            ]);
+            if (repoRes.ok) {
+              const repoJson = await repoRes.json();
+              if (repoJson.default_branch) defaultBranch = repoJson.default_branch;
+            }
+            if (wfRes.ok) {
+              const wfJson = await wfRes.json();
+              const workflows = wfJson.workflows || [];
+              const target =
+                workflows.find((w) => /update_breach_data|breachpulse/i.test(`${w.path} ${w.name}`)) ||
+                workflows.find((w) => w.state === "active" && !/pages-build/i.test(w.path || ""));
+              if (target && target.id) workflowRef = target.id;
+            }
+          } catch (_) {}
+
           setCollectingUI(true, "GitHub Actions 수집 파이프라인 실행 요청 중...", "GitHub Actions");
           const ghRes = await fetch(
-            `https://api.github.com/repos/${ghRepo}/actions/workflows/update_breach_data.yml/dispatches`,
+            `https://api.github.com/repos/${ghRepo}/actions/workflows/${workflowRef}/dispatches`,
             {
               method: "POST",
               headers: {
-                Accept: "application/vnd.github+json",
-                Authorization: `Bearer ${ghToken}`,
+                ...authHeaders,
                 "Content-Type": "application/json"
               },
-              body: JSON.stringify({ ref: "main" })
+              body: JSON.stringify({ ref: defaultBranch })
             }
           );
 
           if (ghRes.status === 204 || ghRes.ok) {
-            showToast("GitHub Actions 수집을 시작했습니다. 완료되면 화면이 자동으로 갱신됩니다.");
+            showToast("GitHub Actions 수집을 시작했습니다. 완료되면 수집 시각과 데이터가 자동 갱신됩니다.");
             startGithubActionsPolling(ghRepo, beforeId);
             return;
           } else {
@@ -812,7 +855,7 @@
         }
       }
 
-      // 3) GitHub Pages 환경이지만 PAT가 아직 없는 경우: 최신 커밋 JSON 강제 새로고침 + 상태 안내
+      // 3) GitHub Pages 환경이지만 PAT가 아직 없는 경우: 최신 커밋 JSON 강제 새로고침 + 안내
       setCollectingUI(true, "GitHub 저장소 최신 데이터 확인 중...", "캐시 우회 조회");
       const [loaded, latestRun] = await Promise.all([
         fetchRealData(false),
@@ -821,7 +864,7 @@
       setCollectingUI(false);
 
       if (loaded) {
-        showToast("최신 저장소 데이터를 새로고침했습니다. (즉시 재수집 실행은 ⚙ 설정에서 GitHub 토큰 등록 필요)");
+        showToast("최신 저장소 데이터를 다시 확인했습니다. 새 크롤링을 즉시 실행하려면 ⚙ 설정에서 GitHub 토큰을 등록해 주세요.");
       } else if (latestRun && latestRun.conclusion === "failure") {
         showToast("최근 GitHub Actions 실행이 실패해 데이터가 없습니다. 상단 로그를 확인해 주세요.");
       } else {
@@ -888,8 +931,11 @@
         setCollectingUI(false);
 
         if (latest.conclusion === "success") {
+          setCollectingUI(true, "새 커밋 데이터 반영 중...", "GitHub Actions");
+          await new Promise((r) => setTimeout(r, 1500));
+          setCollectingUI(false);
           await fetchRealData(false);
-          showToast("GitHub Actions 수집이 완료되어 최신 데이터로 자동 갱신했습니다!");
+          showToast("GitHub Actions 수집이 완료되어 최신 시각과 데이터로 자동 갱신했습니다!");
         } else {
           showToast(`GitHub Actions 실행 실패 (${latest.conclusion}). 상단 로그 버튼을 확인해 주세요.`);
         }
@@ -1120,11 +1166,12 @@
       const meta = state.meta || {};
       const interval = (state.collectorStatus && state.collectorStatus.intervalMinutes) || 30;
       document.getElementById("kpiIntervalBadge").textContent = `${interval}분 주기`;
-      document.getElementById("kpiLastSyncTime").textContent = formatShortTime(meta.generatedAt);
+      document.getElementById("kpiLastSyncTime").textContent = formatShortTime(meta.generatedAt, true);
       const feeds = meta.feedHealth || [];
       const online = feeds.filter((f) => f.status === "ONLINE").length;
+      const checkedLabel = state.lastCheckedAt ? `화면 확인 ${formatTimeOnly(state.lastCheckedAt)}` : "확인 대기";
       document.getElementById("kpiFeedHealthText").textContent =
-        feeds.length > 0 ? `위협 피드 ${online}/${feeds.length} 정상` : "수집 이력 없음";
+        feeds.length > 0 ? `${checkedLabel} · 피드 ${online}/${feeds.length} 정상` : `${checkedLabel} · 수집 이력 없음`;
 
       renderInsightCve(displayTop5);
       renderInsightAttack(scoped);
@@ -1426,7 +1473,7 @@
           </div>
           <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
             <span class="font-mono">${escapeHtml(c.cwe)}</span>
-            <span class="text-cyan-400 font-medium">조치 방안 보기 →</span>
+            <span class="text-cyan-400 font-medium">상세 보기 →</span>
           </div>
         </div>
       `
@@ -1641,13 +1688,6 @@
           </div>`
             : ""
         }
-
-        <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-2">
-          <div class="text-slate-400 font-semibold">권고 대응 조치</div>
-          <ul class="space-y-1.5 text-slate-200">
-            ${(item.actions || []).map((a) => `<li>• ${escapeHtml(a)}</li>`).join("") || "<li class='text-slate-500'>등록된 조치 사항 없음</li>"}
-          </ul>
-        </div>
       `;
 
       document.getElementById("drawerBackdrop").classList.remove("hidden");
@@ -1704,13 +1744,6 @@
             </tbody>
           </table>
         </div>
-
-        <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-2">
-          <div class="text-emerald-400 font-semibold">조치 방안</div>
-          <ul class="space-y-1.5 text-slate-200">
-            ${(c.remediation || []).map((r, i) => `<li>${i + 1}. ${escapeHtml(r)}</li>`).join("")}
-          </ul>
-        </div>
       `;
       openModal("cveModal");
     }
@@ -1728,13 +1761,6 @@
         <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-1.5">
           <div class="text-cyan-400 font-semibold">핵심 요약</div>
           <p class="text-slate-200 leading-relaxed">${escapeHtml(n.summary)}</p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-2">
-          <div class="text-emerald-400 font-semibold">보안 담당자 체크포인트</div>
-          <ul class="space-y-1.5 text-slate-200">
-            ${(n.checkpoints || []).map((cp, i) => `<li>${i + 1}. ${escapeHtml(cp)}</li>`).join("")}
-          </ul>
         </div>
 
         <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-1.5">
@@ -1756,8 +1782,24 @@
     }
 
     function openSettingsModal() {
+      loadSavedGithubConfig();
       renderSettingsInfo();
       openModal("settingsModal");
+    }
+
+    function formatShortTime(isoStr, includeSeconds = false) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return isoStr;
+      const base = `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      return includeSeconds ? `${base}:${String(d.getSeconds()).padStart(2, "0")}` : base;
+    }
+
+    function formatTimeOnly(isoStr) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return "-";
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
     }
 
     function renderSettingsInfo() {
@@ -1873,13 +1915,6 @@
       const ts = Date.parse(isoStr);
       if (Number.isNaN(ts)) return typeof fallback === "number" ? fallback : 999;
       return Math.max(0, Math.floor((Date.now() - ts) / 3600000));
-    }
-
-    function formatShortTime(isoStr) {
-      if (!isoStr) return "-";
-      const d = new Date(isoStr);
-      if (Number.isNaN(d.getTime())) return isoStr;
-      return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     }
 
     function escapeHtml(str) {
