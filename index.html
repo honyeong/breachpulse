@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreachPulse v3.6 // 글로벌 & 국내 기업 침해사고 인텔리전스 포털</title>
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js 4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- D3 v7 & TopoJSON -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+
+  <!-- Pretendard & JetBrains Mono Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html, body {
+      background-color: #060913;
+      color: #e2e8f0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    body {
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.11), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.10), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(244, 63, 94, 0.06), transparent 40%);
+      background-attachment: fixed;
+    }
+    .soc-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(10, 15, 30, 0.94) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(12px);
+    }
+    .soc-card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .soc-card-hover:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 34px -10px rgba(14, 165, 233, 0.18);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    @keyframes radarPing {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+    .map-pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes liveSlideIn {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .live-item-enter {
+      animation: liveSlideIn 0.35s ease-out;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- ==================== STICKY DARK GLASS HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-[#060913]/85 backdrop-blur-xl border-b border-slate-400/15">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
+      <div class="h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/25 via-sky-500/15 to-indigo-600/25 border border-cyan-400/40 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(6,182,212,0.22)]">
+            <svg class="w-5 h-5 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            <span class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
+            </span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">BreachPulse</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/35">v3.6</span>
+            </div>
+            <p class="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">Global &amp; KR Threat Intelligence Portal</p>
+          </div>
+        </div>
+
+        <!-- Desktop Main Nav Tabs -->
+        <nav class="hidden lg:flex items-center gap-1 bg-[#0c1222] p-1 rounded-xl border border-slate-400/15">
+          <button onclick="switchMainTab('dashboard')" data-main-tab="dashboard"
+            class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-500/20 text-cyan-200 border border-cyan-400/35">
+            통합 대시보드
+          </button>
+          <button onclick="switchMainTab('live')" data-main-tab="live"
+            class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white border border-transparent flex items-center gap-1.5">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+            </span>
+            <span>Live 침해 현황</span>
+            <span id="navLiveBadge" class="hidden px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-rose-500 text-white">+1</span>
+          </button>
+          <button onclick="switchMainTab('cve')" data-main-tab="cve"
+            class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white border border-transparent">
+            CVE 워치리스트
+          </button>
+        </nav>
+
+        <!-- Right Controls: Scope Switcher & Pipeline Button -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="dataSourceBadge" onclick="loadLiveFeedData(true)" title="클릭 시 data/breach_data.json 즉시 재동기화"
+            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-400/20 text-[11px] font-mono font-semibold text-slate-300 transition-colors">
+            <span id="dataSourceDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="dataSourceLabel">DEMO MODE</span>
+          </button>
+
+          <div class="flex items-center bg-[#0c1222] p-1 rounded-xl border border-slate-400/15 text-[11px]">
+            <button onclick="setGlobalScope('ALL')" data-scope-btn="ALL"
+              class="scope-btn px-2.5 py-1 rounded-lg font-bold bg-cyan-500/20 text-cyan-200 transition-all">전체</button>
+            <button onclick="setGlobalScope('KR')" data-scope-btn="KR"
+              class="scope-btn px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition-all">🇰🇷 국내</button>
+            <button onclick="setGlobalScope('GLOBAL')" data-scope-btn="GLOBAL"
+              class="scope-btn px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition-all">🌐 해외</button>
+          </div>
+
+          <button onclick="openPipelineModal()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/90 border border-slate-400/20 text-xs font-semibold text-slate-200 transition-colors">
+            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
+            </svg>
+            수집 파이프라인
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Bar -->
+      <div class="lg:hidden pb-2.5 flex items-center gap-1.5 overflow-x-auto">
+        <button onclick="switchMainTab('dashboard')" data-main-tab="dashboard"
+          class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35">
+          통합 대시보드
+        </button>
+        <button onclick="switchMainTab('live')" data-main-tab="live"
+          class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 border border-slate-400/15 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          Live 침해 현황
+        </button>
+        <button onclick="switchMainTab('cve')" data-main-tab="cve"
+          class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 border border-slate-400/15">
+          CVE 워치리스트
+        </button>
+        <button onclick="openPipelineModal()"
+          class="sm:hidden shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-slate-800/80 border border-slate-400/20">
+          파이프라인
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-5 sm:py-6 space-y-6">
+
+    <!-- ==================== [TAB 1] 통합 대시보드 ==================== -->
+    <div id="viewDashboard" class="space-y-6">
+
+      <!-- 1-A. TOP KPI ROW 1: 1:1 Equal Width (총 침해사고 건수 & 최다 악용 CVE Top 5) -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- KPI 1: 총 침해사고 건수 (최근 24시간 기준) -->
+        <div class="soc-card soc-card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185] animate-pulse"></span>
+                <h2 class="text-xs font-bold text-slate-200">총 침해사고 건수</h2>
+                <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-500/20 text-rose-200 border border-rose-500/40">최근 24시간 기준</span>
+                <span id="kpiScopeBadge" class="px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">ALL</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1">최근 24시간 내 신규 수집·집계 기준</p>
+              <div class="mt-2 flex items-baseline gap-2.5">
+                <span id="kpiTotalCount" class="text-4xl font-extrabold font-mono text-white tracking-tight">7</span>
+                <span class="text-xs text-slate-400">건 (24H)</span>
+                <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">+2건 vs 전일</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 text-center shrink-0">
+              <div class="px-2.5 py-1.5 rounded-xl bg-[#060913] border border-slate-400/15">
+                <div class="text-[9px] font-mono text-slate-400">7일 누적</div>
+                <div id="kpiPeriod7d" class="text-xs font-mono font-bold text-cyan-300">9건</div>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-[#060913] border border-slate-400/15">
+                <div class="text-[9px] font-mono text-slate-400">30일 누적</div>
+                <div id="kpiPeriod30d" class="text-xs font-mono font-bold text-indigo-300">17건</div>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-[#060913] border border-slate-400/15">
+                <div class="text-[9px] font-mono text-slate-400">전체 DB</div>
+                <div id="kpiPeriodAll" class="text-xs font-mono font-bold text-white">18건</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span id="kpiRegionSplit" class="text-slate-200 font-semibold">🇰🇷 국내 4건 (57%) · 🌐 해외 3건 (43%)</span>
+              <span class="text-[10px] text-slate-400">최근 24시간 기준 비중</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#060913] rounded-full overflow-hidden flex border border-slate-400/15">
+              <div id="kpiKrBar" class="h-full bg-gradient-to-r from-cyan-400 to-sky-500 transition-all duration-500" style="width: 57%"></div>
+              <div id="kpiGlBar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500" style="width: 43%"></div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-400/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="text-slate-400">최근 24시간 검증 상태 분포</span>
+            <div class="flex flex-wrap items-center gap-1.5 font-mono">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">공식 확인 <strong id="kpiVerConfirmed">5</strong></span>
+              <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">언론 보도 <strong id="kpiVerReported">2</strong></span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">해커 주장 <strong id="kpiVerClaimed">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2: 최다 악용 CVE Top 5 -->
+        <div class="soc-card soc-card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+              <h2 class="text-xs font-bold text-white">최다 악용 CVE Top 5</h2>
+              <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">ACTIVE EXPLOIT</span>
+            </div>
+            <span class="text-[10px] text-slate-400 hidden sm:inline">행 클릭: CVE 상세 · 🔍: 피드 필터</span>
+          </div>
+          <div id="kpiTopCveList" class="space-y-1.5"></div>
+        </div>
+      </section>
+
+      <!-- 1-B. TOP KPI ROW 2: 2-Column SLA Strip (Dwell Time & TTE/SLA) -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="soc-card soc-card-hover rounded-2xl p-4 sm:p-5 border-l-2 border-l-cyan-400 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-400">평균 체류 시간 (Dwell Time)</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">MTTD</span>
+            </div>
+            <div class="mt-2.5 flex items-baseline gap-2">
+              <span id="kpiDwellAvg" class="text-3xl font-extrabold font-mono text-white">4.2일</span>
+              <span class="text-xs text-slate-400">최초 침투 → 탐지</span>
+            </div>
+            <div class="mt-3 space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                <span>🇰🇷 국내 vs 🌐 해외 평균</span>
+                <span id="kpiDwellSplit" class="text-cyan-300">4.4일 · 4.1일</span>
+              </div>
+              <div class="w-full h-1.5 bg-[#060913] rounded-full overflow-hidden flex">
+                <div id="kpiDwellKrBar" class="h-full bg-cyan-400" style="width: 52%"></div>
+                <div id="kpiDwellGlBar" class="h-full bg-indigo-400" style="width: 48%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-slate-400/10 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">SOC 탐지 골든타임 목표</span>
+            <span class="font-mono font-bold text-emerald-300">≤ 24시간</span>
+          </div>
+        </div>
+
+        <div class="soc-card soc-card-hover rounded-2xl p-4 sm:p-5 border-l-2 border-l-amber-400 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-400">평균 무기화 시간 (TTE) &amp; 72시간 패치 SLA</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">패치 SLA</span>
+            </div>
+            <div class="mt-2.5 flex items-baseline gap-2">
+              <span id="kpiTteAvg" class="text-3xl font-extrabold font-mono text-amber-300">3.4일</span>
+              <span class="text-xs text-slate-400">취약점 공개 → 실악용</span>
+            </div>
+            <div class="mt-3 space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                <span>72시간 긴급 패치 SLA 준수율</span>
+                <span id="kpiSlaRate" class="text-emerald-300 font-bold">64%</span>
+              </div>
+              <div class="w-full h-1.5 bg-[#060913] rounded-full overflow-hidden">
+                <div id="kpiSlaBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400" style="width: 64%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-slate-400/10 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">긴급 취약점 권고 패치 기한</span>
+            <span class="font-mono font-bold text-rose-300">≤ 72시간 (3일)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 최근 공격 경향 랭킹 -->
+      <section class="soc-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              최근 공격 경향 랭킹
+            </h2>
+            <button onclick="toggleCriteriaBox()"
+              class="px-2.5 py-1 rounded-lg bg-[#060913] hover:bg-slate-800 border border-slate-400/20 text-[11px] font-semibold text-cyan-300 transition-colors">
+              ⓘ 공격 분류 기준
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center bg-[#060913] p-1 rounded-xl border border-slate-400/15 text-[11px] font-mono">
+              <button onclick="setTrendWindow('24h')" data-trend-win="24h" class="trend-win-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">24시간</button>
+              <button onclick="setTrendWindow('7d')" data-trend-win="7d" class="trend-win-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">7일</button>
+              <button onclick="setTrendWindow('30d')" data-trend-win="30d" class="trend-win-btn px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 font-bold">30일</button>
+              <button onclick="setTrendWindow('all')" data-trend-win="all" class="trend-win-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">전체</button>
+            </div>
+            <div class="flex items-center bg-[#060913] p-1 rounded-xl border border-slate-400/15 text-[11px]">
+              <button onclick="setTrendView('overall')" data-trend-view="overall" class="trend-view-btn px-2.5 py-1 rounded-lg bg-indigo-500/25 text-indigo-200 font-bold">전체 순위</button>
+              <button onclick="setTrendView('country')" data-trend-view="country" class="trend-view-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">국가별</button>
+              <button onclick="setTrendView('industry')" data-trend-view="industry" class="trend-view-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">산업별</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="attackCriteriaBox" class="hidden bg-[#060913]/90 border border-cyan-500/25 rounded-xl p-3.5 text-xs">
+          <div class="font-bold text-cyan-300 mb-2">MITRE ATT&amp;CK + VERIS 기반 6대 표준 공격 분류 기준</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px] text-slate-300">
+            <div class="p-2 rounded-lg bg-slate-900/70 border border-slate-400/10"><strong class="text-white">1. 엣지·네트워크 장비 취약점:</strong> VPN, 방화벽, 게이트웨이 원격 코드 실행/인증 우회</div>
+            <div class="p-2 rounded-lg bg-slate-900/70 border border-slate-400/10"><strong class="text-white">2. 웹·애플리케이션 취약점:</strong> API 인가 우회(BOLA), SQLi, 웹쉘 업로드, 그룹웨어 취약점</div>
+            <div class="p-2 rounded-lg bg-slate-900/70 border border-slate-400/10"><strong class="text-white">3. 랜섬웨어·다중갈취:</strong> 데이터 암호화 및 다크웹 유출 협박(RansomHub, LockBit, Akira 등)</div>
+            <div class="p-2 rounded-lg bg-slate-900/70 border border-slate-400/10"><strong class="text-white">4. 자격증명 탈취·피싱:</strong> 인포스틸러 탈취 계정, 스피어피싱, MFA 미적용 계정 탈취</div>
+            <div class="p-2 rounded-lg bg-slate-900/70 border border-slate-400/10"><strong class="text-white">5. 공급망·서드파티 침해:</strong> 외주 유지보수, MSP, 파일전송(MFT) 솔루션 경유 연쇄 침해</div>
+            <div class="p-2 rounded-lg bg-slate-900/70 border border-slate-400/10"><strong class="text-white">6. 클라우드·권한 오구성:</strong> 퍼블릭 S3 버킷 노출, 과도한 IAM 권한, 미보호 DB 노출</div>
+          </div>
+        </div>
+
+        <div id="attackTrendGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- 3. MAIN VISUALIZATION ROW (8-Col D3 World Map + 4-Col Monthly Trend Chart) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="soc-card rounded-2xl p-4 sm:p-5 lg:col-span-8 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                글로벌 침해사고 벡터 지도
+              </h2>
+              <p class="text-[11px] text-slate-400">국가 폴리곤 클릭 시 해당 국가 사고 필터링 · 마우스 휠 줌/드래그 지원</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="zoomMapPreset('global')" class="px-2 py-1 rounded-lg bg-[#060913] hover:bg-slate-800 border border-slate-400/20 text-[11px] text-slate-300">글로벌</button>
+              <button onclick="zoomMapPreset('kr')" class="px-2 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-[11px] font-semibold text-cyan-200">🇰🇷 한국·동아시아</button>
+              <button onclick="zoomMapPreset('na')" class="px-2 py-1 rounded-lg bg-[#060913] hover:bg-slate-800 border border-slate-400/20 text-[11px] text-slate-300">북미</button>
+              <button onclick="zoomMapPreset('eu')" class="px-2 py-1 rounded-lg bg-[#060913] hover:bg-slate-800 border border-slate-400/20 text-[11px] text-slate-300">유럽</button>
+              <button id="toggleArcsBtn" onclick="toggleMapArcs()"
+                class="px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/35 text-[11px] font-semibold text-rose-200">
+                벡터 아크 ON
+              </button>
+            </div>
+          </div>
+
+          <div id="worldMapContainer" class="relative w-full h-[380px] sm:h-[420px] rounded-xl bg-[#050914] border border-slate-400/15 overflow-hidden">
+            <div id="mapLoadingMsg" class="absolute inset-0 flex items-center justify-center text-xs font-mono text-slate-400">
+              글로벌 벡터 지도 데이터 로딩 중...
+            </div>
+            <div id="mapTooltip" class="pointer-events-none hidden absolute z-20 px-3 py-2 rounded-xl bg-[#090f1e]/95 border border-cyan-400/40 shadow-xl text-xs"></div>
+            <div class="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#060913]/85 border border-slate-400/15 text-[10px] font-mono text-slate-300">
+              <span>침해 밀도</span>
+              <span class="w-3 h-2 rounded-sm bg-[#111c33]"></span>
+              <span class="w-3 h-2 rounded-sm bg-[#164e63]"></span>
+              <span class="w-3 h-2 rounded-sm bg-[#0284c7]"></span>
+              <span class="w-3 h-2 rounded-sm bg-[#f43f5e]"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="soc-card rounded-2xl p-4 sm:p-5 lg:col-span-4 flex flex-col justify-between">
+          <div class="mb-3">
+            <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+              월별 침해사고 추이
+            </h2>
+            <p class="text-[11px] text-slate-400">최근 6개월 국내·해외 누적 탐지 및 KEV 악용 추세</p>
+          </div>
+          <div class="relative w-full h-[340px]">
+            <canvas id="monthlyTrendChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 보안 실무 인텔리전스 패널 (3-Column) -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="soc-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center justify-between">
+              <span>활성 위협 그룹 (Threat Actors)</span>
+              <span class="text-[10px] font-mono text-slate-400">TOP GROUPS</span>
+            </h3>
+            <div id="threatActorList" class="mt-2.5 space-y-2"></div>
+          </div>
+          <div class="pt-3 border-t border-slate-400/10">
+            <div class="text-xs font-bold text-slate-300 mb-2">MITRE ATT&amp;CK Top TTPs <span class="text-[10px] font-normal text-slate-400">(클릭 필터)</span></div>
+            <div id="mitreTtpTags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="soc-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center justify-between">
+              <span>유출 데이터 유형 분포</span>
+              <span class="text-[10px] font-mono text-slate-400">DATA IMPACT</span>
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">사고별 확인된 노출 자산 유형 비중</p>
+            <div id="exposedDataBars" class="mt-4 space-y-3"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-400/10 text-[11px] text-slate-400">
+            자격증명(Creds) 유출 동반 시 2차 공급망 침해 위험이 급증합니다.
+          </div>
+        </div>
+
+        <div class="soc-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center justify-between">
+              <span>🇰🇷 국내 규제·신고 현황 트래커</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">KR COMPLIANCE</span>
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">국내 침해사고 기준 법정 신고 및 업권 관할 집계</p>
+            <div id="krComplianceTracker" class="mt-4 space-y-2.5"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-400/10 text-[11px] text-slate-400 flex items-center justify-between">
+            <span>개인정보보호법 제34조</span>
+            <span class="font-mono text-amber-300 font-semibold">인지 후 72시간 내 신고</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 침해사고 인텔리전스 피드 -->
+      <section id="incidentFeedSection" class="soc-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              침해사고 인텔리전스 피드
+              <span id="feedResultCount" class="px-2 py-0.5 text-[11px] font-mono rounded-full bg-slate-800 text-cyan-300">18건</span>
+            </h2>
+            <p class="text-[11px] text-slate-400">행 클릭: 상세 분석 드로어 · CVE 배지 클릭: 취약점 상세 정보 모달</p>
+          </div>
+
+          <button onclick="toggleMobileFilters()" class="md:hidden flex items-center justify-between px-3 py-2 rounded-xl bg-[#060913] border border-slate-400/20 text-xs font-semibold text-slate-200">
+            <span>상세 필터 열기/닫기</span>
+            <span id="mobileFilterCountBadge" class="px-2 py-0.5 text-[10px] font-mono rounded-full bg-cyan-500/20 text-cyan-300">0</span>
+          </button>
+        </div>
+
+        <div id="feedFilterPanel" class="hidden md:grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div class="md:col-span-5 relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="feedSearchInput" type="text" placeholder="기업명, CVE, 제품군, TTP 검색..." oninput="onFilterChange()"
+              class="w-full pl-9 pr-3 py-2 bg-[#060913] border border-slate-400/20 focus:border-cyan-500 rounded-xl text-xs text-white placeholder-slate-500 outline-none" />
+          </div>
+          <div class="md:col-span-3">
+            <select id="feedIndustrySelect" onchange="onFilterChange()"
+              class="w-full px-3 py-2 bg-[#060913] border border-slate-400/20 focus:border-cyan-500 rounded-xl text-xs text-slate-200 outline-none">
+              <option value="ALL">전체 산업군</option>
+              <option value="금융">금융</option>
+              <option value="제조·반도체">제조·반도체</option>
+              <option value="IT·클라우드">IT·클라우드</option>
+              <option value="유통·이커머스">유통·이커머스</option>
+              <option value="의료·바이오">의료·바이오</option>
+              <option value="통신·인프라">통신·인프라</option>
+              <option value="물류·항공">물류·항공</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="feedVerifySelect" onchange="onFilterChange()"
+              class="w-full px-3 py-2 bg-[#060913] border border-slate-400/20 focus:border-cyan-500 rounded-xl text-xs text-slate-200 outline-none">
+              <option value="ALL">전체 검증 상태</option>
+              <option value="공식 확인">공식 확인 (Confirmed)</option>
+              <option value="언론 보도">언론 보도 (Reported)</option>
+              <option value="해커 주장">해커 주장 (Claimed)</option>
+            </select>
+          </div>
+          <div class="md:col-span-1">
+            <button onclick="resetAllFilters()"
+              class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+              초기화
+            </button>
+          </div>
+        </div>
+
+        <div id="activeFilterChips" class="hidden flex-wrap items-center gap-1.5"></div>
+
+        <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-400/15">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#080d1a] text-[11px] font-mono text-slate-400 border-b border-slate-400/15">
+                <th class="py-3 px-3.5">발생일</th>
+                <th class="py-3 px-3.5">피해 기업 / 국가</th>
+                <th class="py-3 px-3.5">산업군</th>
+                <th class="py-3 px-3.5">공격 분류 / 제품</th>
+                <th class="py-3 px-3.5">악용 CVE</th>
+                <th class="py-3 px-3.5">검증 상태</th>
+              </tr>
+            </thead>
+            <tbody id="incidentTableBody" class="divide-y divide-slate-400/10 text-xs"></tbody>
+          </table>
+        </div>
+
+        <div id="incidentMobileCards" class="md:hidden space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- ==================== [TAB 2] Live 침해 현황 ==================== -->
+    <div id="viewLive" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0c1222]/90 p-1.5 rounded-2xl border border-slate-400/15">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="liveSubBtnStream" onclick="switchLiveSubTab('stream')"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 bg-rose-500/20 text-rose-200 border border-rose-500/40">
+            <span>⚡ 실시간 침해 현황</span>
+            <span id="liveStreamCountBadge" class="px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-rose-500/30 text-rose-100">5</span>
+          </button>
+          <button id="liveSubBtnNews" onclick="switchLiveSubTab('news')"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-white border border-transparent">
+            <span>📰 침해사고 발생 뉴스</span>
+            <span id="liveNewsCountBadge" class="px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-cyan-500/20 text-cyan-300">10</span>
+          </button>
+        </div>
+        <span id="liveClockDisplay" class="font-mono text-xs text-cyan-300 px-3 py-1 rounded-lg bg-[#060913] border border-slate-400/15">09:46:00 KST</span>
+      </div>
+
+      <!-- SUB-TAB 1: 실시간 침해 현황 -->
+      <div id="liveSubViewStream" class="space-y-4">
+        <section class="soc-card rounded-2xl p-4 sm:p-5 border border-rose-500/25">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-sm font-extrabold text-white">실시간 침해 현황</span>
+              <span id="liveStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                AUTO LIVE ON
+              </span>
+              <span class="text-xs text-slate-300">신규 수신: <strong id="liveNewReceivedCount" class="font-mono text-cyan-300">0건</strong></span>
+              <span class="text-xs text-slate-400 font-mono">다음 폴링: <strong id="liveCountdownText" class="text-white">8초</strong></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center bg-[#060913] p-1 rounded-xl border border-slate-400/20 text-[11px] font-mono">
+                <span class="px-2 text-slate-500">주기</span>
+                <button onclick="setLiveInterval(5)" data-live-int="5" class="live-int-btn px-2 py-1 rounded-lg text-slate-400 hover:text-white">5초</button>
+                <button onclick="setLiveInterval(8)" data-live-int="8" class="live-int-btn px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-bold">8초</button>
+                <button onclick="setLiveInterval(15)" data-live-int="15" class="live-int-btn px-2 py-1 rounded-lg text-slate-400 hover:text-white">15초</button>
+              </div>
+              <button id="liveToggleBtn" onclick="toggleLiveAuto()"
+                class="px-3 py-1.5 rounded-xl bg-[#060913] hover:bg-slate-800 border border-slate-400/25 text-xs font-semibold text-slate-200">
+                ⏸ 자동 갱신 중지
+              </button>
+              <button onclick="receiveLiveEventNow()"
+                class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-xs font-bold text-white shadow-sm">
+                ⚡ 즉시 업데이트 수신
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 space-y-3" id="liveStreamList"></div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <div class="soc-card rounded-2xl p-4 sm:p-5">
+              <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                <span>위협 피드 연동 상태</span>
+                <span id="feedHealthSummaryBadge" class="text-[10px] font-mono text-emerald-400">5/5 ONLINE</span>
+              </h3>
+              <div id="feedHealthList" class="space-y-2"></div>
+            </div>
+
+            <div class="soc-card rounded-2xl p-4 sm:p-5">
+              <h3 class="text-sm font-bold text-white mb-2.5 flex items-center justify-between">
+                <span>실시간 수집·LLM 정형화 로그</span>
+                <span class="text-[10px] font-mono text-slate-400">LIVE LOG</span>
+              </h3>
+              <div id="liveTerminalLog" class="bg-[#050811] border border-slate-400/15 rounded-xl p-3 font-mono text-[11px] h-[300px] overflow-y-auto space-y-1.5 text-slate-300"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUB-TAB 2: 침해사고 발생 뉴스 -->
+      <div id="liveSubViewNews" class="hidden space-y-4">
+        <section class="soc-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="setNewsOrigin('ALL')" data-news-origin="ALL"
+                class="news-origin-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border bg-cyan-500/20 text-cyan-200 border-cyan-400/40">전체 뉴스</button>
+              <button onclick="setNewsOrigin('KR')" data-news-origin="KR"
+                class="news-origin-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold border bg-[#060913] text-slate-400 hover:text-white border-slate-400/20">🇰🇷 국내 뉴스</button>
+              <button onclick="setNewsOrigin('GLOBAL')" data-news-origin="GLOBAL"
+                class="news-origin-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold border bg-[#060913] text-slate-400 hover:text-white border-slate-400/20">🌐 국외 뉴스</button>
+            </div>
+
+            <button onclick="fetchFreshNews()"
+              class="self-start md:self-auto px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-xs font-bold text-white shadow-sm">
+              🔄 최신 뉴스 수신
+            </button>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2.5 border-t border-slate-400/10">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="setNewsCategory('ALL')" data-news-cat="ALL" class="news-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white border border-slate-600">전체</button>
+              <button onclick="setNewsCategory('랜섬웨어')" data-news-cat="랜섬웨어" class="news-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white border border-slate-400/15">랜섬웨어</button>
+              <button onclick="setNewsCategory('취약점·제로데이')" data-news-cat="취약점·제로데이" class="news-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white border border-slate-400/15">취약점·제로데이</button>
+              <button onclick="setNewsCategory('개인정보 유출')" data-news-cat="개인정보 유출" class="news-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white border border-slate-400/15">개인정보 유출</button>
+              <button onclick="setNewsCategory('공급망·계정탈취')" data-news-cat="공급망·계정탈취" class="news-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white border border-slate-400/15">공급망·계정탈취</button>
+            </div>
+
+            <div class="relative w-full md:w-64">
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input id="newsSearchInput" type="text" placeholder="뉴스 제목, 매체, CVE 검색..." oninput="setNewsSearch(this.value)"
+                class="w-full pl-8 pr-3 py-1.5 bg-[#060913] border border-slate-400/20 focus:border-cyan-500 rounded-xl text-xs text-white placeholder-slate-500 outline-none" />
+            </div>
+          </div>
+        </section>
+
+        <div id="liveNewsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- ==================== [TAB 3] CVE 워치리스트 ==================== -->
+    <div id="viewCve" class="hidden space-y-4">
+      <section class="soc-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-white">주요 악용 CVE 워치리스트</h2>
+            <p class="text-xs text-slate-400">CVE 번호 또는 상세 보기 클릭 시 취약 버전·패치 버전·조치 방안을 확인할 수 있습니다.</p>
+          </div>
+          <div class="relative w-full md:w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="cveSearchInput" type="text" placeholder="CVE 번호, 벤더, 제품 검색..." oninput="renderCveWatchlist()"
+              class="w-full pl-9 pr-3 py-2 bg-[#060913] border border-slate-400/20 focus:border-cyan-500 rounded-xl text-xs text-white placeholder-slate-500 outline-none" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setCveFilter('ALL')" data-cve-filter="ALL" class="cve-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">전체</button>
+          <button onclick="setCveFilter('KEV')" data-cve-filter="KEV" class="cve-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#060913] text-slate-400 hover:text-white border border-slate-400/20">CISA KEV 등재</button>
+          <button onclick="setCveFilter('POC')" data-cve-filter="POC" class="cve-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#060913] text-slate-400 hover:text-white border border-slate-400/20">PoC 공개</button>
+          <button onclick="setCveFilter('CRIT')" data-cve-filter="CRIT" class="cve-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#060913] text-slate-400 hover:text-white border border-slate-400/20">CVSS 9.0+</button>
+        </div>
+
+        <div id="cveWatchlistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ==================== INCIDENT DETAIL SLIDE-OVER DRAWER ==================== -->
+  <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm"></div>
+  <aside id="incidentDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full sm:w-[540px] bg-[#0b1120] border-l border-cyan-500/25 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-slate-400/15 bg-[#080d1a] flex items-start justify-between gap-3 shrink-0">
+      <div class="min-w-0">
+        <div id="drawerTopBadges" class="flex flex-wrap items-center gap-1.5 mb-1.5"></div>
+        <h3 id="drawerCompany" class="text-lg font-extrabold text-white truncate"></h3>
+        <p id="drawerMeta" class="text-xs text-slate-400 mt-0.5"></p>
+      </div>
+      <button onclick="closeDrawer()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800">✕</button>
+    </div>
+
+    <div id="drawerBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs"></div>
+
+    <div class="p-4 border-t border-slate-400/15 bg-[#080d1a] shrink-0 flex items-center justify-between gap-2">
+      <span id="drawerSourceInfo" class="text-[11px] font-mono text-slate-400 truncate"></span>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="drawerSourceLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="hidden px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/35 text-xs font-bold text-cyan-200 transition-colors">
+          원문 ↗
+        </a>
+        <button onclick="closeDrawer()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">닫기</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== CVE DETAIL MODAL ==================== -->
+  <div id="cveDetailModal" onclick="if(event.target === this) closeCveModal()"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-[#0c1222] border border-cyan-500/35 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-400/15 bg-[#080d1a] flex items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0 space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="cveModalId" class="text-lg font-extrabold font-mono text-cyan-300"></h3>
+            <button id="cveModalCopyBtn" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-mono text-slate-200">복사</button>
+            <div id="cveModalBadges" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+          <p id="cveModalTitle" class="text-xs sm:text-sm font-semibold text-white"></p>
+        </div>
+        <button onclick="closeCveModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 shrink-0">✕</button>
+      </div>
+
+      <div id="cveModalBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs"></div>
+
+      <div class="p-4 border-t border-slate-400/15 bg-[#080d1a] shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <span id="cveModalCwe" class="text-[11px] font-mono text-slate-400"></span>
+        <div class="flex items-center gap-2">
+          <button id="cveModalJumpBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-xs font-bold text-cyan-200 transition-colors">
+            연관 침해사고 보기 →
+          </button>
+          <button onclick="closeCveModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NEWS BRIEFING & FULL ORIGINAL MODAL ==================== -->
+  <div id="newsDetailModal" onclick="if(event.target === this) closeNewsModal()"
+    class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-[#0c1222] border border-indigo-500/35 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-400/15 bg-[#080d1a] flex items-start justify-between gap-3 shrink-0">
+        <div class="space-y-1.5 min-w-0">
+          <div id="newsModalBadges" class="flex flex-wrap items-center gap-1.5"></div>
+          <h3 id="newsModalTitle" class="text-base sm:text-lg font-extrabold text-white leading-snug"></h3>
+        </div>
+        <button onclick="closeNewsModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 shrink-0">✕</button>
+      </div>
+
+      <div id="newsModalBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs"></div>
+
+      <div class="p-4 border-t border-slate-400/15 bg-[#080d1a] shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="newsModalSource" class="text-[11px] font-bold text-slate-200"></div>
+          <div id="newsModalUrlText" class="text-[11px] font-mono text-cyan-400/90 truncate mt-0.5"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="newsModalUrlBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-xs font-bold text-white transition-all shadow-sm">
+            원문 기사 바로가기 ↗
+          </a>
+          <button onclick="closeNewsModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PIPELINE ARCHITECTURE MODAL ==================== -->
+  <div id="pipelineModal" onclick="if(event.target === this) closePipelineModal()"
+    class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-[#0c1222] border border-cyan-500/30 rounded-2xl max-w-3xl w-full max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-400/15 bg-[#080d1a] flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="text-base font-extrabold text-white">자동 수집·정형화 파이프라인 아키텍처</h3>
+          <p class="text-[11px] text-slate-400">서버리스(GitHub Actions + LLM Structured Output + Static JSON) 기반 운영비 0원 설계</p>
+        </div>
+        <button onclick="closePipelineModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800">✕</button>
+      </div>
+
+      <div class="px-4 sm:px-5 pt-3 flex items-center gap-2 border-b border-slate-400/10 bg-[#080d1a]/60">
+        <button onclick="switchPipelineTab('flow')" data-pipe-tab="flow" class="pipe-tab-btn pb-2.5 px-2 text-xs font-bold text-cyan-300 border-b-2 border-cyan-400">아키텍처 흐름</button>
+        <button onclick="switchPipelineTab('schema')" data-pipe-tab="schema" class="pipe-tab-btn pb-2.5 px-2 text-xs font-semibold text-slate-400 border-b-2 border-transparent">표준 JSON 스키마</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 text-xs">
+        <div id="pipeTabFlow" class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-[#060913] border border-cyan-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-white">현재 데이터 소스 상태:</span>
+                <span id="pipeModalModeBadge" class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">DEMO FALLBACK</span>
+              </div>
+              <p id="pipeModalSyncMeta" class="text-[11px] font-mono text-slate-400">연동 경로: ./data/breach_data.json (미감지 시 내장 데모 폴백)</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="loadLiveFeedData(true)"
+                class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-[11px] font-bold text-cyan-200 transition-colors">
+                🔄 JSON 다시 불러오기
+              </button>
+              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-slate-200 transition-colors">
+                📂 로컬 JSON 테스트
+                <input id="localJsonInput" type="file" accept="application/json,.json" onchange="handleLocalJsonUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+            <div class="p-3 rounded-xl bg-[#060913] border border-slate-400/20">
+              <div class="text-[10px] font-mono text-cyan-400 mb-1">01. SCHEDULER</div>
+              <div class="font-bold text-white">GitHub Actions</div>
+              <p class="text-[11px] text-slate-400 mt-1">6시간 주기 Cron 실행</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#060913] border border-slate-400/20">
+              <div class="text-[10px] font-mono text-sky-400 mb-1">02. COLLECT</div>
+              <div class="font-bold text-white">APIs &amp; RSS</div>
+              <p class="text-[11px] text-slate-400 mt-1">CISA KEV, NVD, KISA, 보안매체</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#060913] border border-slate-400/20">
+              <div class="text-[10px] font-mono text-indigo-400 mb-1">03. ENRICH</div>
+              <div class="font-bold text-white">LLM 정형화</div>
+              <p class="text-[11px] text-slate-400 mt-1">한글 요약·CVE·MITRE 추출</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#060913] border border-slate-400/20">
+              <div class="text-[10px] font-mono text-emerald-400 mb-1">04. COMMIT</div>
+              <div class="font-bold text-white">breach_data.json</div>
+              <p class="text-[11px] text-slate-400 mt-1">중복 병합(Upsert) 후 자동 커밋</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#060913] border border-slate-400/20">
+              <div class="text-[10px] font-mono text-amber-400 mb-1">05. DEPLOY</div>
+              <div class="font-bold text-white">Static Portal</div>
+              <p class="text-[11px] text-slate-400 mt-1">GitHub Pages / Vercel 무료 호스팅</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="pipeTabSchema" class="hidden">
+          <pre class="bg-[#050811] border border-slate-400/20 rounded-xl p-4 font-mono text-[11px] text-cyan-200 overflow-x-auto leading-relaxed">{
+  "id": "INC-2026-018",
+  "company": "한빛증권",
+  "scope": "KR",
+  "country": "대한민국",
+  "isoNum": "410",
+  "industry": "금융",
+  "date": "2026-12-09",
+  "attackCategory": "엣지·네트워크 장비 취약점",
+  "vendor": "Fortinet FortiOS",
+  "cve": "CVE-2026-21409",
+  "verification": "공식 확인",
+  "dwellDays": 3,
+  "tteDays": 2,
+  "threatActor": "RansomHub",
+  "ttps": ["T1190", "T1078", "T1059"],
+  "exposedData": ["Creds", "PII"],
+  "kisaAlert": true,
+  "pipc72h": true
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-[70] hidden px-4 py-2.5 rounded-xl bg-[#0f172a] border border-cyan-400/45 shadow-2xl text-xs font-semibold text-white"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. MASTER DATASETS (CVEs, Incidents, Live Queue, News)
+    // ---------------------------------------------------------
+    const CVE_DATABASE = {
+      "CVE-2026-21409": {
+        id: "CVE-2026-21409",
+        vendor: "Fortinet",
+        product: "FortiOS SSL-VPN",
+        title: "FortiOS SSL-VPN 원격 코드 실행(Heap Buffer Overflow) 제로데이",
+        cvss: 9.8,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        epss: 96.4,
+        cwe: "CWE-787 (Out-of-bounds Write)",
+        kev: true,
+        poc: true,
+        kevDue: "기한 초과 (D+2)",
+        summary: "인증되지 않은 원격 공격자가 조작된 HTTP 요청을 전송해 SSL-VPN 데몬에서 임의 코드를 실행할 수 있는 치명적 취약점입니다. 금융·인프라 경계 장비에서 활발히 악용 중입니다.",
+        versions: [
+          { product: "FortiOS 7.4", vulnerable: "7.4.0 ~ 7.4.5", patched: "7.4.6 이상" },
+          { product: "FortiOS 7.2", vulnerable: "7.2.0 ~ 7.2.9", patched: "7.2.10 이상" }
+        ],
+        remediation: [
+          "즉시 FortiOS 7.4.6 / 7.2.10 이상 최신 보안 펌웨어로 업그레이드 적용",
+          "업그레이드 불가 시 SSL-VPN 웹 포털 기능을 임시 비활성화하고 IPsec VPN으로 전환",
+          "장비 크래시 로그 및 미인가 로컬 관리자 계정 생성 여부를 즉시 점검"
+        ]
+      },
+      "CVE-2026-25102": {
+        id: "CVE-2026-25102",
+        vendor: "Citrix",
+        product: "NetScaler ADC / Gateway",
+        title: "NetScaler OAuth/AAA 인증 우회 및 세션 탈취 취약점",
+        cvss: 9.4,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+        epss: 92.1,
+        cwe: "CWE-287 (Improper Authentication)",
+        kev: true,
+        poc: true,
+        kevDue: "D-2",
+        summary: "NetScaler Gateway의 OAuth 토큰 검증 결함으로 인해 공격자가 다중 인증(MFA)을 우회하고 내부 원격 세션을 탈취할 수 있습니다. RansomHub 및 Akira 랜섬웨어의 주요 초기 침투 경로입니다.",
+        versions: [
+          { product: "NetScaler ADC 14.1", vulnerable: "14.1-34.41 미만", patched: "14.1-34.42 이상" },
+          { product: "NetScaler ADC 13.1", vulnerable: "13.1-55.33 미만", patched: "13.1-55.34 이상" }
+        ],
+        remediation: [
+          "Citrix 공식 보안 빌드로 즉시 패치 적용",
+          "패치 직후 CLI에서 기존 활성 AAA/ICA 세션을 전면 강제 종료(kill aaa session -all)",
+          "OAuth 엔드포인트에서 사용자 식별자 없이 200 OK를 반환한 로그 소급 감사"
+        ]
+      },
+      "CVE-2026-18842": {
+        id: "CVE-2026-18842",
+        vendor: "Ivanti",
+        product: "Connect Secure / Policy Secure",
+        title: "Ivanti Connect Secure 경로 탐색 기반 인증 우회",
+        cvss: 9.6,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:L",
+        epss: 94.8,
+        cwe: "CWE-22 (Path Traversal)",
+        kev: true,
+        poc: true,
+        kevDue: "기한 초과 (D+5)",
+        summary: "웹 컴포넌트의 경로 탐색 결함을 악용해 인증 없이 관리자 API에 접근하고 웹쉘을 설치할 수 있는 취약점입니다.",
+        versions: [
+          { product: "Connect Secure 22.x", vulnerable: "22.7R2.4 미만", patched: "22.7R2.5 이상" },
+          { product: "Policy Secure", vulnerable: "22.7R1.2 미만", patched: "22.7R1.3 이상" }
+        ],
+        remediation: [
+          "패치 적용 전 반드시 Ivanti External ICT(무결성 검사 도구) 실행",
+          "침해 흔적 발견 시 팩토리 리셋 후 클린 설치 및 연동 AD/LDAP 자격증명 전면 교체",
+          "관리 인터페이스 외부 접근 차단 및 내부 관리망 격리"
+        ]
+      },
+      "CVE-2026-22015": {
+        id: "CVE-2026-22015",
+        vendor: "Palo Alto",
+        product: "PAN-OS Management Interface",
+        title: "PAN-OS 관리 웹 인터페이스 명령어 주입 취약점",
+        cvss: 9.3,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        epss: 88.5,
+        cwe: "CWE-78 (OS Command Injection)",
+        kev: true,
+        poc: true,
+        kevDue: "D-4",
+        summary: "인터넷에 직접 노출된 PAN-OS 관리 포트를 통해 인증 없이 루트 권한 명령어를 실행할 수 있는 취약점입니다.",
+        versions: [
+          { product: "PAN-OS 11.1", vulnerable: "11.1.4-h7 미만", patched: "11.1.4-h7 이상" },
+          { product: "PAN-OS 10.2", vulnerable: "10.2.12-h2 미만", patched: "10.2.12-h2 이상" }
+        ],
+        remediation: [
+          "관리 인터페이스의 인터넷 노출을 즉시 차단하고 신뢰된 내부 IP만 허용",
+          "최신 Hotfix 패치 적용 및 위협 방지(Threat Prevention) 시그니처 활성화",
+          "비정상 관리 세션 및 설정 변경(commit) 이력 점검"
+        ]
+      },
+      "CVE-2026-19504": {
+        id: "CVE-2026-19504",
+        vendor: "Progress / Groupware",
+        product: "MFT & 레거시 그룹웨어 파일 모듈",
+        title: "파일전송(MFT) 및 첨부파일 처리 역직렬화 RCE",
+        cvss: 9.1,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        epss: 85.2,
+        cwe: "CWE-502 (Deserialization of Untrusted Data)",
+        kev: true,
+        poc: true,
+        kevDue: "기한 초과 (D+1)",
+        summary: "대용량 파일전송 및 그룹웨어 첨부파일 업로드 모듈에서 신뢰할 수 없는 객체 역직렬화로 인해 웹쉘 설치 및 데이터 대량 유출이 발생합니다.",
+        versions: [
+          { product: "MFT Transfer 2025", vulnerable: "15.1.3 미만", patched: "15.1.4 이상" },
+          { product: "레거시 그룹웨어 v4", vulnerable: "4.2.1 이하", patched: "4.2.2 보안패치" }
+        ],
+        remediation: [
+          "제조사 긴급 보안 패치 적용 및 업로드 디렉터리 스크립트 실행 권한 제거",
+          "외부 협력사 파일전송 포털 접근을 허용 IP 화이트리스트로 제한",
+          "최근 30일 내 신규 생성된 JSP/ASPX 웹쉘 파일 전수 점검"
+        ]
+      },
+      "CVE-2026-24110": {
+        id: "CVE-2026-24110",
+        vendor: "Enterprise API",
+        product: "REST / GraphQL API Gateway",
+        title: "주문·회원 조회 API 객체 수준 인가 우회(BOLA)",
+        cvss: 8.6,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+        epss: 71.0,
+        cwe: "CWE-639 (Authorization Bypass Through User-Controlled Key)",
+        kev: false,
+        poc: true,
+        kevDue: "해당 없음",
+        summary: "모바일·웹 백엔드 API에서 요청자 세션과 대상 객체 소유권 검증이 누락되어 순차적 ID 열거를 통해 대량 개인정보가 노출됩니다.",
+        versions: [
+          { product: "Custom API GW", vulnerable: "v2.0 ~ v2.8", patched: "v2.9 인가 미들웨어 적용" }
+        ],
+        remediation: [
+          "모든 조회/수정 API에 서버 측 객체 소유권 검증 로직 강제",
+          "순차적 숫자 ID를 UUID v4로 교체하고 IP·토큰 기반 Rate Limiting 적용",
+          "대량 조회 패턴 탐지 WAF 룰 및 이상 행위 알림 구성"
+        ]
+      },
+      "CVE-2026-20311": {
+        id: "CVE-2026-20311",
+        vendor: "Microsoft",
+        product: "Exchange Server On-Premises",
+        title: "Exchange Server 백엔드 역직렬화 원격 코드 실행",
+        cvss: 8.8,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        epss: 81.4,
+        cwe: "CWE-502 (Deserialization)",
+        kev: true,
+        poc: false,
+        kevDue: "D-6",
+        summary: "인증된 공격자가 PowerShell 백엔드 엔드포인트로 악성 페이로드를 전송해 SYSTEM 권한을 획득하고 사내 메일을 탈취합니다.",
+        versions: [
+          { product: "Exchange 2019", vulnerable: "CU14 SU2 미만", patched: "CU14 SU3 이상" }
+        ],
+        remediation: [
+          "Microsoft 월례 보안 업데이트(SU) 즉시 설치",
+          "Exchange Extended Protection(EP) 활성화",
+          "IIS owa/auth 경로 내 비정상 ASPX 웹쉘 존재 여부 점검"
+        ]
+      },
+      "CVE-2026-17720": {
+        id: "CVE-2026-17720",
+        vendor: "SonicWall",
+        product: "SonicOS SSL-VPN",
+        title: "SonicOS 접근 제어 미흡 및 세션 하이재킹",
+        cvss: 8.2,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        epss: 74.5,
+        cwe: "CWE-284 (Improper Access Control)",
+        kev: true,
+        poc: true,
+        kevDue: "D-3",
+        summary: "원격 접속 세션 토큰 검증 결함으로 공격자가 활성 VPN 세션을 가로채 내부망에 침투할 수 있습니다.",
+        versions: [
+          { product: "SonicOS 7.x", vulnerable: "7.1.2-7019 미만", patched: "7.1.3-7015 이상" }
+        ],
+        remediation: [
+          "SonicOS 최신 펌웨어 업그레이드 및 모든 SSL-VPN 사용자 비밀번호 초기화",
+          "MFA 강제 적용 및 미사용 원격 접속 계정 비활성화"
+        ]
+      },
+      "CVE-2026-16205": {
+        id: "CVE-2026-16205",
+        vendor: "Apache",
+        product: "Apache HTTP / Struts",
+        title: "Apache 파일 업로드 경로 조작 원격 코드 실행",
+        cvss: 9.0,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        epss: 79.3,
+        cwe: "CWE-434 (Unrestricted Upload of File)",
+        kev: false,
+        poc: true,
+        kevDue: "해당 없음",
+        summary: "멀티파트 요청 파라미터 처리 중 대소문자 검증 우회로 임의 경로에 실행 파일을 업로드할 수 있습니다.",
+        versions: [
+          { product: "Apache Struts 6.x", vulnerable: "6.4.0 미만", patched: "6.4.1 이상" }
+        ],
+        remediation: [
+          "Apache Struts 6.4.1 이상으로 즉시 패치",
+          "WAF에서 파일 업로드 경로 탐색 시그니처 차단 정책 적용"
+        ]
+      },
+      "CVE-2026-15900": {
+        id: "CVE-2026-15900",
+        vendor: "Jenkins",
+        product: "Jenkins CI/CD Server",
+        title: "Jenkins CLI 임의 파일 읽기 및 시크릿 탈취",
+        cvss: 8.4,
+        vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        epss: 69.8,
+        cwe: "CWE-200 (Exposure of Sensitive Information)",
+        kev: false,
+        poc: true,
+        kevDue: "해당 없음",
+        summary: "빌드 서버 CLI 파서의 파일 참조 기능을 악용해 암호화 키와 클라우드 액세스 토큰을 탈취할 수 있습니다.",
+        versions: [
+          { product: "Jenkins LTS", vulnerable: "2.440.1 미만", patched: "2.440.2 이상" }
+        ],
+        remediation: [
+          "Jenkins 최신 LTS 버전 업데이트 및 외부 인터넷 노출 차단",
+          "노출 의심 시 CI/CD에 저장된 모든 AWS/Git 토큰 즉시 재발급"
+        ]
+      }
+    };
+
+    const INCIDENTS_DATA = [
+      {
+        id: "INC-2026-018", date: "2026-12-09", hoursAgo: 2, scope: "KR", country: "대한민국", isoNum: "410", lat: 37.56, lon: 126.97,
+        company: "한빛증권", industry: "금융", attackCategory: "엣지·네트워크 장비 취약점", vendor: "Fortinet FortiOS",
+        cve: "CVE-2026-21409", verification: "공식 확인", dwellDays: 3, tteDays: 2, threatActor: "RansomHub",
+        ttps: ["T1190", "T1078", "T1059"], exposedData: ["Creds", "PII"], kisaAlert: true, pipc72h: true, regulator: "금융보안원·KISA",
+        summary: "대외 연동망 경계 FortiOS SSL-VPN 제로데이 취약점이 악용되어 관리자 세션 탈취 시도가 포착되었으며 즉시 망 격리 및 금융보안원 신고가 이뤄졌습니다.",
+        timeline: ["12-06 SSL-VPN 데몬 비정상 크래시 발생", "12-08 미인가 로컬 관리자 계정 생성 시도", "12-09 SIEM 경보 탐지 및 긴급 패치·신고"],
+        actions: ["FortiOS 7.4.6 긴급 패치 적용", "연동 AD 관리자 계정 비밀번호 및 토큰 전면 초기화"]
+      },
+      {
+        id: "INC-2026-017", date: "2026-12-09", hoursAgo: 5, scope: "GLOBAL", country: "독일", isoNum: "276", lat: 52.52, lon: 13.40,
+        company: "EuroGrid Energy", industry: "통신·인프라", attackCategory: "랜섬웨어·다중갈취", vendor: "Citrix NetScaler",
+        cve: "CVE-2026-25102", verification: "공식 확인", dwellDays: 4, tteDays: 3, threatActor: "RansomHub",
+        ttps: ["T1190", "T1486", "T1041"], exposedData: ["IP", "Creds"], kisaAlert: false, pipc72h: false, regulator: "BSI Germany",
+        summary: "미패치 NetScaler Gateway의 OAuth 인증 우회 취약점을 통해 침투한 RansomHub 계열이 내부 파일 서버 일부를 암호화하고 데이터를 유출했습니다.",
+        timeline: ["12-05 NetScaler OAuth 세션 탈취", "12-08 내부 파일 서버 측면 이동", "12-09 랜섬웨어 실행 탐지 및 BSI 신고"],
+        actions: ["NetScaler 14.1-34.42 패치 및 활성 AAA 세션 전면 종료", "네트워크 세그멘테이션 강화 및 오프라인 백업 복구"]
+      },
+      {
+        id: "INC-2026-016", date: "2026-12-09", hoursAgo: 7, scope: "KR", country: "대한민국", isoNum: "410", lat: 37.40, lon: 127.10,
+        company: "케이마트몰", industry: "유통·이커머스", attackCategory: "웹·애플리케이션 취약점", vendor: "Enterprise API GW",
+        cve: "CVE-2026-24110", verification: "언론 보도", dwellDays: 4, tteDays: 3, threatActor: "FinScrape",
+        ttps: ["T1190", "T1530"], exposedData: ["PII"], kisaAlert: true, pipc72h: true, regulator: "개보위·KISA",
+        summary: "모바일 앱 주문 조회 API의 객체 수준 인가 검증(BOLA) 누락으로 순차적 주문번호 열거 공격이 발생해 회원 배송지 정보가 노출되었습니다.",
+        timeline: ["12-05 해외 프록시 IP 대량 API 호출 시작", "12-08 WAF 이상 트래픽 패턴 감지", "12-09 인가 검증 핫픽스 배포 및 개보위 신고"],
+        actions: ["주문 조회 API 소유권 검증 미들웨어 강제", "순차 숫자 ID를 UUID v4로 전환 및 Rate Limiting 적용"]
+      },
+      {
+        id: "INC-2026-015", date: "2026-12-09", hoursAgo: 10, scope: "GLOBAL", country: "미국", isoNum: "840", lat: 37.77, lon: -122.41,
+        company: "CloudScale MSP", industry: "IT·클라우드", attackCategory: "공급망·서드파티 침해", vendor: "Palo Alto PAN-OS",
+        cve: "CVE-2026-22015", verification: "공식 확인", dwellDays: 3, tteDays: 2, threatActor: "Scattered Spider",
+        ttps: ["T1199", "T1078", "T1528"], exposedData: ["Creds", "IP"], kisaAlert: false, pipc72h: false, regulator: "US CISA",
+        summary: "외부 노출된 MSP 관리용 PAN-OS 방화벽이 침해된 뒤, 신뢰된 SSO 연동을 통해 다수 고객사 클라우드 OAuth 토큰이 탈취되었습니다.",
+        timeline: ["12-06 PAN-OS 관리 포트 침해", "12-08 고객사 테넌트 OAuth 토큰 추출", "12-09 이상 로그인 탐지 및 연동 토큰 전면 폐기"],
+        actions: ["PAN-OS 관리망 격리 및 긴급 패치", "외부 MSP 연동 OAuth 앱 권한 재검토"]
+      },
+      {
+        id: "INC-2026-014", date: "2026-12-09", hoursAgo: 14, scope: "KR", country: "대한민국", isoNum: "410", lat: 35.18, lon: 129.07,
+        company: "세연메디컬센터", industry: "의료·바이오", attackCategory: "랜섬웨어·다중갈취", vendor: "Citrix NetScaler",
+        cve: "CVE-2026-25102", verification: "공식 확인", dwellDays: 6, tteDays: 3, threatActor: "Akira",
+        ttps: ["T1190", "T1486", "T1490"], exposedData: ["PHI", "PII"], kisaAlert: true, pipc72h: true, regulator: "의료ISAC·KISA",
+        summary: "원격 판독용 VPN 장비 취약점을 통해 침투한 Akira 랜섬웨어가 ESXi 가상화 호스트 일부를 암호화했습니다.",
+        timeline: ["12-03 원격 VPN 취약점 침투", "12-08 ESXi 관리망 접근", "12-09 새벽 백업 서버 암호화 시도 및 KISA 신고"],
+        actions: ["원격 접속 장비 긴급 패치 및 FIDO2 MFA 적용", "ESXi 관리망 분리 및 오프라인 백업 복구"]
+      },
+      {
+        id: "INC-2026-013", date: "2026-12-08", hoursAgo: 20, scope: "GLOBAL", country: "미국", isoNum: "840", lat: 40.71, lon: -74.00,
+        company: "Apex FinServ", industry: "금융", attackCategory: "엣지·네트워크 장비 취약점", vendor: "Ivanti Connect Secure",
+        cve: "CVE-2026-18842", verification: "공식 확인", dwellDays: 4, tteDays: 3, threatActor: "LockBit 4.0",
+        ttps: ["T1190", "T1505.003", "T1041"], exposedData: ["PCI", "PII"], kisaAlert: false, pipc72h: false, regulator: "US SEC",
+        summary: "Ivanti Connect Secure 경로 탐색 취약점으로 웹쉘이 설치되어 내부 결제 정산 서버 일부 파일이 외부로 유출되었습니다.",
+        timeline: ["12-04 Ivanti 웹쉘 설치", "12-07 정산 서버 데이터 압축 반출", "12-08 External ICT 검사로 침해 확인"],
+        actions: ["장비 팩토리 리셋 후 최신 버전 클린 설치", "연동 AD 자격증명 전면 교체"]
+      },
+      {
+        id: "INC-2026-012", date: "2026-12-08", hoursAgo: 23, scope: "KR", country: "대한민국", isoNum: "410", lat: 37.26, lon: 127.02,
+        company: "코어세미텍", industry: "제조·반도체", attackCategory: "웹·애플리케이션 취약점", vendor: "레거시 그룹웨어",
+        cve: "CVE-2026-19504", verification: "언론 보도", dwellDays: 7, tteDays: 5, threatActor: "Cl0p",
+        ttps: ["T1190", "T1505.003", "T1005"], exposedData: ["IP", "PII"], kisaAlert: true, pipc72h: false, regulator: "KISA",
+        summary: "사내 전자결재 그룹웨어 첨부파일 모듈 취약점을 악용해 JSP 웹쉘이 업로드되었고 일부 공정 설계 문서가 유출되었습니다.",
+        timeline: ["12-01 그룹웨어 웹쉘 설치", "12-06 내부 문서 서버 조회", "12-08 이상 아웃바운드 트래픽 탐지"],
+        actions: ["그룹웨어 긴급 패치 및 업로드 경로 실행 권한 제거", "핵심 기술 도면 DRM 강화"]
+      },
+      {
+        id: "INC-2026-011", date: "2026-12-03", hoursAgo: 140, scope: "GLOBAL", country: "영국", isoNum: "826", lat: 51.50, lon: -0.12,
+        company: "BritLogix Freight", industry: "물류·항공", attackCategory: "자격증명 탈취·피싱", vendor: "Microsoft 365 / SSO",
+        cve: null, verification: "공식 확인", dwellDays: 5, tteDays: null, threatActor: "Scattered Spider",
+        ttps: ["T1078", "T1110", "T1530"], exposedData: ["PII", "Creds"], kisaAlert: false, pipc72h: false, regulator: "UK ICO",
+        summary: "인포스틸러에 감염된 협력사 PC에서 탈취된 계정이 MFA 미적용 레거시 물류 포털 로그인에 악용되었습니다.",
+        timeline: ["11-28 협력사 계정 다크웹 유출", "12-01 레거시 포털 대량 조회", "12-03 해외 IP 접속 경보로 계정 차단"],
+        actions: ["협력사 포털 MFA 강제 적용", "레거시 기본 인증 프로토콜 영구 차단"]
+      },
+      {
+        id: "INC-2026-010", date: "2026-12-02", hoursAgo: 165, scope: "GLOBAL", country: "일본", isoNum: "392", lat: 35.67, lon: 139.65,
+        company: "Nippon Telecom Net", industry: "통신·인프라", attackCategory: "웹·애플리케이션 취약점", vendor: "Microsoft Exchange",
+        cve: "CVE-2026-20311", verification: "언론 보도", dwellDays: 6, tteDays: 4, threatActor: "APT-Volt",
+        ttps: ["T1190", "T1505.003", "T1114"], exposedData: ["Creds", "IP"], kisaAlert: false, pipc72h: false, regulator: "JPCERT/CC",
+        summary: "온프레미스 Exchange 서버 원격 코드 실행 취약점을 통해 임직원 이메일 아카이브가 무단 수집되었습니다.",
+        timeline: ["11-26 Exchange 백엔드 취약점 악용", "11-30 메일함 대량 내보내기", "12-02 JPCERT 통보로 침해 인지"],
+        actions: ["Exchange 최신 월례 보안 업데이트 설치", "Extended Protection 활성화"]
+      },
+      {
+        id: "INC-2026-009", date: "2026-12-01", hoursAgo: 190, scope: "KR", country: "대한민국", isoNum: "410", lat: 37.50, lon: 127.03,
+        company: "넥스트클라우드코리아", industry: "IT·클라우드", attackCategory: "클라우드·권한 오구성", vendor: "AWS S3 / IAM",
+        cve: null, verification: "공식 확인", dwellDays: 2, tteDays: null, threatActor: "미상 (자동화 스캐너)",
+        ttps: ["T1530", "T1580"], exposedData: ["PII"], kisaAlert: false, pipc72h: true, regulator: "개보위",
+        summary: "Terraform 배포 스크립트 오설정으로 스테이징 S3 버킷이 일시 퍼블릭 공개되어 비식별화되지 않은 고객 로그가 노출되었습니다.",
+        timeline: ["11-29 배포 스크립트 오류로 버킷 공개", "12-01 보안 연구원 제보로 즉시 비공개 전환 및 개보위 신고"],
+        actions: ["AWS 계정 전역 S3 Block Public Access 활성화", "CI/CD IaC 보안 검사(Checkov) 도입"]
+      },
+      {
+        id: "INC-2026-008", date: "2026-11-29", hoursAgo: 230, scope: "GLOBAL", country: "프랑스", isoNum: "250", lat: 48.85, lon: 2.35,
+        company: "AeroParts France", industry: "제조·반도체", attackCategory: "공급망·서드파티 침해", vendor: "MFT 파일전송",
+        cve: "CVE-2026-19504", verification: "해커 주장", dwellDays: 4, tteDays: 3, threatActor: "Cl0p",
+        ttps: ["T1190", "T1041"], exposedData: ["IP"], kisaAlert: false, pipc72h: false, regulator: "ANSSI",
+        summary: "항공 부품 협력사 도면 교환용 MFT 서버 취약점이 악용되어 기밀 설계 문서가 Cl0p 유출 사이트에 등재되었습니다.",
+        timeline: ["11-25 MFT 서버 역직렬화 공격", "11-29 Cl0p 다크웹 유출 사이트 게시"],
+        actions: ["MFT 긴급 패치 및 외부 접근 IP 제한", "전송 완료 파일 24시간 자동 파기"]
+      },
+      {
+        id: "INC-2026-007", date: "2026-11-27", hoursAgo: 280, scope: "GLOBAL", country: "싱가포르", isoNum: "702", lat: 1.35, lon: 103.81,
+        company: "Pacific Maritime", industry: "물류·항공", attackCategory: "랜섬웨어·다중갈취", vendor: "SonicWall SSL-VPN",
+        cve: "CVE-2026-17720", verification: "해커 주장", dwellDays: 5, tteDays: 4, threatActor: "Akira",
+        ttps: ["T1190", "T1486"], exposedData: ["PII", "PCI"], kisaAlert: false, pipc72h: false, regulator: "CSA Singapore",
+        summary: "SonicOS SSL-VPN 세션 하이재킹 취약점을 통해 침투한 Akira 그룹이 선하증권 및 화주 정산 데이터를 탈취했다고 주장했습니다.",
+        timeline: ["11-22 SonicOS VPN 침투", "11-27 Akira 다크웹 샘플 공개"],
+        actions: ["SonicOS 최신 펌웨어 업그레이드", "전 사용자 VPN 비밀번호 초기화"]
+      },
+      {
+        id: "INC-2026-006", date: "2026-11-25", hoursAgo: 330, scope: "KR", country: "대한민국", isoNum: "410", lat: 37.55, lon: 126.92,
+        company: "대한페이먼트", industry: "금융", attackCategory: "엣지·네트워크 장비 취약점", vendor: "Fortinet FortiOS",
+        cve: "CVE-2026-21409", verification: "공식 확인", dwellDays: 3, tteDays: 2, threatActor: "LockBit 4.0",
+        ttps: ["T1190", "T1059", "T1021"], exposedData: ["PCI", "Creds"], kisaAlert: true, pipc72h: true, regulator: "금융보안원",
+        summary: "결제 중계망 경계 FortiOS 장비 취약점 악용 시도가 탐지되어 일부 테스트 DB 접근 흔적이 확인되었습니다.",
+        timeline: ["11-22 경계 장비 취약점 침투", "11-25 EDR 이상 프로세스 탐지 및 격리"],
+        actions: ["FortiOS 긴급 패치", "결제 API 시크릿 키 전면 로테이션"]
+      },
+      {
+        id: "INC-2026-005", date: "2026-11-22", hoursAgo: 400, scope: "GLOBAL", country: "호주", isoNum: "036", lat: -33.86, lon: 151.20,
+        company: "Sydney Health Group", industry: "의료·바이오", attackCategory: "랜섬웨어·다중갈취", vendor: "Ivanti Connect Secure",
+        cve: "CVE-2026-18842", verification: "공식 확인", dwellDays: 4, tteDays: 3, threatActor: "RansomHub",
+        ttps: ["T1190", "T1486", "T1041"], exposedData: ["PHI", "PII"], kisaAlert: false, pipc72h: false, regulator: "ACSC",
+        summary: "원격 근무용 Ivanti VPN 취약점을 악용해 환자 예약 시스템 및 일부 진료 기록이 유출되었습니다.",
+        timeline: ["11-18 Ivanti 취약점 침투", "11-22 환자 포털 장애 및 랜섬노트 발견"],
+        actions: ["Ivanti 클린 설치 및 네트워크 세그멘테이션 강화"]
+      },
+      {
+        id: "INC-2026-004", date: "2026-11-19", hoursAgo: 470, scope: "GLOBAL", country: "캐나다", isoNum: "124", lat: 43.65, lon: -79.38,
+        company: "MapleTech SaaS", industry: "IT·클라우드", attackCategory: "공급망·서드파티 침해", vendor: "Jenkins CI/CD",
+        cve: "CVE-2026-15900", verification: "공식 확인", dwellDays: 3, tteDays: 5, threatActor: "Scattered Spider",
+        ttps: ["T1190", "T1552", "T1199"], exposedData: ["Creds", "IP"], kisaAlert: false, pipc72h: false, regulator: "CCCS",
+        summary: "외부 노출된 Jenkins 빌드 서버의 임의 파일 읽기 취약점으로 배포용 클라우드 키가 탈취되었습니다.",
+        timeline: ["11-16 Jenkins CLI 취약점 악용", "11-19 비정상 AWS IAM 호출 탐지"],
+        actions: ["Jenkins LTS 업그레이드 및 VPN 내부 격리", "클라우드 액세스 키 전면 재발급"]
+      },
+      {
+        id: "INC-2026-003", date: "2026-11-16", hoursAgo: 540, scope: "KR", country: "대한민국", isoNum: "410", lat: 36.35, lon: 127.38,
+        company: "유니온로지스", industry: "물류·항공", attackCategory: "자격증명 탈취·피싱", vendor: "Microsoft 365 / SSO",
+        cve: null, verification: "언론 보도", dwellDays: 5, tteDays: null, threatActor: "FinScrape",
+        ttps: ["T1566", "T1078", "T1114"], exposedData: ["PII", "Creds"], kisaAlert: true, pipc72h: true, regulator: "개보위·KISA",
+        summary: "화물 정산 담당자를 노린 스피어피싱 메일로 사내 계정 정보가 탈취되어 화주 연락처 일부가 유출되었습니다.",
+        timeline: ["11-11 피싱 링크 클릭 및 계정 탈취", "11-16 해외 로그인 경보 탐지 및 계정 잠금"],
+        actions: ["전 임직원 FIDO2 MFA 도입", "피싱 메일 모의훈련 및 DMARC 적용"]
+      },
+      {
+        id: "INC-2026-002", date: "2026-11-12", hoursAgo: 640, scope: "GLOBAL", country: "미국", isoNum: "840", lat: 47.60, lon: -122.33,
+        company: "NorthStar Retail", industry: "유통·이커머스", attackCategory: "웹·애플리케이션 취약점", vendor: "Apache Struts",
+        cve: "CVE-2026-16205", verification: "공식 확인", dwellDays: 4, tteDays: 4, threatActor: "LockBit 4.0",
+        ttps: ["T1190", "T1505.003"], exposedData: ["PCI", "PII"], kisaAlert: false, pipc72h: false, regulator: "US FTC",
+        summary: "온라인 쇼핑몰 결제 보조 서버의 Apache Struts 파일 업로드 취약점을 통해 웹쉘이 설치되었습니다.",
+        timeline: ["11-08 Apache 파일 업로드 공격", "11-12 WAF 이상 응답 탐지 및 서버 격리"],
+        actions: ["Apache Struts 6.4.1 패치", "결제 구간 망분리 및 WAF 룰 보강"]
+      },
+      {
+        id: "INC-2026-001", date: "2026-11-08", hoursAgo: 730, scope: "GLOBAL", country: "네덜란드", isoNum: "528", lat: 52.36, lon: 4.90,
+        company: "Benelux Semiconductor", industry: "제조·반도체", attackCategory: "엣지·네트워크 장비 취약점", vendor: "Palo Alto PAN-OS",
+        cve: "CVE-2026-22015", verification: "언론 보도", dwellDays: 3, tteDays: 2, threatActor: "APT-Volt",
+        ttps: ["T1190", "T1059", "T1005"], exposedData: ["IP"], kisaAlert: false, pipc72h: false, regulator: "NCSC-NL",
+        summary: "연구망 경계 PAN-OS 장비 명령어 주입 취약점을 통해 일부 반도체 패키징 기술 문서가 유출되었습니다.",
+        timeline: ["11-05 PAN-OS 취약점 침투", "11-08 연구망 이상 트래픽 탐지 및 차단"],
+        actions: ["PAN-OS 긴급 패치 및 관리 포트 외부 차단"]
+      }
+    ];
+
+    const LIVE_INCOMING_QUEUE = [
+      {
+        id: "INC-LIVE-019", date: "2026-12-09", scope: "GLOBAL", country: "미국", isoNum: "840", lat: 41.87, lon: -87.62,
+        company: "Stratos FinTech", industry: "금융", attackCategory: "랜섬웨어·다중갈취", vendor: "Fortinet FortiOS",
+        cve: "CVE-2026-21409", verification: "해커 주장", dwellDays: 2, tteDays: 2, threatActor: "RansomHub",
+        ttps: ["T1190", "T1486", "T1041"], exposedData: ["PCI", "PII"], kisaAlert: false, pipc72h: false, regulator: "US CISA",
+        feedSource: "Ransomware.live v2",
+        summary: "RansomHub 유출 사이트에 신규 등재되었으며 경계 FortiOS SSL-VPN 제로데이를 통해 가맹점 정산 DB 320GB를 탈취했다고 주장했습니다.",
+        timeline: ["12-07 FortiOS SSL-VPN 침투 의심", "12-09 RansomHub 다크웹 유출 사이트 등재"],
+        actions: ["FortiOS 7.4.6 긴급 업그레이드", "가맹점 정산 API 키 및 외부 연동 시크릿 선제적 로테이션"]
+      },
+      {
+        id: "INC-LIVE-020", date: "2026-12-09", scope: "KR", country: "대한민국", isoNum: "410", lat: 37.39, lon: 127.11,
+        company: "그린바이오연구소", industry: "의료·바이오", attackCategory: "엣지·네트워크 장비 취약점", vendor: "Citrix NetScaler",
+        cve: "CVE-2026-25102", verification: "공식 확인", dwellDays: 1, tteDays: 3, threatActor: "Akira",
+        ttps: ["T1190", "T1078"], exposedData: ["IP", "PHI"], kisaAlert: true, pipc72h: true, regulator: "KISA",
+        feedSource: "KISA 보안공지",
+        summary: "임상 연구소 원격 접속용 NetScaler 장비에서 OAuth 인증 우회 공격이 실시간 탐지되어 내부망 격리 및 KISA 현장 지원이 개시되었습니다.",
+        timeline: ["12-09 08:15 비정상 OAuth 200 OK 세션 탐지", "12-09 09:05 연구망 격리 및 KISA 신고"],
+        actions: ["NetScaler 14.1-34.42 즉시 패치 및 세션 전면 강제 종료", "연구망 접속 계정 MFA 재발급"]
+      },
+      {
+        id: "INC-LIVE-021", date: "2026-12-09", scope: "GLOBAL", country: "일본", isoNum: "392", lat: 34.69, lon: 135.50,
+        company: "Kansai Precision Robotics", industry: "제조·반도체", attackCategory: "공급망·서드파티 침해", vendor: "MFT 파일전송",
+        cve: "CVE-2026-19504", verification: "언론 보도", dwellDays: 3, tteDays: 3, threatActor: "Cl0p",
+        ttps: ["T1190", "T1505.003", "T1041"], exposedData: ["IP"], kisaAlert: false, pipc72h: false, regulator: "JPCERT/CC",
+        feedSource: "글로벌 보안 RSS",
+        summary: "협력사 설계 파일 교환용 MFT 서버의 역직렬화 취약점이 악용되어 로봇 제어 펌웨어 문서 일부가 외부로 반출되었습니다.",
+        timeline: ["12-06 MFT 서버 역직렬화 페이로드 수신", "12-09 JPCERT/CC 침해 경보 통보"],
+        actions: ["MFT 서버 긴급 패치 및 협력사 고정 IP 화이트리스트 적용", "전송 파일 24시간 자동 파기 정책 적용"]
+      },
+      {
+        id: "INC-LIVE-022", date: "2026-12-09", scope: "KR", country: "대한민국", isoNum: "410", lat: 37.51, lon: 127.05,
+        company: "프라임핀테크", industry: "금융", attackCategory: "웹·애플리케이션 취약점", vendor: "Enterprise API GW",
+        cve: "CVE-2026-24110", verification: "공식 확인", dwellDays: 2, tteDays: 3, threatActor: "FinScrape",
+        ttps: ["T1190", "T1530"], exposedData: ["PII", "PCI"], kisaAlert: true, pipc72h: true, regulator: "금융보안원·개보위",
+        feedSource: "KISA 보안공지",
+        summary: "간편결제 거래내역 조회 API에서 인가 검증 누락이 탐지되어 일부 회원의 마스킹되지 않은 연락처 조회 시도가 차단되었습니다.",
+        timeline: ["12-07 비정상 반복 API 조회 발생", "12-09 WAF 차단 및 긴급 핫픽스 배포"],
+        actions: ["API 객체 소유권 검증 로직 전수 점검", "개보위 72시간 내 유출 신고 및 통지 진행"]
+      }
+    ];
+
+    const INITIAL_NEWS = [
+      {
+        id: "NEWS-10", origin: "KR", source: "보안뉴스", timeAgo: "12분 전", category: "취약점·제로데이", severity: "CRITICAL",
+        url: "https://www.boannews.com/media/view.asp?idx=135842",
+        title: "[긴급] 국내 금융권 대외 SSL-VPN 장비서 FortiOS 제로데이 악용 정황… KISA 긴급 패치 권고",
+        summary: "금융보안원과 KISA는 국내 금융권 대외 연동 구간에 배치된 FortiOS SSL-VPN 장비에서 CVE-2026-21409 제로데이 악용 시도가 포착됐다며 7.4.6 이상 최신 펌웨어로 즉시 업데이트할 것을 권고했습니다.",
+        fullKo: "한국인터넷진흥원(KISA)과 금융보안원은 9일 국내 주요 금융기관 및 대외 연동망에 구축된 Fortinet FortiOS SSL-VPN 장비에서 원격 코드 실행 제로데이 취약점(CVE-2026-21409)을 악용한 침투 시도가 확인됐다고 밝혔다. 공격자는 인증 없이 특수하게 조작된 HTTP 요청을 전송해 SSL-VPN 데몬 메모리를 손상시키고 관리자 권한을 탈취한 것으로 파악됐다. 당국은 FortiOS 7.4.6 및 7.2.10 이상 최신 보안 펌웨어로 즉시 업데이트하고, 패치 적용 전까지 SSL-VPN 웹 포털 기능을 임시 비활성화할 것을 강력히 권고했다.",
+        impact: "국내 금융·기업 대외 연동 SSL-VPN 자산 전반",
+        cve: "CVE-2026-21409",
+        checkpoints: [
+          "외부 노출된 FortiOS SSL-VPN 장비의 펌웨어 버전 전수 조사 및 7.4.6 긴급 패치",
+          "장비 크래시 로그 및 미인가 로컬 관리자 계정 생성 여부 즉시 점검",
+          "KISA 보호나라 공유 침해지표(IoC)를 방화벽·SIEM 탐지 룰에 반영"
+        ]
+      },
+      {
+        id: "NEWS-09", origin: "GLOBAL", source: "BleepingComputer", timeAgo: "26분 전", category: "랜섬웨어", severity: "CRITICAL",
+        url: "https://www.bleepingcomputer.com/news/security/ransomhub-exploits-netscaler-oauth-bypass-against-eu-energy-firms/",
+        title: "RansomHub 랜섬웨어, 미패치 NetScaler 인증 우회 악용해 유럽 에너지 기업 공격",
+        summary: "유럽 전역의 에너지·인프라 운영사를 겨냥한 RansomHub 공격 캠페인이 Citrix NetScaler의 신규 OAuth 인증 우회 취약점(CVE-2026-25102)을 초기 침투 경로로 악용하고 있는 것으로 분석되었습니다.",
+        fullKo: "유럽 전역의 에너지 및 기간망 운영사를 표적으로 삼은 RansomHub 랜섬웨어 계열 공격자들이 미패치 Citrix NetScaler ADC 및 Gateway 장비의 OAuth 인증 우회 취약점(CVE-2026-25102)을 대규모로 악용하고 있다. 침해사고 대응팀 분석에 따르면 공격자는 다중 인증(MFA)을 우회해 활성 원격 세션을 탈취한 뒤 72시간 이내에 내부 파일 서버와 가상화 인프라로 측면 이동했다. 보안 전문가들은 최신 빌드(14.1-34.42 이상) 적용 직후 반드시 기존 활성 AAA/ICA 세션을 전면 강제 종료해야 탈취된 토큰의 재사용을 막을 수 있다고 강조했다.",
+        fullEn: "RansomHub ransomware affiliates are actively exploiting a critical OAuth authentication bypass vulnerability (CVE-2026-25102) in unpatched Citrix NetScaler ADC and Gateway appliances to breach European energy and utility providers. Incident responders report that threat actors hijack valid remote sessions without triggering MFA and pivot laterally to internal file servers within 72 hours. Security advisories urge administrators to immediately upgrade to build 14.1-34.42 or later and terminate all existing active AAA/ICA sessions via CLI to invalidate stolen tokens.",
+        impact: "유럽 에너지·인프라 운영사 및 NetScaler Gateway 운영 기업",
+        cve: "CVE-2026-25102",
+        checkpoints: [
+          "NetScaler ADC/Gateway 14.1-34.42 이상 최신 빌드로 즉시 업그레이드",
+          "패치 직후 CLI 명령으로 기존 활성 AAA/ICA 세션을 전면 종료해 탈취 토큰 무효화",
+          "OAuth 엔드포인트 비정상 200 OK 응답 로그 소급 감사"
+        ]
+      },
+      {
+        id: "NEWS-08", origin: "KR", source: "데일리시큐", timeAgo: "1시간 전", category: "개인정보 유출", severity: "HIGH",
+        url: "https://www.dailysecu.com/news/articleView.html?idxno=162410",
+        title: "국내 대형 이커머스 주문 조회 API서 BOLA 인가 우회 발생… 회원 배송지 대량 노출",
+        summary: "모바일 앱 백엔드 API 게이트웨이에서 요청자 소유권 검증이 누락되면서 자동화 스크립트에 의해 회원 연락처와 배송지 정보가 수집되었습니다. 개보위는 72시간 내 신고 및 통지 적정성을 조사 중입니다.",
+        fullKo: "국내 대형 이커머스 플랫폼의 모바일 앱 주문 조회 API에서 객체 수준 인가 검증(BOLA)이 누락되어 다수 회원의 배송지와 연락처가 노출되는 사고가 발생했다. 공격자는 정상 로그인 토큰을 발급받은 뒤 순차적으로 증가하는 주문번호 파라미터를 자동화 스크립트로 대량 호출해 타인의 주문 정보를 수집한 것으로 확인됐다. 해당 기업은 API 핫픽스를 배포하고 개인정보보호위원회에 유출 신고를 완료했으며, 당국은 72시간 내 통지 이행 여부와 접근통제 조치 적정성을 점검할 예정이다.",
+        impact: "이커머스 회원 배송지·연락처 개인정보(PII)",
+        cve: "CVE-2026-24110",
+        checkpoints: [
+          "모든 REST/GraphQL 조회 API에 객체 수준 인가(BOLA) 서버 측 검증 강제",
+          "순차적 숫자 ID 대신 UUID v4 도입 및 IP 기반 Rate Limiting 적용",
+          "개인정보보호법 제34조 72시간 내 신고·통지 대응 절차 점검"
+        ]
+      },
+      {
+        id: "NEWS-07", origin: "GLOBAL", source: "The Hacker News", timeAgo: "2시간 전", category: "공급망·계정탈취", severity: "CRITICAL",
+        url: "https://thehackernews.com/2026/12/scattered-spider-compromises-msp-panos-oauth-tokens.html",
+        title: "Scattered Spider, MSP 협력사 PAN-OS 침해 후 고객사 클라우드 OAuth 토큰 연쇄 탈취",
+        summary: "금전 목적 위협 그룹 Scattered Spider가 관리형 보안 서비스(MSP) 업체의 미패치 PAN-OS 관리 포트를 침해한 뒤, 신뢰된 서드파티 SSO 세션을 악용해 다수 SaaS 고객사 테넌트에 침투한 정황이 포착되었습니다.",
+        fullKo: "금전 목적의 지능형 위협 그룹 Scattered Spider가 북미 관리형 보안 서비스(MSP) 업체의 인터넷 노출 PAN-OS 관리 인터페이스(CVE-2026-22015)를 침해한 뒤, 연동된 고객사 클라우드 OAuth 토큰을 연쇄 탈취한 사실이 드러났다. 공격자는 MSP가 보유한 크로스 테넌트 관리 권한을 악용해 다수 기업 고객의 SaaS 스토리지와 시크릿 저장소에 접근했다. 보안 당국은 방화벽 관리 포트의 인터넷 직접 노출을 즉시 차단하고, 외부 MSP 연동 OAuth 앱의 권한을 최소 권한 원칙에 따라 재점검할 것을 권고했다.",
+        fullEn: "The financially motivated threat group Scattered Spider has compromised internet-exposed Palo Alto Networks PAN-OS management interfaces (CVE-2026-22015) belonging to a major North American MSP, subsequently harvesting cross-tenant OAuth tokens to infiltrate downstream SaaS customers. By abusing trusted third-party SSO delegations, the attackers accessed cloud secret vaults without triggering standard endpoint alerts. Defenders are advised to restrict management interfaces strictly to internal networks and audit all third-party OAuth application permissions.",
+        impact: "MSP 연동 다수 기업 클라우드(SaaS/IAM) 테넌트",
+        cve: "CVE-2026-22015",
+        checkpoints: [
+          "PAN-OS 관리 인터페이스의 인터넷 직접 노출을 즉시 차단하고 관리망으로 격리",
+          "외부 MSP·협력사 연동 OAuth 앱 권한을 최소 권한 원칙으로 재검토",
+          "Cross-Tenant 대량 시크릿 조회 행위에 대한 Cloud IAM 경보 룰 추가"
+        ]
+      },
+      {
+        id: "NEWS-06", origin: "KR", source: "KISA 보안공지", timeAgo: "3시간 전", category: "랜섬웨어", severity: "HIGH",
+        url: "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&nttId=71540",
+        title: "국내 의료기관 원격 접속 장비 노린 Akira 랜섬웨어 주의보… ESXi 백업 서버 집중 타깃",
+        summary: "한국인터넷진흥원(KISA)과 의료ISAC은 최근 국내 병원·헬스케어 기관의 원격 접속 VPN 취약점을 통해 침투한 뒤 가상화 호스트(ESXi)와 백업 스토리지를 암호화하는 Akira 랜섬웨어 피해에 주의를 당부했습니다.",
+        fullKo: "한국인터넷진흥원(KISA)과 의료ISAC은 최근 국내 중대형 의료기관의 원격 판독 및 재택 접속용 VPN 장비 취약점을 노린 Akira 랜섬웨어 공격이 증가하고 있다며 긴급 주의보를 발령했다. 공격자는 주말 및 심야 시간대를 노려 내부망에 침투한 뒤 VMware ESXi 가상화 호스트와 네트워크 연결 백업 스토리지를 우선 암호화하는 특징을 보였다. KISA는 원격 접속 장비의 최신 보안 패치 적용, FIDO2 기반 다중 인증 도입, 오프라인 불변(Immutable) 백업 구성을 필수 대응 조치로 안내했다.",
+        impact: "국내 의료기관 원격 접속망 및 가상화 백업 인프라",
+        cve: "CVE-2026-25102",
+        checkpoints: [
+          "원격 진료·판독용 VPN 장비의 최신 보안 패치 적용 및 FIDO2 MFA 강제",
+          "ESXi 관리망 분리 및 오프라인 불변(Immutable) 백업 복구 테스트 수행",
+          "vssadmin·esxcli 기반 비정상 VM 강제 종료 행위 EDR 탐지 강화"
+        ]
+      },
+      {
+        id: "NEWS-05", origin: "GLOBAL", source: "SecurityWeek", timeAgo: "4시간 전", category: "취약점·제로데이", severity: "CRITICAL",
+        url: "https://www.securityweek.com/cisa-warns-ivanti-connect-secure-cve-2026-18842-kev-deadline/",
+        title: "CISA, Ivanti Connect Secure 인증 우회(CVE-2026-18842) KEV 긴급 패치 기한 도래 경고",
+        summary: "미국 CISA는 LockBit 4.0 등 주요 랜섬웨어 그룹이 Ivanti Connect Secure 경로 탐색 인증 우회 취약점을 활발히 악용하고 있다며, 패치 전 반드시 외부 무결성 검사 도구(ICT)로 침해 흔적을 먼저 확인하라고 강조했습니다.",
+        fullKo: "미국 사이버보안 및 인프라 보안국(CISA)은 Ivanti Connect Secure 및 Policy Secure의 경로 탐색 인증 우회 취약점(CVE-2026-18842)에 대한 KEV 긴급 패치 기한이 도래했다고 경고했다. LockBit 4.0을 포함한 다수 공격 그룹이 이미 해당 취약점을 통해 웹쉘을 설치하고 내부 자격증명을 탈취한 사례가 다수 보고됐다. CISA는 단순 펌웨어 업그레이드만으로는 기존에 심어진 웹쉘이 제거되지 않을 수 있으므로, 패치 전 반드시 외부 무결성 검사 도구(External ICT)를 실행하고 침해 의심 시 팩토리 리셋 후 클린 설치할 것을 지시했다.",
+        fullEn: "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has issued an urgent reminder as the Known Exploited Vulnerabilities (KEV) remediation deadline arrives for Ivanti Connect Secure path traversal flaw CVE-2026-18842. Multiple ransomware groups, including LockBit 4.0 affiliates, have deployed persistent web shells on unpatched appliances. CISA emphasizes that applying the patch alone does not remove existing implants, urging organizations to run the External Integrity Checker Tool (ICT) and perform a full factory reset if compromise is suspected.",
+        impact: "글로벌 기업·기관 Ivanti Connect Secure VPN 장비",
+        cve: "CVE-2026-18842",
+        checkpoints: [
+          "패치 전 Ivanti External ICT 실행으로 웹쉘 및 변조 파일 잔존 여부 검증",
+          "침해 의심 시 팩토리 리셋 후 최신 펌웨어 클린 설치 및 연동 자격증명 전면 교체",
+          "KEV 마감 기한 초과 자산에 대한 긴급 격리 조치 시행"
+        ]
+      }
+    ];
+
+    const FRESH_NEWS_QUEUE = [
+      {
+        id: "NEWS-LIVE-01", origin: "GLOBAL", source: "The Hacker News", timeAgo: "방금 전", category: "랜섬웨어", severity: "CRITICAL",
+        url: "https://thehackernews.com/2026/12/stratos-fintech-listed-on-ransomhub-fortios-zero-day.html",
+        title: "[속보] 북미 핀테크 결제사 Stratos, FortiOS 제로데이 침해로 RansomHub 유출 사이트 등재",
+        summary: "미국 핀테크 결제사 Stratos FinTech의 가맹점 정산 DB 320GB를 탈취했다는 주장이 방금 전 RansomHub 유출 사이트에 게시되었습니다. 경계 FortiOS SSL-VPN 제로데이 악용이 의심됩니다.",
+        fullKo: "북미 핀테크 결제 중계사 Stratos FinTech가 RansomHub 랜섬웨어 유출 사이트에 신규 피해 기업으로 등재됐다. 공격 그룹은 가맹점 정산 데이터베이스와 고객 KYC 문서 등 총 320GB 규모의 내부 데이터를 확보했다고 주장하며 72시간 내 협상을 요구했다. 초기 분석 결과 인터넷에 노출된 경계 FortiOS SSL-VPN 장비의 제로데이 취약점(CVE-2026-21409)이 침투 경로로 지목되고 있다.",
+        fullEn: "North American payment processor Stratos FinTech has just been listed on the RansomHub ransomware leak site, with attackers claiming to have exfiltrated 320GB of merchant settlement databases and KYC documentation. Preliminary telemetry links the intrusion to an unpatched perimeter FortiOS SSL-VPN appliance vulnerable to zero-day flaw CVE-2026-21409.",
+        impact: "북미 핀테크 결제사 가맹점 정산 DB 및 고객 KYC 문서",
+        cve: "CVE-2026-21409",
+        checkpoints: [
+          "금융·결제 연동 DMZ FortiOS 장비의 7.4.6 긴급 패치 적용 여부 재확인",
+          "가맹점 정산 API 키 및 외부 연동 시크릿 선제적 로테이션",
+          "Ransomware.live 피드 기반 다크웹 샘플 진위 검증 착수"
+        ]
+      },
+      {
+        id: "NEWS-LIVE-02", origin: "KR", source: "보안뉴스", timeAgo: "방금 전", category: "취약점·제로데이", severity: "CRITICAL",
+        url: "https://www.boannews.com/media/view.asp?idx=135855",
+        title: "[속보] 국내 제약·바이오 연구소 원격 접속망 침해 탐지… KISA 긴급 현장 지원 착수",
+        summary: "국내 바이오 제약사의 임상 연구소 원격 접속용 NetScaler 장비에서 인증 우회 공격 시도가 실시간 탐지되어 내부망 격리 조치가 이뤄졌습니다. KISA 긴급 대응팀이 침해 규모를 분석 중입니다.",
+        fullKo: "국내 주요 바이오 제약사 산하 임상 연구소의 원격 접속용 NetScaler Gateway 장비에서 비정상 OAuth 인증 우회 시도가 실시간 보안 관제(SOC)에 의해 탐지됐다. 해당 기관은 즉시 원격 접속망을 내부 연구망과 분리하고 한국인터넷진흥원(KISA)에 침해사고를 신고했으며, KISA 긴급 현장 지원팀이 투입되어 임상 데이터 접근 여부와 침해 흔적을 정밀 분석 중이다.",
+        impact: "국내 바이오 연구소 원격 접속망 및 임상 연구 데이터",
+        cve: "CVE-2026-25102",
+        checkpoints: [
+          "연구망·개발망 분리 구간의 원격 접속 게이트웨이 최신 보안 패치 즉시 적용",
+          "임상·연구 데이터 스토리지 접근 계정 MFA 재발급 및 권한 최소화",
+          "EDR 기반 파일 대량 암호화 및 비정상 원격 세션 즉시 차단 정책 점검"
+        ]
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. APPLICATION STATE
+    // ---------------------------------------------------------
+    const appState = {
+      mainTab: "dashboard",
+      scope: "ALL",
+      trendWindow: "30d",
+      trendView: "overall",
+      filters: {
+        search: "",
+        industry: "ALL",
+        verify: "ALL",
+        country: null,
+        attackCategory: null,
+        cve: null,
+        ttp: null
+      },
+      cveFilter: "ALL",
+      live: {
+        subTab: "stream",
+        autoRunning: true,
+        intervalSec: 8,
+        countdown: 8,
+        queueIdx: 0,
+        newReceived: 0,
+        unreadBadge: 0,
+        streamEvents: [],
+        logs: [],
+        feedHealth: [
+          { name: "CISA KEV JSON", status: "ONLINE", latencyMs: 118 },
+          { name: "NVD / FIRST EPSS", status: "ONLINE", latencyMs: 164 },
+          { name: "Ransomware.live v2", status: "ONLINE", latencyMs: 192 },
+          { name: "KISA 보안공지", status: "ONLINE", latencyMs: 89 },
+          { name: "글로벌 보안 RSS", status: "ONLINE", latencyMs: 134 }
+        ]
+      },
+      dataSource: {
+        mode: "DEMO",
+        updatedAt: null,
+        llmProvider: null,
+        feedUrl: "./data/breach_data.json"
+      },
+      news: {
+        origin: "ALL",
+        category: "ALL",
+        search: "",
+        items: INITIAL_NEWS.map((n) => ({ ...n })),
+        freshIdx: 0
+      },
+      map: {
+        ready: false,
+        showArcs: true,
+        svg: null,
+        g: null,
+        zoom: null,
+        projection: null,
+        path: null,
+        countriesData: null
+      },
+      chart: null
+    };
+
+    let liveTimerId = null;
+
+    // ---------------------------------------------------------
+    // 3. INITIALIZATION
+    // ---------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        initLiveState();
+        renderAllDashboard();
+        renderCveWatchlist();
+        renderLiveNews();
+      } catch (err) {
+        console.error("Core UI init error:", err);
+      }
+
+      try {
+        initWorldMap();
+      } catch (err) {
+        console.error("World Map init error:", err);
+        showMapFallback("지도 엔진 초기화 중 일시적 오류가 발생했습니다.");
+      }
+
+      try {
+        renderMonthlyChart();
+      } catch (err) {
+        console.error("Chart init error:", err);
+      }
+
+      loadLiveFeedData(false);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDrawer();
+          closeCveModal();
+          closeNewsModal();
+          closePipelineModal();
+        }
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 4. NAVIGATION & GLOBAL SCOPE
+    // ---------------------------------------------------------
+    function switchMainTab(tab) {
+      appState.mainTab = tab;
+      document.getElementById("viewDashboard").classList.toggle("hidden", tab !== "dashboard");
+      document.getElementById("viewLive").classList.toggle("hidden", tab !== "live");
+      document.getElementById("viewCve").classList.toggle("hidden", tab !== "cve");
+
+      document.querySelectorAll("[data-main-tab]").forEach((btn) => {
+        const active = btn.getAttribute("data-main-tab") === tab;
+        if (active) {
+          btn.className = "main-tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-500/20 text-cyan-200 border border-cyan-400/35 flex items-center gap-1.5";
+        } else {
+          btn.className = "main-tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white border border-transparent flex items-center gap-1.5";
+        }
+      });
+
+      if (tab === "live") {
+        appState.live.unreadBadge = 0;
+        const badge = document.getElementById("navLiveBadge");
+        if (badge) badge.classList.add("hidden");
+      }
+      if (tab === "cve") {
+        renderCveWatchlist();
+      }
+    }
+
+    function setGlobalScope(scope) {
+      appState.scope = scope;
+      appState.filters.country = null;
+
+      document.querySelectorAll("[data-scope-btn]").forEach((btn) => {
+        const active = btn.getAttribute("data-scope-btn") === scope;
+        btn.className = active
+          ? "scope-btn px-2.5 py-1 rounded-lg font-bold bg-cyan-500/20 text-cyan-200 transition-all"
+          : "scope-btn px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition-all";
+      });
+
+      renderAllDashboard();
+      if (appState.map.ready) {
+        updateWorldMapData();
+        if (scope === "KR") zoomMapPreset("kr");
+        else if (scope === "ALL") zoomMapPreset("global");
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 5. FILTERING & DASHBOARD RENDERING
+    // ---------------------------------------------------------
+    function getScopedIncidents() {
+      if (appState.scope === "ALL") return INCIDENTS_DATA;
+      return INCIDENTS_DATA.filter((d) => d.scope === appState.scope);
+    }
+
+    function getFilteredIncidents() {
+      const f = appState.filters;
+      return getScopedIncidents().filter((d) => {
+        if (f.industry !== "ALL" && d.industry !== f.industry) return false;
+        if (f.verify !== "ALL" && d.verification !== f.verify) return false;
+        if (f.country && d.country !== f.country) return false;
+        if (f.attackCategory && d.attackCategory !== f.attackCategory) return false;
+        if (f.cve && d.cve !== f.cve) return false;
+        if (f.ttp && !(d.ttps || []).includes(f.ttp)) return false;
+        if (f.search) {
+          const hay = `${d.company} ${d.country} ${d.industry} ${d.vendor} ${d.cve || ""} ${d.attackCategory} ${(d.ttps || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(f.search)) return false;
+        }
+        return true;
+      });
+    }
+
+    function onFilterChange() {
+      appState.filters.search = (document.getElementById("feedSearchInput").value || "").trim().toLowerCase();
+      appState.filters.industry = document.getElementById("feedIndustrySelect").value;
+      appState.filters.verify = document.getElementById("feedVerifySelect").value;
+      renderIncidentFeed();
+      renderActiveFilterChips();
+    }
+
+    function resetAllFilters() {
+      appState.filters = { search: "", industry: "ALL", verify: "ALL", country: null, attackCategory: null, cve: null, ttp: null };
+      document.getElementById("feedSearchInput").value = "";
+      document.getElementById("feedIndustrySelect").value = "ALL";
+      document.getElementById("feedVerifySelect").value = "ALL";
+      renderIncidentFeed();
+      renderActiveFilterChips();
+      showToast("모든 필터가 초기화되었습니다.");
+    }
+
+    function filterByCve(cveId) {
+      appState.filters.cve = cveId;
+      switchMainTab("dashboard");
+      renderIncidentFeed();
+      renderActiveFilterChips();
+      document.getElementById("incidentFeedSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`${cveId} 연관 침해사고로 필터링되었습니다.`);
+    }
+
+    function toggleMobileFilters() {
+      const panel = document.getElementById("feedFilterPanel");
+      panel.classList.toggle("hidden");
+      panel.classList.toggle("grid");
+    }
+
+    function renderAllDashboard() {
+      const scoped = getScopedIncidents();
+      renderKPIs(scoped);
+      renderAttackTrends(scoped);
+      renderIntelPanels(scoped);
+      renderIncidentFeed();
+      renderActiveFilterChips();
+      if (appState.map.ready) updateWorldMapData();
+    }
+
+    function renderKPIs(data) {
+      const data24h = data.filter((d) => d.hoursAgo <= 24);
+      const total24h = data24h.length;
+      document.getElementById("kpiTotalCount").textContent = total24h;
+      document.getElementById("kpiScopeBadge").textContent = appState.scope === "ALL" ? "ALL" : appState.scope === "KR" ? "🇰🇷 KR" : "🌐 GLOBAL";
+
+      const krCnt = data24h.filter((d) => d.scope === "KR").length;
+      const glCnt = data24h.filter((d) => d.scope === "GLOBAL").length;
+      const krPct = total24h ? Math.round((krCnt / total24h) * 100) : 0;
+      const glPct = total24h ? 100 - krPct : 0;
+
+      document.getElementById("kpiRegionSplit").textContent = `🇰🇷 국내 ${krCnt}건 (${krPct}%) · 🌐 해외 ${glCnt}건 (${glPct}%)`;
+      document.getElementById("kpiKrBar").style.width = `${krPct}%`;
+      document.getElementById("kpiGlBar").style.width = `${glPct}%`;
+
+      document.getElementById("kpiPeriod7d").textContent = `${data.filter((d) => d.hoursAgo <= 168).length}건`;
+      document.getElementById("kpiPeriod30d").textContent = `${data.filter((d) => d.hoursAgo <= 720).length}건`;
+      document.getElementById("kpiPeriodAll").textContent = `${data.length}건`;
+
+      document.getElementById("kpiVerConfirmed").textContent = data24h.filter((d) => d.verification === "공식 확인").length;
+      document.getElementById("kpiVerReported").textContent = data24h.filter((d) => d.verification === "언론 보도").length;
+      document.getElementById("kpiVerClaimed").textContent = data24h.filter((d) => d.verification === "해커 주장").length;
+
+      const map = {};
+      data.forEach((d) => {
+        if (!d.cve) return;
+        if (!map[d.cve]) {
+          const meta = CVE_DATABASE[d.cve];
+          map[d.cve] = { id: d.cve, count: 0, vendor: meta ? meta.vendor : d.vendor.split(" ")[0], kev: meta ? meta.kev : false, cvss: meta ? meta.cvss : 8.0 };
+        }
+        map[d.cve].count += 1;
+      });
+      const top5 = Object.values(map).sort((a, b) => b.count - a.count || b.cvss - a.cvss).slice(0, 5);
+      const listEl = document.getElementById("kpiTopCveList");
+      if (top5.length === 0) {
+        listEl.innerHTML = `<div class="py-5 text-center text-xs text-slate-500">해당 범위에 집계된 CVE가 없습니다.</div>`;
+      } else {
+        const maxCnt = top5[0].count || 1;
+        listEl.innerHTML = top5.map((c, idx) => {
+          const pct = Math.max(20, Math.round((c.count / maxCnt) * 100));
+          const rankCls = idx === 0 ? "bg-rose-500/25 text-rose-300 border-rose-500/40" : idx === 1 ? "bg-amber-500/20 text-amber-300 border-amber-500/35" : "bg-slate-800 text-slate-300 border-slate-700";
+          return `
+            <div onclick="openCveModal('${c.id}')" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#060913]/90 hover:bg-slate-800/90 border border-slate-400/10 hover:border-cyan-500/40 cursor-pointer transition-all">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded-md border flex items-center justify-center font-mono text-[10px] font-bold shrink-0 ${rankCls}">#${idx + 1}</span>
+                <span class="font-mono text-xs font-bold text-cyan-300 truncate">${c.id}</span>
+                <span class="hidden sm:inline px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 truncate max-w-[85px]">${c.vendor}</span>
+                ${c.kev ? `<span class="px-1 py-0.2 text-[9px] font-mono font-bold rounded bg-rose-500/20 text-rose-300 border border-rose-500/35 shrink-0">KEV</span>` : ""}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="hidden sm:block w-14 h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${idx === 0 ? "bg-rose-500" : "bg-cyan-400"}" style="width:${pct}%"></div>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-white w-7 text-right">${c.count}건</span>
+                <button onclick="event.stopPropagation(); filterByCve('${c.id}')" title="이 CVE로 피드 필터링"
+                  class="p-1 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-cyan-500/15 transition-colors">🔍</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const avgDwell = data.length ? (data.reduce((s, d) => s + (d.dwellDays || 0), 0) / data.length).toFixed(1) : "0.0";
+      const krList = data.filter((d) => d.scope === "KR");
+      const glList = data.filter((d) => d.scope === "GLOBAL");
+      const krDwell = krList.length ? krList.reduce((s, d) => s + d.dwellDays, 0) / krList.length : 0;
+      const glDwell = glList.length ? glList.reduce((s, d) => s + d.dwellDays, 0) / glList.length : 0;
+      document.getElementById("kpiDwellAvg").textContent = `${avgDwell}일`;
+      document.getElementById("kpiDwellSplit").textContent = `${krList.length ? krDwell.toFixed(1) + "일" : "-"} · ${glList.length ? glDwell.toFixed(1) + "일" : "-"}`;
+      const sumD = krDwell + glDwell || 1;
+      document.getElementById("kpiDwellKrBar").style.width = `${Math.round((krDwell / sumD) * 100)}%`;
+      document.getElementById("kpiDwellGlBar").style.width = `${100 - Math.round((krDwell / sumD) * 100)}%`;
+
+      const tteItems = data.filter((d) => typeof d.tteDays === "number");
+      const avgTte = tteItems.length ? (tteItems.reduce((s, d) => s + d.tteDays, 0) / tteItems.length).toFixed(1) : "-";
+      const within72 = tteItems.filter((d) => d.tteDays <= 3).length;
+      const slaRate = tteItems.length ? Math.round((within72 / tteItems.length) * 100) : 0;
+      document.getElementById("kpiTteAvg").textContent = avgTte === "-" ? "-" : `${avgTte}일`;
+      document.getElementById("kpiSlaRate").textContent = `${slaRate}%`;
+      document.getElementById("kpiSlaBar").style.width = `${slaRate}%`;
+    }
+
+    // ---------------------------------------------------------
+    // 6. RECENT ATTACK TRENDS
+    // ---------------------------------------------------------
+    function toggleCriteriaBox() {
+      document.getElementById("attackCriteriaBox").classList.toggle("hidden");
+    }
+
+    function setTrendWindow(win) {
+      appState.trendWindow = win;
+      document.querySelectorAll("[data-trend-win]").forEach((btn) => {
+        const active = btn.getAttribute("data-trend-win") === win;
+        btn.className = active ? "trend-win-btn px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 font-bold" : "trend-win-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white";
+      });
+      renderAttackTrends(getScopedIncidents());
+    }
+
+    function setTrendView(view) {
+      appState.trendView = view;
+      document.querySelectorAll("[data-trend-view]").forEach((btn) => {
+        const active = btn.getAttribute("data-trend-view") === view;
+        btn.className = active ? "trend-view-btn px-2.5 py-1 rounded-lg bg-indigo-500/25 text-indigo-200 font-bold" : "trend-view-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white";
+      });
+      renderAttackTrends(getScopedIncidents());
+    }
+
+    function renderAttackTrends(scopedData) {
+      const maxHours = appState.trendWindow === "24h" ? 24 : appState.trendWindow === "7d" ? 168 : appState.trendWindow === "30d" ? 720 : 99999;
+      const subset = scopedData.filter((d) => d.hoursAgo <= maxHours);
+      const grid = document.getElementById("attackTrendGrid");
+
+      if (subset.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-slate-500">선택한 기간에 집계된 공격 데이터가 없습니다.</div>`;
+        return;
+      }
+
+      const keyName = appState.trendView === "overall" ? "attackCategory" : appState.trendView === "country" ? "country" : "industry";
+      const counts = {};
+      subset.forEach((d) => {
+        const k = d[keyName];
+        if (!counts[k]) counts[k] = { label: k, count: 0, topAttack: d.attackCategory };
+        counts[k].count += 1;
+      });
+      const ranked = Object.values(counts).sort((a, b) => b.count - a.count).slice(0, 6);
+      const total = subset.length;
+
+      grid.innerHTML = ranked.map((item, idx) => {
+        const share = Math.round((item.count / total) * 100);
+        return `
+          <button onclick="applyTrendCrossFilter('${appState.trendView}', '${item.label}')"
+            class="text-left p-3.5 rounded-xl bg-[#060913]/90 hover:bg-slate-800/80 border border-slate-400/15 hover:border-cyan-500/40 transition-all space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[10px] font-bold">#${idx + 1}</span>
+                <span class="text-xs font-bold text-white truncate">${item.label}</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-cyan-300 shrink-0">${item.count}건 (${share}%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full" style="width:${share}%"></div>
+            </div>
+            ${appState.trendView !== "overall" ? `<div class="text-[10px] text-slate-400 truncate">주요 공격: ${item.topAttack}</div>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function applyTrendCrossFilter(view, value) {
+      if (view === "overall") appState.filters.attackCategory = value;
+      else if (view === "country") appState.filters.country = value;
+      else if (view === "industry") {
+        appState.filters.industry = value;
+        document.getElementById("feedIndustrySelect").value = value;
+      }
+      renderIncidentFeed();
+      renderActiveFilterChips();
+      document.getElementById("incidentFeedSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`'${value}' 조건으로 사고 피드가 필터링되었습니다.`);
+    }
+
+    // ---------------------------------------------------------
+    // 7. INTEL PANELS
+    // ---------------------------------------------------------
+    function renderIntelPanels(data) {
+      const actorCounts = {};
+      const ttpCounts = {};
+      data.forEach((d) => {
+        if (d.threatActor) actorCounts[d.threatActor] = (actorCounts[d.threatActor] || 0) + 1;
+        (d.ttps || []).forEach((t) => { ttpCounts[t] = (ttpCounts[t] || 0) + 1; });
+      });
+      const topActors = Object.entries(actorCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      document.getElementById("threatActorList").innerHTML = topActors.map(([name, cnt], idx) => `
+        <div class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-[#060913] border border-slate-400/10">
+          <span class="font-semibold text-slate-200"><span class="font-mono text-rose-400 mr-1.5">0${idx + 1}</span>${name}</span>
+          <span class="font-mono text-cyan-300 font-bold">${cnt}건</span>
+        </div>
+      `).join("");
+
+      const topTtps = Object.entries(ttpCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      document.getElementById("mitreTtpTags").innerHTML = topTtps.map(([ttp, cnt]) => `
+        <button onclick="filterByTtp('${ttp}')"
+          class="px-2 py-1 rounded-lg bg-[#060913] hover:bg-cyan-500/20 border border-slate-400/20 hover:border-cyan-400/40 font-mono text-[10px] text-cyan-300 transition-colors">
+          ${ttp} <span class="text-slate-400">(${cnt})</span>
+        </button>
+      `).join("");
+
+      const dataLabels = [
+        { key: "PII", name: "개인정보 (PII)", color: "bg-cyan-400" },
+        { key: "Creds", name: "계정·인증정보 (Creds)", color: "bg-rose-400" },
+        { key: "IP", name: "기술기밀·설계도면 (IP)", color: "bg-indigo-400" },
+        { key: "PCI", name: "금융·결제정보 (PCI)", color: "bg-amber-400" },
+        { key: "PHI", name: "의료·건강정보 (PHI)", color: "bg-emerald-400" }
+      ];
+      const maxDataCnt = Math.max(1, ...dataLabels.map((l) => data.filter((d) => (d.exposedData || []).includes(l.key)).length));
+      document.getElementById("exposedDataBars").innerHTML = dataLabels.map((l) => {
+        const cnt = data.filter((d) => (d.exposedData || []).includes(l.key)).length;
+        const pct = Math.round((cnt / maxDataCnt) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">${l.name}</span>
+              <span class="font-mono font-bold text-white">${cnt}건</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#060913] rounded-full overflow-hidden">
+              <div class="h-full ${l.color} rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const krAll = INCIDENTS_DATA.filter((d) => d.scope === "KR");
+      const pipcCnt = krAll.filter((d) => d.pipc72h).length;
+      const kisaCnt = krAll.filter((d) => d.kisaAlert).length;
+      const fsecCnt = krAll.filter((d) => (d.regulator || "").includes("금융보안원")).length;
+      document.getElementById("krComplianceTracker").innerHTML = `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#060913] border border-amber-500/25">
+          <span class="text-xs text-slate-200">개보위 72시간 신고 대상</span>
+          <span class="font-mono text-sm font-extrabold text-amber-300">${pipcCnt}건</span>
+        </div>
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#060913] border border-cyan-500/25">
+          <span class="text-xs text-slate-200">KISA 침해·보안공지 연계</span>
+          <span class="font-mono text-sm font-extrabold text-cyan-300">${kisaCnt}건</span>
+        </div>
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#060913] border border-indigo-500/25">
+          <span class="text-xs text-slate-200">금융보안원 관할 사고</span>
+          <span class="font-mono text-sm font-extrabold text-indigo-300">${fsecCnt}건</span>
+        </div>
+      `;
+    }
+
+    function filterByTtp(ttp) {
+      appState.filters.ttp = ttp;
+      renderIncidentFeed();
+      renderActiveFilterChips();
+      document.getElementById("incidentFeedSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`MITRE ${ttp} 기법 연관 사고로 필터링되었습니다.`);
+    }
+
+    // ---------------------------------------------------------
+    // 8. INCIDENT FEED
+    // ---------------------------------------------------------
+    function renderActiveFilterChips() {
+      const f = appState.filters;
+      const chips = [];
+      if (f.country) chips.push({ key: "country", label: `국가: ${f.country}` });
+      if (f.attackCategory) chips.push({ key: "attackCategory", label: `공격: ${f.attackCategory}` });
+      if (f.cve) chips.push({ key: "cve", label: `CVE: ${f.cve}` });
+      if (f.ttp) chips.push({ key: "ttp", label: `TTP: ${f.ttp}` });
+      if (f.industry !== "ALL") chips.push({ key: "industry", label: `산업: ${f.industry}` });
+      if (f.verify !== "ALL") chips.push({ key: "verify", label: `검증: ${f.verify}` });
+
+      document.getElementById("mobileFilterCountBadge").textContent = chips.length;
+      const box = document.getElementById("activeFilterChips");
+      if (chips.length === 0) {
+        box.classList.add("hidden");
+        box.classList.remove("flex");
+        return;
+      }
+      box.classList.remove("hidden");
+      box.classList.add("flex");
+      box.innerHTML = chips.map((c) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-semibold text-cyan-200">
+          ${c.label}
+          <button onclick="clearSingleFilter('${c.key}')" class="hover:text-white">✕</button>
+        </span>
+      `).join("") + `<button onclick="resetAllFilters()" class="text-[11px] text-slate-400 hover:text-white underline ml-1">전체 해제</button>`;
+    }
+
+    function clearSingleFilter(key) {
+      if (key === "industry") {
+        appState.filters.industry = "ALL";
+        document.getElementById("feedIndustrySelect").value = "ALL";
+      } else if (key === "verify") {
+        appState.filters.verify = "ALL";
+        document.getElementById("feedVerifySelect").value = "ALL";
+      } else {
+        appState.filters[key] = null;
+      }
+      renderIncidentFeed();
+      renderActiveFilterChips();
+    }
+
+    function getVerifyBadge(status) {
+      if (status === "공식 확인") return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">공식 확인</span>`;
+      if (status === "언론 보도") return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">언론 보도</span>`;
+      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">해커 주장</span>`;
+    }
+
+    function renderIncidentFeed() {
+      const list = getFilteredIncidents();
+      document.getElementById("feedResultCount").textContent = `${list.length}건`;
+
+      const tbody = document.getElementById("incidentTableBody");
+      const mobile = document.getElementById("incidentMobileCards");
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">조건에 일치하는 침해사고가 없습니다.</td></tr>`;
+        mobile.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-[#060913] rounded-xl">조건에 일치하는 침해사고가 없습니다.</div>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((d) => `
+        <tr onclick="openDrawer('${d.id}')" class="hover:bg-slate-800/50 cursor-pointer transition-colors">
+          <td class="py-3 px-3.5 font-mono text-slate-400 whitespace-nowrap">${d.date}</td>
+          <td class="py-3 px-3.5">
+            <div class="font-bold text-white flex items-center gap-1.5">
+              <span>${d.scope === "KR" ? "🇰🇷" : "🌐"}</span>
+              <span>${d.company}</span>
+              ${d.kisaAlert ? `<span class="px-1.5 py-0.2 text-[9px] rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/35">KISA</span>` : ""}
+            </div>
+            <div class="text-[11px] text-slate-400">${d.country}</div>
+          </td>
+          <td class="py-3 px-3.5 text-slate-300">${d.industry}</td>
+          <td class="py-3 px-3.5">
+            <div class="text-slate-200 font-medium">${d.attackCategory}</div>
+            <div class="text-[11px] text-slate-400">${d.vendor}</div>
+          </td>
+          <td class="py-3 px-3.5 whitespace-nowrap">
+            ${d.cve
+              ? `<button onclick="event.stopPropagation(); openCveModal('${d.cve}')"
+                  class="px-2 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/35 font-mono text-[11px] font-bold text-cyan-300 transition-colors">
+                  ${d.cve}
+                </button>`
+              : `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Non-CVE</span>`}
+          </td>
+          <td class="py-3 px-3.5 whitespace-nowrap">${getVerifyBadge(d.verification)}</td>
+        </tr>
+      `).join("");
+
+      mobile.innerHTML = list.map((d) => `
+        <div onclick="openDrawer('${d.id}')" class="p-3.5 rounded-xl bg-[#060913] border border-slate-400/15 space-y-2 cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm text-white">${d.scope === "KR" ? "🇰🇷" : "🌐"} ${d.company}</span>
+            ${getVerifyBadge(d.verification)}
+          </div>
+          <div class="text-[11px] text-slate-400">${d.date} · ${d.country} · ${d.industry}</div>
+          <div class="text-xs text-slate-200">${d.attackCategory} (${d.vendor})</div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            ${d.cve
+              ? `<button onclick="event.stopPropagation(); openCveModal('${d.cve}')"
+                  class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/35 font-mono text-[11px] font-bold text-cyan-300">${d.cve}</button>`
+              : `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Non-CVE</span>`}
+            ${d.kisaAlert ? `<span class="px-1.5 py-0.5 text-[10px] rounded bg-cyan-500/20 text-cyan-200">KISA 권고</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 9. D3.js v7 + TOPOJSON WORLD MAP
+    // ---------------------------------------------------------
+    function showMapFallback(msg) {
+      const el = document.getElementById("mapLoadingMsg");
+      if (el) {
+        el.innerHTML = `<div class="text-center p-4 space-y-1"><div class="text-slate-300 font-semibold">${msg}</div><div class="text-[11px] text-slate-500">대시보드 및 표 필터 기능은 정상 작동합니다.</div></div>`;
+      }
+    }
+
+    function initWorldMap() {
+      if (typeof d3 === "undefined" || typeof topojson === "undefined") {
+        showMapFallback("D3/TopoJSON 라이브러리를 불러올 수 없습니다.");
+        return;
+      }
+      const container = document.getElementById("worldMapContainer");
+      const width = container.clientWidth || 800;
+      const height = container.clientHeight || 400;
+
+      const svg = d3.select("#worldMapContainer").append("svg")
+        .attr("width", "100%")
+        .attr("height", "100%")
+        .attr("viewBox", `0 0 ${width} ${height}`)
+        .style("display", "block");
+
+      const g = svg.append("g");
+      const projection = d3.geoNaturalEarth1().scale(width / 5.4).translate([width / 2, height / 1.92]);
+      const path = d3.geoPath().projection(projection);
+
+      const zoom = d3.zoom().scaleExtent([1, 7]).on("zoom", (event) => {
+        g.attr("transform", event.transform);
+      });
+      svg.call(zoom);
+
+      appState.map.svg = svg;
+      appState.map.g = g;
+      appState.map.zoom = zoom;
+      appState.map.projection = projection;
+      appState.map.path = path;
+
+      fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+        .then((res) => {
+          if (!res.ok) throw new Error("TopoJSON fetch failed");
+          return res.json();
+        })
+        .then((world) => {
+          const msg = document.getElementById("mapLoadingMsg");
+          if (msg) msg.remove();
+
+          appState.map.countriesData = topojson.feature(world, world.objects.countries).features;
+          appState.map.ready = true;
+          updateWorldMapData();
+        })
+        .catch((err) => {
+          console.error("Map fetch error:", err);
+          showMapFallback("네트워크 제한으로 세계 지도 벡터 데이터를 불러오지 못했습니다.");
+        });
+    }
+
+    function updateWorldMapData() {
+      if (!appState.map.ready) return;
+      const { g, path, projection, countriesData } = appState.map;
+      const data = getScopedIncidents();
+
+      const byIso = {};
+      const byCountryName = {};
+      data.forEach((d) => {
+        byIso[d.isoNum] = (byIso[d.isoNum] || 0) + 1;
+        byCountryName[d.isoNum] = d.country;
+      });
+
+      const fillScale = (cnt) => {
+        if (!cnt) return "#111c33";
+        if (cnt === 1) return "#164e63";
+        if (cnt <= 3) return "#0284c7";
+        return "#f43f5e";
+      };
+
+      g.selectAll("*").remove();
+
+      g.append("path")
+        .datum(d3.geoGraticule10())
+        .attr("d", path)
+        .attr("fill", "none")
+        .attr("stroke", "rgba(148,163,184,0.07)")
+        .attr("stroke-width", 0.5);
+
+      const tooltip = document.getElementById("mapTooltip");
+
+      g.selectAll("path.country")
+        .data(countriesData)
+        .enter()
+        .append("path")
+        .attr("class", "country")
+        .attr("d", path)
+        .attr("fill", (d) => fillScale(byIso[String(d.id).padStart(3, "0")] || 0))
+        .attr("stroke", "rgba(148,163,184,0.22)")
+        .attr("stroke-width", 0.5)
+        .style("cursor", (d) => (byIso[String(d.id).padStart(3, "0")] ? "pointer" : "default"))
+        .on("mousemove", (event, d) => {
+          const iso = String(d.id).padStart(3, "0");
+          const cnt = byIso[iso] || 0;
+          if (!cnt) {
+            tooltip.classList.add("hidden");
+            return;
+          }
+          const rect = document.getElementById("worldMapContainer").getBoundingClientRect();
+          tooltip.innerHTML = `<div class="font-bold text-white">${byCountryName[iso]}</div><div class="text-cyan-300 font-mono">침해사고 ${cnt}건 (클릭 필터)</div>`;
+          tooltip.style.left = `${Math.min(rect.width - 150, event.clientX - rect.left + 12)}px`;
+          tooltip.style.top = `${Math.max(10, event.clientY - rect.top - 12)}px`;
+          tooltip.classList.remove("hidden");
+        })
+        .on("mouseleave", () => tooltip.classList.add("hidden"))
+        .on("click", (_, d) => {
+          const iso = String(d.id).padStart(3, "0");
+          if (byCountryName[iso]) {
+            appState.filters.country = byCountryName[iso];
+            renderIncidentFeed();
+            renderActiveFilterChips();
+            showToast(`${byCountryName[iso]} 침해사고로 필터링되었습니다.`);
+          }
+        });
+
+      if (appState.map.showArcs && data.length > 1) {
+        const originPt = projection([37.6, 55.7]);
+        const uniqueTargets = [];
+        const seen = new Set();
+        data.forEach((d) => {
+          if (!seen.has(d.isoNum)) {
+            seen.add(d.isoNum);
+            uniqueTargets.push(d);
+          }
+        });
+        uniqueTargets.forEach((t) => {
+          const dst = projection([t.lon, t.lat]);
+          if (!originPt || !dst) return;
+          const midX = (originPt[0] + dst[0]) / 2;
+          const midY = (originPt[1] + dst[1]) / 2 - 35;
+          g.append("path")
+            .attr("d", `M${originPt[0]},${originPt[1]} Q${midX},${midY} ${dst[0]},${dst[1]}`)
+            .attr("fill", "none")
+            .attr("stroke", "rgba(244,63,94,0.45)")
+            .attr("stroke-width", 1.1)
+            .attr("stroke-dasharray", "3,3");
+        });
+      }
+
+      const groupedSpots = {};
+      data.forEach((d) => {
+        if (!groupedSpots[d.isoNum]) groupedSpots[d.isoNum] = { ...d, count: 0 };
+        groupedSpots[d.isoNum].count += 1;
+      });
+      Object.values(groupedSpots).forEach((spot) => {
+        const pt = projection([spot.lon, spot.lat]);
+        if (!pt) return;
+        const spotG = g.append("g").attr("transform", `translate(${pt[0]}, ${pt[1]})`);
+        spotG.append("circle").attr("r", 4).attr("fill", "none").attr("stroke", "#38bdf8").attr("stroke-width", 1.4).attr("class", "map-pulse-ring");
+        spotG.append("circle").attr("r", 3.5).attr("fill", spot.scope === "KR" ? "#22d3ee" : "#fb7185").attr("stroke", "#060913").attr("stroke-width", 1);
+      });
+    }
+
+    function zoomMapPreset(preset) {
+      if (!appState.map.ready) return;
+      const { svg, zoom } = appState.map;
+      const container = document.getElementById("worldMapContainer");
+      const w = container.clientWidth || 800;
+      const h = container.clientHeight || 400;
+      let transform = d3.zoomIdentity;
+
+      if (preset === "kr") {
+        const pt = appState.map.projection([127.5, 36.5]);
+        transform = d3.zoomIdentity.translate(w / 2, h / 2).scale(4.2).translate(-pt[0], -pt[1]);
+      } else if (preset === "na") {
+        const pt = appState.map.projection([-98, 40]);
+        transform = d3.zoomIdentity.translate(w / 2, h / 2).scale(2.4).translate(-pt[0], -pt[1]);
+      } else if (preset === "eu") {
+        const pt = appState.map.projection([10, 50]);
+        transform = d3.zoomIdentity.translate(w / 2, h / 2).scale(3.0).translate(-pt[0], -pt[1]);
+      }
+      svg.transition().duration(650).call(zoom.transform, transform);
+    }
+
+    function toggleMapArcs() {
+      appState.map.showArcs = !appState.map.showArcs;
+      const btn = document.getElementById("toggleArcsBtn");
+      btn.textContent = appState.map.showArcs ? "벡터 아크 ON" : "벡터 아크 OFF";
+      btn.className = appState.map.showArcs
+        ? "px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/35 text-[11px] font-semibold text-rose-200"
+        : "px-2 py-1 rounded-lg bg-[#060913] border border-slate-400/20 text-[11px] text-slate-400";
+      updateWorldMapData();
+    }
+
+    // ---------------------------------------------------------
+    // 10. MONTHLY TREND CHART (Chart.js)
+    // ---------------------------------------------------------
+    function renderMonthlyChart() {
+      if (typeof Chart === "undefined") return;
+      const ctx = document.getElementById("monthlyTrendChart");
+      if (!ctx) return;
+      if (appState.chart) appState.chart.destroy();
+
+      let labels = ["7월", "8월", "9월", "10월", "11월", "12월"];
+      let globalSeries = [14, 17, 15, 21, 19, 24];
+      let krSeries = [4, 6, 5, 8, 7, 10];
+      let kevSeries = [8, 11, 10, 15, 14, 19];
+
+      if (appState.dataSource.mode === "LIVE" && INCIDENTS_DATA.length > 0) {
+        const now = new Date();
+        const buckets = [];
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+          buckets.push({ ym, label: `${d.getMonth() + 1}월`, global: 0, kr: 0, kev: 0 });
+        }
+        const bucketMap = Object.fromEntries(buckets.map((b) => [b.ym, b]));
+        INCIDENTS_DATA.forEach((inc) => {
+          const ym = (inc.date || "").slice(0, 7);
+          const b = bucketMap[ym];
+          if (!b) return;
+          if (inc.scope === "KR") b.kr += 1;
+          else b.global += 1;
+          if (inc.cve && CVE_DATABASE[inc.cve] && CVE_DATABASE[inc.cve].kev) b.kev += 1;
+        });
+        labels = buckets.map((b) => b.label);
+        globalSeries = buckets.map((b) => b.global);
+        krSeries = buckets.map((b) => b.kr);
+        kevSeries = buckets.map((b) => b.kev);
+      }
+
+      appState.chart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "해외 사고",
+              data: globalSeries,
+              backgroundColor: "rgba(99, 102, 241, 0.72)",
+              borderRadius: 6
+            },
+            {
+              label: "국내 사고",
+              data: krSeries,
+              backgroundColor: "rgba(34, 211, 238, 0.85)",
+              borderRadius: 6
+            },
+            {
+              type: "line",
+              label: "KEV 악용",
+              data: kevSeries,
+              borderColor: "#fb7185",
+              backgroundColor: "#fb7185",
+              tension: 0.35,
+              borderWidth: 2,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: "#cbd5e1", font: { size: 11 } }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: "#94a3b8", font: { size: 11 } } },
+            y: { stacked: true, grid: { color: "rgba(148,163,184,0.1)" }, ticks: { color: "#94a3b8", font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 11. LIVE TAB: STREAM & BREACH NEWS
+    // ---------------------------------------------------------
+    function initLiveState() {
+      appState.live.streamEvents = INCIDENTS_DATA.slice(0, 5).map((d) => ({
+        ...d,
+        receivedAt: d.hoursAgo <= 6 ? "방금 전" : `${d.hoursAgo}시간 전`,
+        feedSource: d.scope === "KR" ? "KISA 보안공지" : "CISA KEV / RSS",
+        isNew: false
+      }));
+      appendLiveLog("SYS", "BreachPulse v3.6 실시간 침해 현황 엔진 초기화 완료");
+      appendLiveLog("SYNC", "5개 글로벌·국내 위협 피드 정상 연결 (CISA, NVD, Ransomware.live, KISA, RSS)");
+      renderLiveStream();
+      renderFeedHealth();
+      updateLiveClock();
+
+      if (liveTimerId) clearInterval(liveTimerId);
+      liveTimerId = setInterval(liveTick, 1000);
+    }
+
+    function switchLiveSubTab(sub) {
+      appState.live.subTab = sub;
+      const isStream = sub === "stream";
+      document.getElementById("liveSubViewStream").classList.toggle("hidden", !isStream);
+      document.getElementById("liveSubViewNews").classList.toggle("hidden", isStream);
+
+      const sBtn = document.getElementById("liveSubBtnStream");
+      const nBtn = document.getElementById("liveSubBtnNews");
+      if (isStream) {
+        sBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 bg-rose-500/20 text-rose-200 border border-rose-500/40";
+        nBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-white border border-transparent";
+      } else {
+        sBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-white border border-transparent";
+        nBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 bg-cyan-500/20 text-cyan-200 border border-cyan-400/40";
+      }
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const str = now.toTimeString().slice(0, 8) + " KST";
+      const el = document.getElementById("liveClockDisplay");
+      if (el) el.textContent = str;
+    }
+
+    function liveTick() {
+      updateLiveClock();
+      if (!appState.live.autoRunning) return;
+      appState.live.countdown -= 1;
+      if (appState.live.countdown <= 0) {
+        appState.live.countdown = appState.live.intervalSec;
+        if (appState.live.queueIdx < LIVE_INCOMING_QUEUE.length) {
+          receiveLiveEventNow();
+        }
+      }
+      const cdEl = document.getElementById("liveCountdownText");
+      if (cdEl) cdEl.textContent = `${appState.live.countdown}초`;
+    }
+
+    function setLiveInterval(sec) {
+      appState.live.intervalSec = sec;
+      appState.live.countdown = sec;
+      document.querySelectorAll("[data-live-int]").forEach((btn) => {
+        const active = Number(btn.getAttribute("data-live-int")) === sec;
+        btn.className = active ? "live-int-btn px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-bold" : "live-int-btn px-2 py-1 rounded-lg text-slate-400 hover:text-white";
+      });
+    }
+
+    function toggleLiveAuto() {
+      appState.live.autoRunning = !appState.live.autoRunning;
+      const btn = document.getElementById("liveToggleBtn");
+      const pill = document.getElementById("liveStatusPill");
+      if (appState.live.autoRunning) {
+        btn.textContent = "⏸ 자동 갱신 중지";
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> AUTO LIVE ON`;
+      } else {
+        btn.textContent = "▶ 자동 갱신 재개";
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span> PAUSED`;
+      }
+    }
+
+    function receiveLiveEventNow() {
+      if (appState.live.queueIdx >= LIVE_INCOMING_QUEUE.length) {
+        showToast("대기 중인 신규 실시간 침해 이벤트를 모두 수신했습니다.");
+        return;
+      }
+      const item = { ...LIVE_INCOMING_QUEUE[appState.live.queueIdx++], hoursAgo: 0, receivedAt: "방금 전", isNew: true };
+      INCIDENTS_DATA.unshift(item);
+      appState.live.streamEvents.unshift(item);
+      appState.live.newReceived += 1;
+      document.getElementById("liveNewReceivedCount").textContent = `${appState.live.newReceived}건`;
+
+      if (appState.mainTab !== "live") {
+        appState.live.unreadBadge += 1;
+        const badge = document.getElementById("navLiveBadge");
+        if (badge) {
+          badge.textContent = `+${appState.live.unreadBadge}`;
+          badge.classList.remove("hidden");
+        }
+      }
+
+      appendLiveLog("FETCH", `[${item.feedSource}] 신규 사고 감지 → ${item.company} (${item.country})`);
+      appendLiveLog("LLM", `정형화 완료 · ${item.attackCategory} · ${item.cve || "Non-CVE"}`);
+
+      renderLiveStream();
+      renderAllDashboard();
+      showToast(`🔴 [LIVE] ${item.company} 신규 침해사고 수신`);
+    }
+
+    function appendLiveLog(tag, msg) {
+      const time = new Date().toTimeString().slice(0, 8);
+      appState.live.logs.unshift({ time, tag, msg });
+      const el = document.getElementById("liveTerminalLog");
+      if (!el) return;
+      el.innerHTML = appState.live.logs.slice(0, 30).map((l) => `
+        <div><span class="text-slate-500">[${l.time}]</span> <span class="text-cyan-400 font-bold">${l.tag}</span> <span>${l.msg}</span></div>
+      `).join("");
+    }
+
+    function renderLiveStream() {
+      const events = appState.live.streamEvents || [];
+      const countBadge = document.getElementById("liveStreamCountBadge");
+      if (countBadge) countBadge.textContent = events.length;
+
+      const listEl = document.getElementById("liveStreamList");
+      if (!listEl) return;
+
+      if (events.length === 0) {
+        listEl.innerHTML = `<div class="soc-card rounded-2xl p-8 text-center text-xs text-slate-400">수신된 실시간 침해 이벤트가 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = events.map((ev) => `
+        <div onclick="openDrawer('${ev.id}')"
+          class="soc-card soc-card-hover rounded-2xl p-4 cursor-pointer space-y-2.5 ${ev.isNew ? "live-item-enter border-rose-500/45" : ""}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${ev.isNew ? `<span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded bg-rose-500 text-white">NEW</span>` : ""}
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-slate-800 text-cyan-300 border border-slate-700">${ev.feedSource || "CTI Feed"}</span>
+              ${getVerifyBadge(ev.verification)}
+              <span class="text-[11px] font-mono text-slate-400">${ev.receivedAt || ev.date}</span>
+            </div>
+            <span class="text-[11px] text-slate-400">${ev.country} · ${ev.industry}</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-white">${ev.scope === "KR" ? "🇰🇷" : "🌐"} ${ev.company}</h4>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2">${ev.summary}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-400/10 text-[11px]">
+            <span class="text-slate-400">${ev.attackCategory} · <strong class="text-slate-200">${ev.vendor}</strong></span>
+            <div class="flex items-center gap-1.5">
+              ${ev.cve
+                ? `<button onclick="event.stopPropagation(); openCveModal('${ev.cve}')"
+                    class="px-2 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/35 font-mono text-[11px] font-bold text-cyan-300">${ev.cve}</button>`
+                : `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Non-CVE</span>`}
+              <span class="text-cyan-300 font-semibold">상세 분석 →</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderFeedHealth() {
+      const feeds = appState.live.feedHealth || [];
+      const onlineCount = feeds.filter((f) => f.status !== "DEGRADED").length;
+      const summaryEl = document.getElementById("feedHealthSummaryBadge");
+      if (summaryEl) {
+        summaryEl.textContent = `${onlineCount}/${feeds.length} ONLINE`;
+        summaryEl.className = onlineCount === feeds.length
+          ? "text-[10px] font-mono text-emerald-400"
+          : "text-[10px] font-mono text-amber-400";
+      }
+
+      document.getElementById("feedHealthList").innerHTML = feeds.map((f) => {
+        const isOnline = f.status !== "DEGRADED";
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#060913] border border-slate-400/10 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full ${isOnline ? "bg-emerald-400" : "bg-amber-400"}"></span>
+              <span class="text-slate-200 font-medium">${f.name}</span>
+            </div>
+            <span class="font-mono text-[11px] ${isOnline ? "text-emerald-300" : "text-amber-300"}">${isOnline ? `${f.latencyMs}ms` : "DEGRADED"}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 11-B. LIVE NEWS FILTERS & RENDERER
+    // ---------------------------------------------------------
+    function setNewsOrigin(origin) {
+      appState.news.origin = origin;
+      document.querySelectorAll("[data-news-origin]").forEach((btn) => {
+        const active = btn.getAttribute("data-news-origin") === origin;
+        btn.className = active
+          ? "news-origin-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border bg-cyan-500/20 text-cyan-200 border-cyan-400/40"
+          : "news-origin-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold border bg-[#060913] text-slate-400 hover:text-white border-slate-400/20";
+      });
+      renderLiveNews();
+    }
+
+    function setNewsCategory(cat) {
+      appState.news.category = cat;
+      document.querySelectorAll("[data-news-cat]").forEach((btn) => {
+        const active = btn.getAttribute("data-news-cat") === cat;
+        btn.className = active
+          ? "news-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white border border-slate-600"
+          : "news-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white border border-slate-400/15";
+      });
+      renderLiveNews();
+    }
+
+    function setNewsSearch(val) {
+      appState.news.search = (val || "").trim().toLowerCase();
+      renderLiveNews();
+    }
+
+    function fetchFreshNews() {
+      if (appState.news.freshIdx >= FRESH_NEWS_QUEUE.length) {
+        showToast("최신 보안 뉴스가 이미 모두 수신되었습니다.");
+        return;
+      }
+      const nextItem = { ...FRESH_NEWS_QUEUE[appState.news.freshIdx++] };
+      appState.news.items.unshift(nextItem);
+      renderLiveNews();
+      appendLiveLog("NEWS", `[${nextItem.source}] 신규 침해 뉴스 수신 → ${nextItem.title.slice(0, 32)}...`);
+      showToast(`📰 [${nextItem.source}] 최신 침해사고 뉴스가 추가되었습니다.`);
+    }
+
+    function renderLiveNews() {
+      const items = appState.news.items || [];
+      const countBadge = document.getElementById("liveNewsCountBadge");
+      if (countBadge) countBadge.textContent = items.length;
+
+      const filtered = items.filter((n) => {
+        if (appState.news.origin !== "ALL" && n.origin !== appState.news.origin) return false;
+        if (appState.news.category !== "ALL" && n.category !== appState.news.category) return false;
+        if (appState.news.search) {
+          const hay = `${n.title} ${n.summary} ${n.source} ${n.cve || ""} ${n.category}`.toLowerCase();
+          if (!hay.includes(appState.news.search)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("liveNewsGrid");
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full soc-card rounded-2xl p-8 text-center text-xs text-slate-400">조건에 일치하는 침해사고 뉴스가 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((n) => {
+        const sevBadge = n.severity === "CRITICAL"
+          ? `<span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded bg-rose-500/20 text-rose-300 border border-rose-500/35">CRITICAL</span>`
+          : `<span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/35">${n.severity || "HIGH"}</span>`;
+        return `
+          <article class="soc-card soc-card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${n.origin === "KR"
+                    ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">🇰🇷 국내</span>`
+                    : `<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/35">🌐 국외</span>`}
+                  <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300">${n.category}</span>
+                  ${sevBadge}
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">${n.source} · ${n.timeAgo}</span>
+              </div>
+
+              <h3 onclick="openNewsModal('${n.id}')" class="text-sm font-extrabold text-white hover:text-cyan-300 cursor-pointer leading-snug transition-colors">
+                ${n.title}
+              </h3>
+              <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${n.summary}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-400/10 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                ${n.cve
+                  ? `<button onclick="openCveModal('${n.cve}')"
+                      class="px-2 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/35 font-mono text-[11px] font-bold text-cyan-300 transition-colors">
+                      ${n.cve}
+                    </button>`
+                  : `<span class="text-[11px] text-slate-500 font-mono">General Advisory</span>`}
+              </div>
+              <button onclick="openNewsModal('${n.id}')"
+                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-cyan-500/20 border border-slate-400/20 hover:border-cyan-400/40 text-xs font-bold text-cyan-200 transition-colors">
+                기사 상세 · 원문 보기 →
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 12. CVE WATCHLIST TAB
+    // ---------------------------------------------------------
+    function setCveFilter(filter) {
+      appState.cveFilter = filter;
+      document.querySelectorAll("[data-cve-filter]").forEach((btn) => {
+        const active = btn.getAttribute("data-cve-filter") === filter;
+        btn.className = active
+          ? "cve-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40"
+          : "cve-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#060913] text-slate-400 hover:text-white border border-slate-400/20";
+      });
+      renderCveWatchlist();
+    }
+
+    function renderCveWatchlist() {
+      const grid = document.getElementById("cveWatchlistGrid");
+      if (!grid) return;
+
+      const query = ((document.getElementById("cveSearchInput") && document.getElementById("cveSearchInput").value) || "").trim().toLowerCase();
+      const allCves = Object.values(CVE_DATABASE);
+
+      const filtered = allCves
+        .filter((c) => {
+          if (appState.cveFilter === "KEV" && !c.kev) return false;
+          if (appState.cveFilter === "POC" && !c.poc) return false;
+          if (appState.cveFilter === "CRIT" && Number(c.cvss) < 9.0) return false;
+          if (query) {
+            const hay = `${c.id} ${c.vendor} ${c.product} ${c.title} ${c.cwe}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => Number(b.cvss) - Number(a.cvss) || Number(b.epss) - Number(a.epss));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-8 text-center text-xs text-slate-400 bg-[#060913] rounded-xl">조건에 일치하는 CVE 항목이 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((c) => {
+        const relatedCount = INCIDENTS_DATA.filter((inc) => inc.cve === c.id).length;
+        return `
+          <div onclick="openCveModal('${c.id}')"
+            class="p-4 rounded-2xl bg-[#060913]/95 hover:bg-slate-900/90 border border-slate-400/15 hover:border-cyan-400/40 cursor-pointer transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-sm font-extrabold text-cyan-300">${c.id}</span>
+                  <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-200 font-semibold">${c.vendor}</span>
+                </div>
+                <div class="flex items-center gap-1.5 font-mono text-[10px] font-bold">
+                  <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/35">CVSS ${c.cvss}</span>
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">EPSS ${c.epss}%</span>
+                </div>
+              </div>
+
+              <h3 class="text-xs sm:text-sm font-bold text-white leading-snug">${c.title}</h3>
+              <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">${c.summary}</p>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-400/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex flex-wrap items-center gap-1.5 font-mono">
+                ${c.kev ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-rose-600/20 text-rose-300 border border-rose-500/35">KEV · ${c.kevDue}</span>` : ""}
+                ${c.poc ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">PoC 공개</span>` : ""}
+                <span class="text-slate-400">연관 사고 ${relatedCount}건</span>
+              </div>
+              <span class="text-cyan-300 font-semibold">취약 버전·조치 보기 →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 13. DRAWER & MODALS (INCIDENT, CVE, NEWS, PIPELINE)
+    // ---------------------------------------------------------
+    function openDrawer(incidentId) {
+      const item = INCIDENTS_DATA.find((d) => d.id === incidentId);
+      if (!item) return;
+
+      document.getElementById("drawerTopBadges").innerHTML = `
+        ${getVerifyBadge(item.verification)}
+        <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-800 text-slate-200">${item.date}</span>
+        ${item.kisaAlert ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/20 text-cyan-200">KISA 권고</span>` : ""}
+      `;
+      document.getElementById("drawerCompany").textContent = `${item.scope === "KR" ? "🇰🇷" : "🌐"} ${item.company}`;
+      document.getElementById("drawerMeta").textContent = `${item.country} · ${item.industry} · ${item.attackCategory} (${item.vendor})`;
+      document.getElementById("drawerSourceInfo").textContent = `관할/출처: ${item.regulator || item.feedSource || "Global CTI"} · ID: ${item.id}`;
+
+      const srcLink = document.getElementById("drawerSourceLink");
+      if (srcLink) {
+        if (item.sourceUrl) {
+          srcLink.href = item.sourceUrl;
+          srcLink.classList.remove("hidden");
+        } else {
+          srcLink.classList.add("hidden");
+        }
+      }
+
+      const cveMeta = item.cve ? CVE_DATABASE[item.cve] : null;
+      const sigmaRule = `title: Detect ${item.vendor} Exploitation (${item.cve || "Suspicious Access"})\nstatus: experimental\nlogsource:\n  category: proxy\ndetection:\n  selection:\n    cs-uri-stem|contains: ['/remote/login', '/oauth/token', '/upload']\n  condition: selection\nlevel: critical`;
+      const wafRule = `SecRule REQUEST_URI "@rx (\\.\\./|/remote/|/vpns/|/api/v1/orders/)" "id:900101,phase:1,deny,status:403,msg:'Block ${item.cve || item.attackCategory}'"`;
+      const kqlRule = `DeviceProcessEvents\n| where InitiatingProcessFileName in~ ("w3wp.exe", "java", "httpd")\n| where FileName in~ ("cmd.exe", "powershell.exe", "sh", "bash")\n| project Timestamp, DeviceName, ProcessCommandLine`;
+      const cloudRule = `eventName in ("GetObject", "PutBucketPolicy", "CreateAccessKey")\n| where userIdentity.type == "IAMUser" and sourceIPAddress !startswith "10."`;
+
+      window._currentSnippets = { sigma: sigmaRule, waf: wafRule, kql: kqlRule, cloud: cloudRule };
+
+      document.getElementById("drawerBody").innerHTML = `
+        ${item.scope === "KR" && item.pipc72h ? `
+          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-[11px]">
+            <strong>🇰🇷 국내 규제 안내:</strong> 개인정보 유출 인지 후 <strong>72시간 이내 개보위·KISA 신고 및 정보주체 통지</strong> 대상 사고입니다.
+          </div>
+        ` : ""}
+
+        <div class="p-3.5 rounded-xl bg-[#060913] border border-slate-400/15 space-y-1.5">
+          <div class="text-cyan-300 font-bold">AI 침해사고 요약</div>
+          <p class="text-slate-200 leading-relaxed">${item.summary}</p>
+        </div>
+
+        ${cveMeta ? `
+          <div class="p-3.5 rounded-xl bg-[#060913] border border-cyan-500/25 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] text-slate-400">연관 취약점 (클릭 시 상세 정보)</div>
+              <button onclick="openCveModal('${cveMeta.id}')" class="font-mono text-sm font-extrabold text-cyan-300 hover:underline mt-0.5">${cveMeta.id} →</button>
+              <div class="text-[11px] text-slate-300 mt-1">CVSS <strong class="text-rose-300">${cveMeta.cvss}</strong> · EPSS <strong class="text-cyan-300">${cveMeta.epss}%</strong></div>
+            </div>
+            <button onclick="openCveModal('${cveMeta.id}')" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-200 font-semibold shrink-0">취약점 상세</button>
+          </div>
+        ` : ""}
+
+        <div class="p-3.5 rounded-xl bg-[#060913] border border-slate-400/15 space-y-2">
+          <div class="font-bold text-white">사고 타임라인 (체류 시간: ${item.dwellDays}일)</div>
+          <ul class="space-y-1.5 text-slate-300">
+            ${(item.timeline || []).map((t) => `<li class="flex items-start gap-2"><span class="text-cyan-400">•</span><span>${t}</span></li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#060913] border border-emerald-500/25 space-y-2">
+          <div class="font-bold text-emerald-300">권고 대응 조치</div>
+          <ul class="space-y-1.5 text-slate-200">
+            ${(item.actions || []).map((a, i) => `<li class="flex items-start gap-2"><span class="font-mono text-emerald-400">0${i + 1}</span><span>${a}</span></li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#060913] border border-slate-400/15 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-white">탐지 룰 스니펫 (Detection Rules)</span>
+            <button onclick="copyCurrentRule()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-cyan-300">복사</button>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button onclick="switchRuleTab('sigma')" data-rule-tab="sigma" class="rule-tab-btn px-2 py-1 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-200">Sigma</button>
+            <button onclick="switchRuleTab('waf')" data-rule-tab="waf" class="rule-tab-btn px-2 py-1 rounded text-[10px] font-mono text-slate-400">WAF/SIEM</button>
+            <button onclick="switchRuleTab('kql')" data-rule-tab="kql" class="rule-tab-btn px-2 py-1 rounded text-[10px] font-mono text-slate-400">EDR (KQL)</button>
+            <button onclick="switchRuleTab('cloud')" data-rule-tab="cloud" class="rule-tab-btn px-2 py-1 rounded text-[10px] font-mono text-slate-400">CloudTrail</button>
+          </div>
+          <pre id="drawerRuleCode" class="bg-[#04070f] p-3 rounded-lg font-mono text-[10px] text-emerald-200 overflow-x-auto leading-relaxed">${sigmaRule}</pre>
+        </div>
+      `;
+
+      document.getElementById("drawerBackdrop").classList.remove("hidden");
+      document.getElementById("incidentDrawer").classList.remove("translate-x-full");
+    }
+
+    function switchRuleTab(type) {
+      document.querySelectorAll("[data-rule-tab]").forEach((btn) => {
+        const active = btn.getAttribute("data-rule-tab") === type;
+        btn.className = active ? "rule-tab-btn px-2 py-1 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-200" : "rule-tab-btn px-2 py-1 rounded text-[10px] font-mono text-slate-400";
+      });
+      const codeEl = document.getElementById("drawerRuleCode");
+      if (codeEl && window._currentSnippets) codeEl.textContent = window._currentSnippets[type];
+    }
+
+    function copyCurrentRule() {
+      const codeEl = document.getElementById("drawerRuleCode");
+      if (codeEl) copyToClipboard(codeEl.textContent, "탐지 룰 스니펫이 복사되었습니다.");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("hidden");
+      document.getElementById("incidentDrawer").classList.add("translate-x-full");
+    }
+
+    // --- CVE DETAIL MODAL ---
+    function openCveModal(cveId) {
+      const c = CVE_DATABASE[cveId];
+      if (!c) {
+        showToast(`${cveId} 상세 정보가 준비 중입니다.`);
+        return;
+      }
+
+      document.getElementById("cveModalId").textContent = c.id;
+      document.getElementById("cveModalTitle").textContent = `${c.vendor} ${c.product} — ${c.title}`;
+      document.getElementById("cveModalCwe").textContent = c.cwe;
+      document.getElementById("cveModalCopyBtn").onclick = () => copyToClipboard(c.id, `${c.id} 번호가 복사되었습니다.`);
+      document.getElementById("cveModalJumpBtn").onclick = () => {
+        closeCveModal();
+        filterByCve(c.id);
+      };
+
+      document.getElementById("cveModalBadges").innerHTML = `
+        <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-rose-500/20 text-rose-300 border border-rose-500/35">CVSS ${c.cvss}</span>
+        <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">EPSS ${c.epss}%</span>
+        ${c.kev ? `<span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-rose-600/25 text-rose-200 border border-rose-500/40">CISA KEV (${c.kevDue})</span>` : ""}
+        ${c.poc ? `<span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/35">PoC 공개</span>` : ""}
+      `;
+
+      document.getElementById("cveModalBody").innerHTML = `
+        <div class="p-3.5 rounded-xl bg-[#060913] border border-slate-400/15 space-y-1.5">
+          <div class="text-cyan-300 font-bold">취약점 개요</div>
+          <p class="text-slate-200 leading-relaxed">${c.summary}</p>
+          <div class="pt-1 font-mono text-[10px] text-slate-400 break-all">Vector: ${c.vector}</div>
+        </div>
+
+        <div class="rounded-xl border border-slate-400/15 overflow-hidden">
+          <div class="px-3.5 py-2 bg-[#080d1a] font-bold text-white border-b border-slate-400/15">영향 제품 및 취약 버전 / 조치 버전</div>
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#060913] text-[11px] text-slate-400">
+              <tr>
+                <th class="py-2 px-3">제품군</th>
+                <th class="py-2 px-3">취약 버전</th>
+                <th class="py-2 px-3">조치(패치) 버전</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-400/10 bg-[#060913]/60">
+              ${c.versions.map((v) => `
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-white">${v.product}</td>
+                  <td class="py-2 px-3 font-mono text-rose-300">${v.vulnerable}</td>
+                  <td class="py-2 px-3 font-mono text-emerald-300 font-bold">${v.patched}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#060913] border border-emerald-500/25 space-y-2">
+          <div class="text-emerald-300 font-bold">단계별 조치 방안 및 임시 완화(Workaround)</div>
+          <ul class="space-y-1.5 text-slate-200">
+            ${c.remediation.map((step, idx) => `
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px] font-bold shrink-0">0${idx + 1}</span>
+                <span class="leading-snug">${step}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `;
+
+      const modal = document.getElementById("cveDetailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCveModal() {
+      const modal = document.getElementById("cveDetailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // --- NEWS BRIEFING & FULL ORIGINAL MODAL ---
+    function openNewsModal(newsId) {
+      const n = appState.news.items.find((item) => item.id === newsId);
+      if (!n) return;
+
+      document.getElementById("newsModalBadges").innerHTML = `
+        ${n.origin === "KR"
+          ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">🇰🇷 국내 뉴스</span>`
+          : `<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/35">🌐 국외 뉴스</span>`}
+        <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-200">${n.category}</span>
+        <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-[#060913] text-cyan-300 border border-slate-400/20">${n.source} · ${n.timeAgo}</span>
+        ${n.cve
+          ? `<button onclick="closeNewsModal(); openCveModal('${n.cve}')" class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/35">${n.cve} ↗</button>`
+          : ""}
+      `;
+      document.getElementById("newsModalTitle").textContent = n.title;
+      document.getElementById("newsModalSource").textContent = `원문 출처: ${n.source} (${n.timeAgo})`;
+      document.getElementById("newsModalUrlText").textContent = n.url || "";
+      document.getElementById("newsModalUrlBtn").href = n.url || "#";
+
+      const articleSectionHtml = n.origin === "GLOBAL"
+        ? `
+          <div class="p-4 rounded-xl bg-[#060913] border border-indigo-500/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-indigo-300 font-bold">원문 번역 (한국어 전문)</span>
+              <span class="text-[10px] font-mono text-slate-400">KO TRANSLATION</span>
+            </div>
+            <p class="text-slate-200 text-[13px] leading-relaxed">${n.fullKo || n.summary}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#040710] border border-slate-400/20 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300 font-bold">영문 원문 (Original English Text)</span>
+              <span class="text-[10px] font-mono text-slate-500">EN ORIGINAL</span>
+            </div>
+            <p class="text-slate-300/90 font-mono text-[11.5px] leading-relaxed">${n.fullEn || ""}</p>
+          </div>
+        `
+        : `
+          <div class="p-4 rounded-xl bg-[#060913] border border-slate-400/20 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-white font-bold">기사 원문 전문</span>
+              <span class="text-[10px] font-mono text-slate-400">ORIGINAL ARTICLE</span>
+            </div>
+            <p class="text-slate-200 text-[13px] leading-relaxed">${n.fullKo || n.summary}</p>
+          </div>
+        `;
+
+      document.getElementById("newsModalBody").innerHTML = `
+        <div class="p-4 rounded-xl bg-[#060913] border border-cyan-500/25 space-y-2">
+          <div class="text-cyan-300 font-bold">AI 보안 기사 브리핑</div>
+          <p class="text-slate-200 text-[13px] leading-relaxed">${n.summary}</p>
+          <div class="pt-1 text-[11px] text-slate-400">주요 영향 범위: <strong class="text-white">${n.impact}</strong></div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#060913] border border-emerald-500/25 space-y-2.5">
+          <div class="text-emerald-300 font-bold">보안 담당자 핵심 체크포인트 3가지</div>
+          <ul class="space-y-2 text-slate-200">
+            ${n.checkpoints.map((cp, i) => `
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px] font-bold shrink-0">0${i + 1}</span>
+                <span class="leading-snug">${cp}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        ${articleSectionHtml}
+      `;
+
+      const modal = document.getElementById("newsDetailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeNewsModal() {
+      const modal = document.getElementById("newsDetailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // --- PIPELINE MODAL ---
+    function openPipelineModal() {
+      const modal = document.getElementById("pipelineModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closePipelineModal() {
+      const modal = document.getElementById("pipelineModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    function switchPipelineTab(tab) {
+      document.getElementById("pipeTabFlow").classList.toggle("hidden", tab !== "flow");
+      document.getElementById("pipeTabSchema").classList.toggle("hidden", tab !== "schema");
+      document.querySelectorAll("[data-pipe-tab]").forEach((btn) => {
+        const active = btn.getAttribute("data-pipe-tab") === tab;
+        btn.className = active
+          ? "pipe-tab-btn pb-2.5 px-2 text-xs font-bold text-cyan-300 border-b-2 border-cyan-400"
+          : "pipe-tab-btn pb-2.5 px-2 text-xs font-semibold text-slate-400 border-b-2 border-transparent";
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 14. LIVE JSON BACKEND SYNC & FALLBACK ENGINE
+    // ---------------------------------------------------------
+    function computeHoursAgoFromIso(isoStr, fallbackHours) {
+      if (!isoStr) return typeof fallbackHours === "number" ? fallbackHours : 24;
+      const parsed = Date.parse(isoStr);
+      if (Number.isNaN(parsed)) return typeof fallbackHours === "number" ? fallbackHours : 24;
+      return Math.max(0, Math.floor((Date.now() - parsed) / 3600000));
+    }
+
+    function formatIsoToKstShort(isoStr) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return isoStr;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function updateDataSourceUI() {
+      const isLive = appState.dataSource.mode === "LIVE";
+      const dot = document.getElementById("dataSourceDot");
+      const label = document.getElementById("dataSourceLabel");
+      const pipeBadge = document.getElementById("pipeModalModeBadge");
+      const pipeMeta = document.getElementById("pipeModalSyncMeta");
+
+      if (dot && label) {
+        dot.className = isLive
+          ? "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"
+          : "w-2 h-2 rounded-full bg-amber-400";
+        label.textContent = isLive ? "LIVE JSON" : "DEMO MODE";
+      }
+      if (pipeBadge && pipeMeta) {
+        if (isLive) {
+          pipeBadge.textContent = "LIVE JSON 연동됨";
+          pipeBadge.className = "px-2 py-0.5 rounded-md font-mono text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35";
+          pipeMeta.textContent = `최근 갱신: ${formatIsoToKstShort(appState.dataSource.updatedAt)} · 엔진: ${appState.dataSource.llmProvider || "pipeline"}`;
+        } else {
+          pipeBadge.textContent = "DEMO FALLBACK";
+          pipeBadge.className = "px-2 py-0.5 rounded-md font-mono text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30";
+          pipeMeta.textContent = "연동 경로: ./data/breach_data.json (미감지 시 내장 데모 데이터 표시)";
+        }
+      }
+    }
+
+    function applyFeedPayload(feed, sourceLabel) {
+      if (!feed || typeof feed !== "object") {
+        throw new Error("유효하지 않은 breach_data.json 형식입니다.");
+      }
+
+      if (feed.cveDatabase && typeof feed.cveDatabase === "object") {
+        Object.assign(CVE_DATABASE, feed.cveDatabase);
+      }
+
+      if (Array.isArray(feed.incidents) && feed.incidents.length > 0) {
+        const normalized = feed.incidents.map((item) => ({
+          ...item,
+          hoursAgo: computeHoursAgoFromIso(item.publishedAt, item.hoursAgo),
+          ttps: Array.isArray(item.ttps) ? item.ttps : [],
+          exposedData: Array.isArray(item.exposedData) ? item.exposedData : [],
+          timeline: Array.isArray(item.timeline) ? item.timeline : [],
+          actions: Array.isArray(item.actions) ? item.actions : []
+        }));
+        INCIDENTS_DATA.splice(0, INCIDENTS_DATA.length, ...normalized);
+
+        appState.live.streamEvents = normalized.slice(0, 8).map((d) => ({
+          ...d,
+          receivedAt: d.hoursAgo <= 1 ? "방금 전" : d.hoursAgo < 24 ? `${d.hoursAgo}시간 전` : `${Math.floor(d.hoursAgo / 24)}일 전`,
+          feedSource: d.feedSource || (d.scope === "KR" ? "국내 보안 피드" : "Global CTI"),
+          isNew: false
+        }));
+      }
+
+      if (Array.isArray(feed.news) && feed.news.length > 0) {
+        appState.news.items = feed.news.map((n) => ({
+          ...n,
+          checkpoints: Array.isArray(n.checkpoints) && n.checkpoints.length ? n.checkpoints : [
+            "영향 자산 및 버전 현황 긴급 점검",
+            "최신 벤더 보안 패치 적용 또는 임시 완화 조치",
+            "SIEM·EDR 로그 이상 징후 소급 점검"
+          ]
+        }));
+      }
+
+      const meta = feed.meta || {};
+      if (Array.isArray(meta.feedHealth) && meta.feedHealth.length > 0) {
+        appState.live.feedHealth = meta.feedHealth;
+      }
+      appState.dataSource.mode = "LIVE";
+      appState.dataSource.updatedAt = meta.generatedAt || new Date().toISOString();
+      appState.dataSource.llmProvider = meta.llmProvider || "pipeline";
+
+      updateDataSourceUI();
+      renderAllDashboard();
+      renderCveWatchlist();
+      renderLiveNews();
+      renderLiveStream();
+      renderFeedHealth();
+      renderMonthlyChart();
+
+      appendLiveLog("LIVE", `[${sourceLabel}] 실데이터 연동 완료 (사고 ${INCIDENTS_DATA.length}건, 뉴스 ${appState.news.items.length}건)`);
+      showToast(`✅ ${sourceLabel} 실데이터가 대시보드에 반영되었습니다.`);
+    }
+
+    async function loadLiveFeedData(isManual = false) {
+      try {
+        const res = await fetch(`${appState.dataSource.feedUrl}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const feed = await res.json();
+        applyFeedPayload(feed, "data/breach_data.json");
+      } catch (err) {
+        appState.dataSource.mode = "DEMO";
+        updateDataSourceUI();
+        if (isManual) {
+          showToast("data/breach_data.json을 찾지 못해 데모 데이터를 유지합니다. (로컬 JSON 파일 테스트 가능)");
+        } else {
+          appendLiveLog("INFO", "data/breach_data.json 미감지 → 내장 데모 데이터 폴백 모드로 실행 중");
+        }
+      }
+    }
+
+    function handleLocalJsonUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          applyFeedPayload(parsed, file.name);
+          closePipelineModal();
+        } catch (err) {
+          console.error("Local JSON parse error:", err);
+          showToast("올바른 BreachPulse JSON 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      event.target.value = "";
+    }
+
+    // ---------------------------------------------------------
+    // 15. UTILITIES (CLIPBOARD & TOAST)
+    // ---------------------------------------------------------
+    function copyToClipboard(text, message) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(message || "클립보드에 복사되었습니다.");
+      } catch (e) {
+        showToast("복사에 실패했습니다.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 2800);
+    }
+  </script>
+</body>
+</html>
