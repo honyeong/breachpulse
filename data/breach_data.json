@@ -1,0 +1,1164 @@
+{
+  "meta": {
+    "version": "3.5",
+    "generatedAt": "2026-12-15T16:19:09.352248+09:00",
+    "llmProvider": "heuristic",
+    "elapsedSeconds": 8.7,
+    "counts": {
+      "incidentsTotal": 15,
+      "incidentsLast24h": 15,
+      "incidentsKR": 0,
+      "cvesTotal": 5,
+      "newsTotal": 16
+    },
+    "feedHealth": [
+      {
+        "name": "CISA KEV JSON",
+        "status": "ONLINE",
+        "latencyMs": 145,
+        "collected": 1826
+      },
+      {
+        "name": "Ransomware.live v2",
+        "status": "ONLINE",
+        "latencyMs": 635,
+        "collected": 15
+      },
+      {
+        "name": "국내 보안 매체·KISA",
+        "status": "ONLINE",
+        "latencyMs": 3669,
+        "collected": 4
+      },
+      {
+        "name": "글로벌 보안 RSS",
+        "status": "ONLINE",
+        "latencyMs": 1496,
+        "collected": 16
+      },
+      {
+        "name": "NVD / FIRST EPSS",
+        "status": "ONLINE",
+        "latencyMs": 82,
+        "collected": 5
+      }
+    ]
+  },
+  "incidents": [
+    {
+      "id": "INC-0BB1F59F",
+      "dedupKey": "greatgraycom:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.148048+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "greatgray.com",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. A current onboarding workbook alone contains 957,649 populated rows, including 138,048 distinct plan IDs, sponsor tax IDs, addresses and advisor or sponsor contacts. Investor holdi",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-68565211",
+      "dedupKey": "derricklawfirm:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147986+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "Derrick Law Firm",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Clinical exhibits contain identifiable patient encounters with diagnoses, prescribed medication, insurance details and treatment plans. Other case files include child and pregnancy",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-45B8B432",
+      "dedupKey": "resnicklouis:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147925+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "Resnick & Louis",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Workers’ compensation and clinical records expose full Social Security numbers, diagnoses, radiology findings, surgery, disability histories, medical billing and income-withholding",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-9177DC98",
+      "dedupKey": "rimonlawcom:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147865+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "rimonlaw.com",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "Global CTI",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Employee W-2 files expose full Social Security numbers, home addresses, wages and withholding. An investigation dossier requests a full SSN, birth date, contact details and family ",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-45ADB4A4",
+      "dedupKey": "lumsdenmccormick:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147800+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "Lumsden & McCormick",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Client payroll records expose employee Social Security numbers; names, gross and net pay and tax withholding. Completed business tax returns, pension and 403(b) audits, healthcare-",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-042680D0",
+      "dedupKey": "lexipol:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147730+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "Lexipol",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. A current and former customer list contains 69,379 populated rows, putting agency relationships and contact data at the centre of the exposure. The files also include a 446-row act",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-839888F7",
+      "dedupKey": "zaccocom:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147657+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "일본",
+      "isoNum": "392",
+      "lat": 35.67,
+      "lon": 139.65,
+      "company": "zacco.com",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "JPCERT/CC",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. The intellectual-property files include 750 client-number rows covering 12,810 active trademark cases, plus a historical ledger with 29,369 account rows and more than 21,000 distin",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-D2486BB7",
+      "dedupKey": "nelsonmullinsrileyscarborough:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147613+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "Nelson Mullins Riley & Scarborough",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "Syntax",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "Syntax 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. A full-service U.S. commercial law firm with more than 1,000 legal professionals. (30k+ records)",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-D3C02FE2",
+      "dedupKey": "takafulae:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147573+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "takaful.ae",
+      "industry": "금융",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "lockbit5",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "Global CTI",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "lockbit5 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Takaful Insurance, also known as Abu Dhabi National Takaful Company, provides Sharia-compliant insur...",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-BA323B86",
+      "dedupKey": "apollo:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147540+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "apollo",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "iah6477",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "iah6477 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Size: 71.5 GiB",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-66F0F647",
+      "dedupKey": "schmiedingcom:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147500+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "schmieding.com",
+      "industry": "제조·반도체",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "safepay",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "safepay 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Established in 1936 by twin brothers Herbert and Hubert Schmieding, the company has developed into an established supplier of fresh …",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-A821B28A",
+      "dedupKey": "mortenson:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147463+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "mortenson",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "iah6477",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "iah6477 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Size: 4.3 TiB",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-D6E8E21D",
+      "dedupKey": "twpdlaw:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147365+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "TWPD Law",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Hundreds of clinical files sit beside case evidence: injury chronologies, imaging, surgery and pharmacy records, treatment-cost projections and psychological examinations. The peop",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-4B694DA3",
+      "dedupKey": "swansonmartinbell:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.147267+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "Swanson, Martin & Bell",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "2027 Dataleaks",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Medical files tie identifiable patients to diagnoses, treatment histories, reproductive and genetic information, and dated provider records. One litigation chronology connects thos",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    },
+    {
+      "id": "INC-F4B81EC3",
+      "dedupKey": "fiubru:2026-12",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T07:19:05.146051+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "fi*********ub.ru",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware Victim)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "Gorgona",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live v2",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "Gorgona 랜섬웨어 유출 사이트에 피해 기업으로 게시되었습니다. Revenue: 4.8m$ · Employees: 20-50 · Data exfiltrated: 1gb financial data",
+      "timeline": [
+        "2026-12-15 [Ransomware.live v2] 침해사고 최초 인지 및 데이터 수집",
+        "2026-12-15 BreachPulse 자동 분류 완료 (랜섬웨어·다중갈취)"
+      ],
+      "actions": [
+        "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 긴급 점검",
+        "다크웹 유출 샘플 진위 검증 및 오프라인 백업 무결성 확보"
+      ]
+    }
+  ],
+  "cveDatabase": {
+    "CVE-2026-0342": {
+      "id": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "title": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "epss": 1.6,
+      "cwe": "CWE-347",
+      "kev": true,
+      "poc": true,
+      "kevDue": "D-9",
+      "summary": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+      "versions": [
+        {
+          "product": "Palo Alto Networks PAN-OS",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전 적용"
+        }
+      ],
+      "remediation": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 내부망 격리",
+        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
+      ]
+    },
+    "CVE-2026-105519": {
+      "id": "CVE-2026-105519",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "title": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+      "cvss": 8.1,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "epss": 55.5,
+      "cwe": "CWE-41",
+      "kev": true,
+      "poc": true,
+      "kevDue": "기한 초과 (D+2)",
+      "summary": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+      "versions": [
+        {
+          "product": "Microsoft Windows",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전 적용"
+        }
+      ],
+      "remediation": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 내부망 격리",
+        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
+      ]
+    },
+    "CVE-2026-136858": {
+      "id": "CVE-2026-136858",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "title": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "cvss": 9.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "epss": 10.8,
+      "cwe": "CWE-639",
+      "kev": true,
+      "poc": true,
+      "kevDue": "기한 초과 (D+2)",
+      "summary": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+      "versions": [
+        {
+          "product": "JetBrains TeamCity",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전 적용"
+        }
+      ],
+      "remediation": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 내부망 격리",
+        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
+      ]
+    },
+    "CVE-2026-140097": {
+      "id": "CVE-2026-140097",
+      "vendor": "Vite",
+      "product": "Vite",
+      "title": "Vite Improper Encoding or Escaping of Output Vulnerability",
+      "cvss": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "epss": 4.3,
+      "cwe": "CWE-116",
+      "kev": true,
+      "poc": true,
+      "kevDue": "기한 초과 (D+1)",
+      "summary": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+      "versions": [
+        {
+          "product": "Vite Vite",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전 적용"
+        }
+      ],
+      "remediation": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 내부망 격리",
+        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
+      ]
+    },
+    "CVE-2026-147577": {
+      "id": "CVE-2026-147577",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "cvss": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "epss": 4.0,
+      "cwe": "CWE-287",
+      "kev": true,
+      "poc": true,
+      "kevDue": "기한 초과 (D+2)",
+      "summary": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+      "versions": [
+        {
+          "product": "Fortinet FortiAnalyzer and FortiManager",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전 적용"
+        }
+      ],
+      "remediation": [
+        "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 내부망 격리",
+        "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화"
+      ]
+    }
+  },
+  "news": [
+    {
+      "id": "NEWS-F44CA8B7",
+      "origin": "KR",
+      "source": "데일리시큐",
+      "publishedAt": "2026-12-15T16:10:51+00:00",
+      "timeAgo": "방금 전",
+      "category": "랜섬웨어",
+      "severity": "CRITICAL",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210264",
+      "title": "[단독] 해킹조직 나이트스파이어, CGN코리아홀딩스 해킹 주장…발전소 계약·입찰정보 등 353GB 탈취 주장, 관계기관 조사 필요",
+      "summary": "랜섬웨어 공격 조직 나이트스파이어(NightSpire)가 국내 발전사업 기업 CGN코리아홀딩스를 해킹해 353GB 규모의 내부 데이터를 탈취했다고 주장했다. 발전소 건설 관련 계약서와 입찰 기밀정보까지 확보했다고 주장하고 있어 실제 침해 여부와 피해 범위에 대한 확인이 필요하다.15일 데일리시큐가 글로벌 랜섬웨어 추적 플랫폼 여러 곳을 확인한 결과, 나이트스파이어는 14일 CGN코리아홀딩스를 피해 기업 명단에 올렸다.공격 조직이 주장한 공격 시점은 지난 11월 ...",
+      "fullKo": "랜섬웨어 공격 조직 나이트스파이어(NightSpire)가 국내 발전사업 기업 CGN코리아홀딩스를 해킹해 353GB 규모의 내부 데이터를 탈취했다고 주장했다. 발전소 건설 관련 계약서와 입찰 기밀정보까지 확보했다고 주장하고 있어 실제 침해 여부와 피해 범위에 대한 확인이 필요하다.15일 데일리시큐가 글로벌 랜섬웨어 추적 플랫폼 여러 곳을 확인한 결과, 나이트스파이어는 14일 CGN코리아홀딩스를 피해 기업 명단에 올렸다.공격 조직이 주장한 공격 시점은 지난 11월 ...",
+      "fullEn": null,
+      "impact": "랜섬웨어 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-3146D21A",
+      "origin": "KR",
+      "source": "데일리시큐",
+      "publishedAt": "2026-12-15T15:46:38+00:00",
+      "timeAgo": "방금 전",
+      "category": "랜섬웨어",
+      "severity": "CRITICAL",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210263",
+      "title": "[이슈체크] 랜섬웨어 조직 메타인크립터가 지목한 국내 기업 3곳, 다우오피스 이용 정황…11월 해킹 사건과 연관성 조사 필요",
+      "summary": "랜섬웨어 공격 조직 메타인크립터(MetaEncryptor)가 최근 국내 기업들을 잇따라 해킹했다고 주장한 가운데, 피해 주장 명단에 오른 일부 기업에서 다우기술의 기업용 그룹웨어 다우오피스(DAOU Office) 이용 정황이 확인됐다. 지난 11월 다우오피스 PC메신저 업데이트 경로를 통해 악성코드가 유포된 사건과 관련해 고객사 대상 후속 침해가 발생했는지 면밀한 조사가 필요해 보인다.15일 데일리시큐는 메타인크립터가 공개한 국내 기업 중 KCC정보통신, 에스엠...",
+      "fullKo": "랜섬웨어 공격 조직 메타인크립터(MetaEncryptor)가 최근 국내 기업들을 잇따라 해킹했다고 주장한 가운데, 피해 주장 명단에 오른 일부 기업에서 다우기술의 기업용 그룹웨어 다우오피스(DAOU Office) 이용 정황이 확인됐다. 지난 11월 다우오피스 PC메신저 업데이트 경로를 통해 악성코드가 유포된 사건과 관련해 고객사 대상 후속 침해가 발생했는지 면밀한 조사가 필요해 보인다.15일 데일리시큐는 메타인크립터가 공개한 국내 기업 중 KCC정보통신, 에스엠...",
+      "fullEn": null,
+      "impact": "랜섬웨어 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-85BAEC94",
+      "origin": "KR",
+      "source": "데일리시큐",
+      "publishedAt": "2026-12-15T15:10:44+00:00",
+      "timeAgo": "방금 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210262",
+      "title": "아트박스 온라인몰 ‘품(POOM)’ 해킹…회원 약 4만6천명 개인정보 유출",
+      "summary": "아트박스가 운영하는 온라인 쇼핑몰 ‘품(POOM)’이 외부 해킹 공격을 받아 회원 약 4만6000명의 개인정보가 유출됐다.15일 공개된 사고 관련 내용에 따르면 지난 9일 오전 1시경 외부 공격자가 웹방화벽(WAF)의 보안 필터를 우회해 회원 개인정보에 접근한 것으로 확인됐다.유출된 개인정보는 ▲이름 ▲로그인 아이디 ▲휴대전화번호 ▲이메일 주소 ▲단방향 해시(Hash) 처리된 비밀번호 등 총 5개 항목이다.아트박스는 사고 인지 이후 침해 경로를 차단하고 접속 인...",
+      "fullKo": "아트박스가 운영하는 온라인 쇼핑몰 ‘품(POOM)’이 외부 해킹 공격을 받아 회원 약 4만6000명의 개인정보가 유출됐다.15일 공개된 사고 관련 내용에 따르면 지난 9일 오전 1시경 외부 공격자가 웹방화벽(WAF)의 보안 필터를 우회해 회원 개인정보에 접근한 것으로 확인됐다.유출된 개인정보는 ▲이름 ▲로그인 아이디 ▲휴대전화번호 ▲이메일 주소 ▲단방향 해시(Hash) 처리된 비밀번호 등 총 5개 항목이다.아트박스는 사고 인지 이후 침해 경로를 차단하고 접속 인...",
+      "fullEn": null,
+      "impact": "개인정보 유출 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-3960866B",
+      "origin": "KR",
+      "source": "데일리시큐",
+      "publishedAt": "2026-12-15T14:58:04+00:00",
+      "timeAgo": "방금 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210261",
+      "title": "지란지교시큐리티, 20억 원 규모 자사주 소각 추진…주주환원 확대",
+      "summary": "지란지교시큐리티(대표 조원희)가 20억 원 규모의 자사주 소각과 결산 배당을 추진하며 주주환원 정책을 강화한다. 기존 보안사업의 실적 개선을 바탕으로 주주가치를 높이고 양자보안 분야로 사업 영역을 확대해 중장기 성장 기반을 확보한다는 전략이다.지란지교시큐리티는 이사회 논의를 거쳐 이 같은 내용의 주주환원 계획을 12월 15일 공시했다.회사는 올해 취득한 20억 원 규모의 자기주식을 소각할 계획이다. 지난해 9월 약 34만 주, 올해 4월 40만 주를 소각한 데 ...",
+      "fullKo": "지란지교시큐리티(대표 조원희)가 20억 원 규모의 자사주 소각과 결산 배당을 추진하며 주주환원 정책을 강화한다. 기존 보안사업의 실적 개선을 바탕으로 주주가치를 높이고 양자보안 분야로 사업 영역을 확대해 중장기 성장 기반을 확보한다는 전략이다.지란지교시큐리티는 이사회 논의를 거쳐 이 같은 내용의 주주환원 계획을 12월 15일 공시했다.회사는 올해 취득한 20억 원 규모의 자기주식을 소각할 계획이다. 지난해 9월 약 34만 주, 올해 4월 40만 주를 소각한 데 ...",
+      "fullEn": null,
+      "impact": "공급망·계정탈취 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-BEE3B8A2",
+      "origin": "GLOBAL",
+      "source": "Dark Reading",
+      "publishedAt": "2026-12-14T22:32:08+00:00",
+      "timeAgo": "8시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
+      "title": "US Government Agencies Hit by AI-Driven NemesIIS Attacks",
+      "summary": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
+      "fullEn": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
+      "impact": "취약점·제로데이 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-B9B5AE5D",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-14T21:56:54+00:00",
+      "timeAgo": "9시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+      "summary": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
+      "fullEn": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
+      "impact": "공급망·계정탈취 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-898C6464",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-14T20:59:49+00:00",
+      "timeAgo": "10시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "title": "Official Windows Mailbird installer compromised to push malware",
+      "summary": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
+      "fullEn": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
+      "impact": "공급망·계정탈취 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-2CB032B7",
+      "origin": "GLOBAL",
+      "source": "Dark Reading",
+      "publishedAt": "2026-12-14T20:49:59+00:00",
+      "timeAgo": "10시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans",
+      "title": "StormBamboo Uses Nepali Disaster to Phish Tibetans",
+      "summary": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
+      "fullEn": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
+      "impact": "취약점·제로데이 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-BF850B94",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-14T19:32:22+00:00",
+      "timeAgo": "11시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+      "summary": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
+      "fullEn": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
+      "impact": "취약점·제로데이 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-89F4FFF0",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-14T17:01:55+00:00",
+      "timeAgo": "14시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
+      "summary": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign...",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign...",
+      "fullEn": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of",
+      "impact": "공급망·계정탈취 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-8C8F2F3F",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-14T16:52:05+00:00",
+      "timeAgo": "14시간 전",
+      "category": "랜섬웨어",
+      "severity": "CRITICAL",
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
+      "summary": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effo...",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effo...",
+      "fullEn": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a",
+      "impact": "랜섬웨어 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-F78F25FC",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-14T16:36:17+00:00",
+      "timeAgo": "14시간 전",
+      "category": "랜섬웨어",
+      "severity": "CRITICAL",
+      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+      "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+      "summary": "An international law enforcement operation targeting the Akira ransomware gang has led to the arrest of a suspected member in Romania, the seizure or disruption of more than 300 servers and domains, and the seizure of more than €3 million in cryptocurrency and...",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] An international law enforcement operation targeting the Akira ransomware gang has led to the arrest of a suspected member in Romania, the seizure or disruption of more than 300 servers and domains, and the seizure of more than €3 million in cryptocurrency and...",
+      "fullEn": "An international law enforcement operation targeting the Akira ransomware gang has led to the arrest of a suspected member in Romania, the seizure or disruption of more than 300 servers and domains, and the seizure of more than €3 million in cryptocurrency and fiat currency. [...]",
+      "impact": "랜섬웨어 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-23EE196D",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-14T15:37:39+00:00",
+      "timeAgo": "15시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+      "title": "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
+      "summary": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’...",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’...",
+      "fullEn": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to",
+      "impact": "공급망·계정탈취 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-793F71B5",
+      "origin": "GLOBAL",
+      "source": "Dark Reading",
+      "publishedAt": "2026-12-14T15:33:19+00:00",
+      "timeAgo": "15시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+      "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
+      "summary": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
+      "fullEn": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
+      "impact": "공급망·계정탈취 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-8F7260E6",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-14T14:27:10+00:00",
+      "timeAgo": "16시간 전",
+      "category": "랜섬웨어",
+      "severity": "CRITICAL",
+      "url": "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/",
+      "title": "Suspected Kazu Ransomware Operator Arrested in Morocco",
+      "summary": "Active since mid-2025, the gang has hit at least 42 organizations across multiple sectors, including healthcare and government. The post Suspected Kazu Ransomware Operator Arrested in Morocco appeared first on SecurityWeek .",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] Active since mid-2025, the gang has hit at least 42 organizations across multiple sectors, including healthcare and government. The post Suspected Kazu Ransomware Operator Arrested in Morocco appeared first on SecurityWeek .",
+      "fullEn": "Active since mid-2025, the gang has hit at least 42 organizations across multiple sectors, including healthcare and government. The post Suspected Kazu Ransomware Operator Arrested in Morocco appeared first on SecurityWeek .",
+      "impact": "랜섬웨어 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    },
+    {
+      "id": "NEWS-AFC9914F",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-14T14:20:20+00:00",
+      "timeAgo": "16시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents/",
+      "title": "Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents",
+      "summary": "The company has observed an increase in AI-assisted intrusion attempts but has not specifically attributed the incidents to AI. The post Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents appeared first on SecurityWeek .",
+      "fullKo": "[자동 수집 원문 요약 - GEMINI_API_KEY 설정 시 한국어 전문 자동 번역 지원] The company has observed an increase in AI-assisted intrusion attempts but has not specifically attributed the incidents to AI. The post Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents appeared first on SecurityWeek .",
+      "fullEn": "The company has observed an increase in AI-assisted intrusion attempts but has not specifically attributed the incidents to AI. The post Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents appeared first on SecurityWeek .",
+      "impact": "공급망·계정탈취 관련 기업 보안 자산",
+      "cve": null,
+      "checkpoints": [
+        "관련 보안 공지 및 사내 노출 자산 점검",
+        "최신 벤더 보안 패치 적용 및 경계 장비 접근 통제 강화",
+        "SIEM·EDR 로그 기반 최근 14일 이상 침입 흔적 소급 감사"
+      ]
+    }
+  ]
+}
