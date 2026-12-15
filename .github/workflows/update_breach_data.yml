@@ -27,7 +27,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          python breach_pulse_pipeline.py --output data/breach_data.json --max-news 16 --max-ransom 15
+          python breachpulse_llm.py --output data/breach_data.json --max-news 16 --max-ransom 15
 
       - name: Commit and push updated JSON feed
         run: |
