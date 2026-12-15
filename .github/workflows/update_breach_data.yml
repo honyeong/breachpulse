@@ -1,0 +1,42 @@
+name: BreachPulse Automated CTI Pipeline
+
+on:
+  schedule:
+    # 6시간마다 자동 실행 (한국시간 03시, 09시, 15시, 21시)
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # 수동 즉시 실행 버튼 활성화
+
+permissions:
+  contents: write
+
+jobs:
+  collect-and-enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run BreachPulse Collection & LLM Enrichment Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          python breach_pulse_pipeline.py --output data/breach_data.json --max-news 16 --max-ransom 15
+
+      - name: Commit and push updated JSON feed
+        run: |
+          git config --local user.name "BreachPulse Bot"
+          git config --local user.email "bot@breachpulse.local"
+          git add data/breach_data.json
+          if git diff --staged --quiet; then
+            echo "No new threat intelligence changes to commit."
+          else
+            git commit -m "chore(cti): update breach_data.json [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+            git push
+          fi
