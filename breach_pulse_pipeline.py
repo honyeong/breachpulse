@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BreachPulse v4.1 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
+BreachPulse v4.2 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
 ==============================================================================
 외부 pip 패키지 설치 없이 Python 3.10+ 표준 라이브러리(sqlite3, http.server 등)만으로
 실제 글로벌/국내 침해사고 데이터를 SQLite DB에 저장하고, 30분 주기 자동 수집과
@@ -719,7 +719,7 @@ class BreachDatabase:
 
         return {
             "meta": {
-                "version": "4.1",
+                "version": "4.2",
                 "storage": "sqlite",
                 "dbPath": str(self.db_path),
                 "generatedAt": latest_sync["finished_at"] if latest_sync else None,
@@ -1006,7 +1006,6 @@ class ThreatLLMEnricher:
                         "severity": "CRITICAL | HIGH | MEDIUM",
                         "impact": "주요 영향 범위 1줄 요약",
                         "cve": "대표 CVE-YYYY-NNNNN 또는 null",
-                        "checkpoints": ["점검 항목 1", "점검 항목 2", "점검 항목 3"],
                         "is_company_incident": "특정 기업/기관의 실제 침해사고면 true",
                         "incident": {
                             "company": "피해 기업명 또는 null",
@@ -1018,7 +1017,6 @@ class ThreatLLMEnricher:
                             "ttps": ["T1190"],
                             "exposedData": ["PII"],
                             "verification": "공식 확인 | 언론 보도 | 해커 주장",
-                            "actions": ["대응 조치 1", "대응 조치 2"],
                         },
                     },
                 },
@@ -1039,14 +1037,6 @@ class ThreatLLMEnricher:
             found = CVE_REGEX.findall(f"{article['title']} {article['rawSummary']}")
             cve_val = found[0].upper() if found else None
 
-        checkpoints = llm_res.get("checkpoints")
-        if not isinstance(checkpoints, list) or len(checkpoints) < 2:
-            checkpoints = [
-                "영향받는 사내 자산 및 버전 현황 긴급 전수 조사",
-                "벤더 공식 보안 패치 적용 또는 임시 접근 통제 강화",
-                "SIEM·EDR 로그에서 최근 14일간 이상 행위 소급 점검",
-            ]
-
         news_item = {
             "id": stable_id("NEWS", article["url"]),
             "origin": article["origin"],
@@ -1061,7 +1051,7 @@ class ThreatLLMEnricher:
             "fullEn": article["rawSummary"] if is_global else None,
             "impact": llm_res.get("impact") or "글로벌 및 국내 기업 보안 자산",
             "cve": cve_val,
-            "checkpoints": checkpoints[:3],
+            "checkpoints": [],
         }
 
         incident_obj = None
@@ -1083,7 +1073,7 @@ class ThreatLLMEnricher:
                     ttps=inc_raw.get("ttps") or ["T1190"],
                     exposed_data=inc_raw.get("exposedData") or ["PII"],
                     summary=news_item["summary"],
-                    actions=inc_raw.get("actions") or checkpoints[:2],
+                    actions=[],
                     feed_source=article["source"],
                     source_url=article["url"],
                 )
@@ -1125,11 +1115,7 @@ class ThreatLLMEnricher:
                 "fullEn": article["rawSummary"] if is_global else None,
                 "impact": f"{cve_val} 연관 자산" if cve_val else f"{news_cat} 대응 대상 자산",
                 "cve": cve_val,
-                "checkpoints": [
-                    f"{cve_val} 영향 버전 사내 보유 여부 즉시 점검" if cve_val else "관련 보안 공지 및 사내 노출 자산 점검",
-                    "최신 벤더 보안 패치 적용 및 외부 노출 자산 접근 통제 강화",
-                    "SIEM·EDR 로그 기반 최근 14일 이상 징후 소급 점검",
-                ],
+                "checkpoints": [],
             },
             "incident": None,
         }
@@ -1251,10 +1237,7 @@ def convert_ransomware_victim(victim: Dict[str, Any]) -> Optional[Dict[str, Any]
         ttps=["T1486", "T1041", "T1190"] if cve_val else ["T1486", "T1041"],
         exposed_data=["PII", "IP"],
         summary=summary,
-        actions=[
-            "외부 노출 원격 접속 장비(VPN/RDP) 취약점 및 계정 탈취 여부 점검",
-            "오프라인 백업 무결성 검증 및 다크웹 유출 샘플 진위 확인",
-        ],
+        actions=[],
         feed_source="Ransomware.live",
         source_url=url,
     )
@@ -1287,11 +1270,6 @@ def build_cve_entry(
         or nvd_detail.get("description")
         or "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요."
     )
-    req_action = (
-        kev_item.get("requiredAction")
-        if kev_item
-        else "제조사 공식 최신 보안 패치 적용 및 외부 노출 자산 접근 통제 강화"
-    )
     return {
         "id": cve_id,
         "vendor": vendor,
@@ -1312,11 +1290,7 @@ def build_cve_entry(
                 "patched": "최신 공식 보안 패치 버전",
             }
         ],
-        "remediation": [
-            req_action,
-            "해당 제품군의 외부 인터넷 노출 현황 점검 및 관리 인터페이스 격리",
-            "SIEM·WAF에서 해당 CVE 악용 시그니처 탐지·차단 정책 활성화",
-        ],
+        "remediation": [],
     }
 
 
@@ -1341,7 +1315,7 @@ class CollectionCoordinator:
         self.max_nvd = max_nvd
 
         self._run_lock = threading.Lock()
-        self._state_lock = threading.Lock()
+        self._state_lock = threading.RLock()
         self.is_running = False
         self.current_step = "대기 중"
         self.last_finished_at: Optional[str] = None
