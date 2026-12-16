@@ -7,25 +7,24 @@ on:
       - "data/breach_data.json"
       - "data/breach_pulse.db"
   schedule:
-    # 30분마다 자동 수집 + GitHub Pages 자동 재배포
-    - cron: '*/5 * * * *'
+    # 30분마다 자동 수집 및 GitHub Pages 자동 재배포
+    - cron: "*/30 * * * *"
   workflow_dispatch: # 웹페이지 또는 Actions 탭에서 수동 실행 지원
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  collect-and-deploy:
+  # 1단계: 실제 위협 데이터 수집 -> SQLite/JSON 커밋 -> Pages 아티팩트 업로드
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,7 +32,7 @@ jobs:
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Run BreachPulse SQLite DB & JSON Sync
         env:
@@ -52,6 +51,7 @@ jobs:
             echo "No new threat intelligence changes to commit."
           else
             git commit -m "chore(cti): sync SQLite DB & JSON [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+            git pull --rebase --autostash origin main
             git push
           fi
 
@@ -59,23 +59,49 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/data
+          touch _site/.nojekyll
           if [ -f index.html ]; then
             cp index.html _site/index.html
           elif [ -f breach_pulse_portal.html ]; then
             cp breach_pulse_portal.html _site/index.html
+          else
+            echo "ERROR: index.html 또는 breach_pulse_portal.html 파일을 찾을 수 없습니다."
+            exit 1
           fi
           if [ -f data/breach_data.json ]; then
             cp data/breach_data.json _site/data/breach_data.json
           fi
+          ls -la _site _site/data
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: '_site'
+          path: "_site"
+
+  # 2단계: 아티팩트 인덱싱 확인 후 별도 Job에서 안전하게 Pages 배포
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for github-pages artifact indexing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 12); do
+            COUNT=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages" --jq '.total_count' 2>/dev/null || echo 0)
+            echo "Artifact check $i/12: count=$COUNT"
+            if [ "${COUNT:-0}" -ge 1 ]; then
+              break
+            fi
+            sleep 5
+          done
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
