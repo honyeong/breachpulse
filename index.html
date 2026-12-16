@@ -637,6 +637,11 @@
     // =========================================================================
     // 3. DATA LOADING (SQLite API -> GitHub Live Commit SHA -> Static JSON)
     // =========================================================================
+    function getPayloadTimestamp(payload) {
+      const ts = Date.parse(payload && payload.meta && payload.meta.generatedAt);
+      return Number.isNaN(ts) ? 0 : ts;
+    }
+
     async function fetchRealData(showNotice = false) {
       const checkedNow = new Date().toISOString();
 
@@ -656,54 +661,79 @@
         } catch (_) {}
       }
 
-      // 2순위: GitHub API로 data/breach_data.json의 최신 커밋 SHA 조회 후 raw URL로 캐시 없이 즉시 로드
-      const ghRepo = getActiveGithubRepo();
-      if (ghRepo) {
-        try {
-          const headers = { Accept: "application/vnd.github+json" };
-          const token = (localStorage.getItem("bp_gh_token") || "").trim();
-          if (token) headers.Authorization = `Bearer ${token}`;
+      // 2순위 & 3순위: GitHub 최신 커밋 SHA raw URL + 정적 JSON을 모두 확인해 가장 최신 generatedAt 채택
+      let bestPayload = null;
+      let bestMode = "NONE";
+      let bestTs = -1;
 
-          const commitRes = await fetch(
-            `https://api.github.com/repos/${ghRepo}/commits?path=data/breach_data.json&per_page=1&_ts=${Date.now()}`,
-            { headers }
-          );
-          if (commitRes.ok) {
-            const commits = await commitRes.json();
-            const latestSha = Array.isArray(commits) && commits[0] && commits[0].sha;
-            if (latestSha) {
-              const rawRes = await fetch(
-                `https://raw.githubusercontent.com/${ghRepo}/${latestSha}/data/breach_data.json`
+      const considerCandidate = (payload, mode) => {
+        if (!payload || typeof payload !== "object" || !Array.isArray(payload.incidents)) return;
+        const ts = getPayloadTimestamp(payload);
+        if (!bestPayload || ts > bestTs) {
+          bestPayload = payload;
+          bestMode = mode;
+          bestTs = ts;
+        }
+      };
+
+      const ghRepo = getActiveGithubRepo();
+      const tasks = [];
+
+      if (ghRepo) {
+        tasks.push(
+          (async () => {
+            try {
+              const headers = { Accept: "application/vnd.github+json" };
+              const token = (localStorage.getItem("bp_gh_token") || "").trim();
+              if (token) headers.Authorization = `Bearer ${token}`;
+
+              const commitRes = await fetch(
+                `https://api.github.com/repos/${ghRepo}/commits?path=data/breach_data.json&per_page=1&_ts=${Date.now()}`,
+                { headers }
               );
-              if (rawRes.ok) {
-                const payload = await rawRes.json();
-                if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
-                  state.lastCheckedAt = checkedNow;
-                  applyRealPayload(payload, "GITHUB_LIVE");
-                  if (showNotice) showToast("GitHub 저장소 최신 커밋에서 실제 데이터를 불러왔습니다.");
-                  return true;
+              if (commitRes.ok) {
+                const commits = await commitRes.json();
+                const latestSha = Array.isArray(commits) && commits[0] && commits[0].sha;
+                if (latestSha) {
+                  const rawRes = await fetch(
+                    `https://raw.githubusercontent.com/${ghRepo}/${latestSha}/data/breach_data.json`
+                  );
+                  if (rawRes.ok) considerCandidate(await rawRes.json(), "GITHUB_LIVE");
+                  return;
                 }
               }
-            }
-          }
-        } catch (_) {}
+            } catch (_) {}
+
+            // GitHub API 레이트 리밋 시 main 브랜치 raw URL로 폴백
+            try {
+              const rawMainRes = await fetch(
+                `https://raw.githubusercontent.com/${ghRepo}/main/data/breach_data.json?t=${Date.now()}`,
+                { cache: "no-store" }
+              );
+              if (rawMainRes.ok) considerCandidate(await rawMainRes.json(), "GITHUB_LIVE");
+            } catch (_) {}
+          })()
+        );
       }
 
-      // 3순위: 동일 도메인 정적 JSON 파일 (./data/breach_data.json)
-      try {
-        const res = await fetch(`./data/breach_data.json?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const payload = await res.json();
-          if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
-            state.lastCheckedAt = checkedNow;
-            applyRealPayload(payload, "STATIC_JSON");
-            if (showNotice) showToast("data/breach_data.json에서 최신 데이터를 불러왔습니다.");
-            return true;
-          }
-        }
-      } catch (_) {}
+      tasks.push(
+        (async () => {
+          try {
+            const res = await fetch(`./data/breach_data.json?t=${Date.now()}`, { cache: "no-store" });
+            if (res.ok) considerCandidate(await res.json(), "STATIC_JSON");
+          } catch (_) {}
+        })()
+      );
+
+      await Promise.all(tasks);
 
       state.lastCheckedAt = checkedNow;
+      if (bestPayload) {
+        applyRealPayload(bestPayload, bestMode);
+        if (showNotice) showToast("최신 실제 데이터를 불러왔습니다.");
+        return true;
+      }
+
       state.sourceMode = "NONE";
       renderEverything();
       if (showNotice) showToast("수집된 data/breach_data.json을 찾을 수 없습니다. GitHub Actions를 먼저 실행해 주세요.");
@@ -740,13 +770,18 @@
         const token = (localStorage.getItem("bp_gh_token") || "").trim();
         if (token) headers.Authorization = `Bearer ${token}`;
 
+        // pages-build-deployment를 제외하고 실제 BreachPulse 수집 워크플로우 실행 이력만 필터링
         const res = await fetch(
-          `https://api.github.com/repos/${ghRepo}/actions/runs?per_page=1&_ts=${Date.now()}`,
+          `https://api.github.com/repos/${ghRepo}/actions/runs?per_page=10&_ts=${Date.now()}`,
           { headers }
         );
         if (!res.ok) return null;
         const data = await res.json();
-        const latest = (data.workflow_runs || [])[0] || null;
+        const runs = data.workflow_runs || [];
+        const latest =
+          runs.find((r) => /update_breach_data|breachpulse/i.test(`${r.path || ""} ${r.name || ""}`)) ||
+          runs.find((r) => !/pages-build-deployment/i.test(`${r.path || ""} ${r.name || ""}`)) ||
+          null;
         state.ghLatestRun = latest;
         renderActionsAlertBanner();
         renderSettingsInfo();
@@ -856,6 +891,7 @@
       }
 
       // 3) GitHub Pages 환경이지만 PAT가 아직 없는 경우: 최신 커밋 JSON 강제 새로고침 + 안내
+      const prevGeneratedAt = state.meta && state.meta.generatedAt;
       setCollectingUI(true, "GitHub 저장소 최신 데이터 확인 중...", "캐시 우회 조회");
       const [loaded, latestRun] = await Promise.all([
         fetchRealData(false),
@@ -863,10 +899,15 @@
       ]);
       setCollectingUI(false);
 
+      const newGeneratedAt = state.meta && state.meta.generatedAt;
       if (loaded) {
-        showToast("최신 저장소 데이터를 다시 확인했습니다. 새 크롤링을 즉시 실행하려면 ⚙ 설정에서 GitHub 토큰을 등록해 주세요.");
+        if (prevGeneratedAt && newGeneratedAt && prevGeneratedAt !== newGeneratedAt) {
+          showToast(`새 수집 데이터(${formatShortTime(newGeneratedAt, true)})를 반영했습니다.`);
+        } else {
+          showToast("저장소 최신 파일을 다시 확인했습니다. 새 크롤링을 즉시 실행하려면 ⚙ 설정에 GitHub PAT를 등록해 주세요.");
+        }
       } else if (latestRun && latestRun.conclusion === "failure") {
-        showToast("최근 GitHub Actions 실행이 실패해 데이터가 없습니다. 상단 로그를 확인해 주세요.");
+        showToast("최근 GitHub Actions 수집이 실패해 데이터가 없습니다. 상단 실패 로그를 확인해 주세요.");
       } else {
         showToast("수집 데이터가 아직 없습니다. GitHub Actions를 실행하거나 ⚙ 설정에서 토큰을 등록해 주세요.");
         openSettingsModal();
