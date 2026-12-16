@@ -1,66 +1,266 @@
 {
   "meta": {
-    "version": "4.3",
+    "version": "4.4",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-16T11:14:50.402427+09:00",
+    "generatedAt": "2026-12-16T11:31:12.255576+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 17.63,
+    "elapsedSeconds": 3.88,
     "counts": {
-      "incidentsTotal": 30,
-      "incidentsLast24h": 30,
+      "incidentsTotal": 35,
+      "incidentsLast24h": 35,
       "incidentsKR": 0,
       "cvesTotal": 10,
-      "newsTotal": 32
+      "newsTotal": 57
     },
     "feedHealth": [
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 256,
+        "latencyMs": 497,
         "collected": 1828
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 547,
-        "collected": 15
+        "latencyMs": 735,
+        "collected": 20
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 3236,
+        "latencyMs": 2403,
         "collected": 24
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 577,
+        "latencyMs": 786,
         "collected": 75
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 300,
+        "latencyMs": 171,
         "collected": 8
       }
     ],
     "syncHistory": [
       {
         "id": 1,
-        "startedAt": "2026-12-16T11:14:32.776527+09:00",
-        "finishedAt": "2026-12-16T11:14:50.402427+09:00",
+        "startedAt": "2026-12-16T11:31:08.377822+09:00",
+        "finishedAt": "2026-12-16T11:31:12.255576+09:00",
         "triggerType": "cli",
         "status": "SUCCESS",
         "llmProvider": "heuristic",
-        "elapsedSeconds": 17.63,
-        "incidentsAdded": 15,
-        "newsAdded": 16,
+        "elapsedSeconds": 3.88,
+        "incidentsAdded": 5,
+        "newsAdded": 25,
         "error": null
       }
     ]
   },
   "incidents": [
+    {
+      "id": "INC-792F1C1A",
+      "dedupKey": "cantexcccom:2026-12",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T02:31:12.078478+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "cantexcc.com",
+      "industry": "제조·반도체",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "BrainCipher",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "Global CTI",
+      "feedSource": "Ransomware.live",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
+      "timeline": [
+        "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-65C69546",
+      "dedupKey": "atlashpcom:2026-12",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T02:31:12.078433+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "브라질",
+      "isoNum": "076",
+      "lat": -23.55,
+      "lon": -46.63,
+      "company": "atlashp.com",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "BrainCipher",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "CERT.br",
+      "feedSource": "Ransomware.live",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
+      "timeline": [
+        "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-BE79E64C",
+      "dedupKey": "uslawshieldcom:2026-12",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T02:31:12.078379+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "uslawshield.com",
+      "industry": "IT·클라우드",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "BrainCipher",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A I don't have verified, reliable information about a company at \"uslawshield.com\" that I can confirm with confidence. Providing fabricated details about its opera",
+      "timeline": [
+        "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-CFE9FAF5",
+      "dedupKey": "curanahealthcom:2026-12",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T02:31:12.078336+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "curanahealth.com",
+      "industry": "의료·바이오",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "BrainCipher",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
+      "timeline": [
+        "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-9CF3932D",
+      "dedupKey": "montereyfinancialcom:2026-12",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T02:31:12.078293+00:00",
+      "hoursAgo": 0,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "montereyfinancial.com",
+      "industry": "금융",
+      "attackCategory": "랜섬웨어·다중갈취",
+      "vendor": "확인 중 (Ransomware)",
+      "cve": null,
+      "verification": "해커 주장",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "BrainCipher",
+      "ttps": [
+        "T1486",
+        "T1041"
+      ],
+      "exposedData": [
+        "PII",
+        "IP"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "Ransomware.live",
+      "sourceUrl": "https://www.ransomware.live/",
+      "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
+      "timeline": [
+        "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+      ],
+      "actions": []
+    },
     {
       "id": "INC-0EB3795F",
       "dedupKey": "ypca:2026-12",
@@ -97,7 +297,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] YP.ca is the online business directory and search platform for Yellow Pages Canada, operating in the information services and local search/advertising industry. It a",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -137,7 +338,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] Winona State University (winona.edu) is a public university located in Winona, Minnesota, United States. It operates in the higher education industry, offering under",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -177,7 +379,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A I don't have reliable, verified information about a specific company operating at \"sperohealth.com.\" Rather than risk providing inaccurate details about its oper",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -217,7 +420,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] Scentsy is a direct-selling company based in the United States, headquartered in Meridian, Idaho. It operates in the consumer goods and home fragrance industry, desi",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -257,7 +461,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] RailPros is a U.S.-based professional services firm specializing in the rail transportation industry. It provides engineering, construction management, program manag",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -297,7 +502,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -337,7 +543,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] Nova Scotia Health (nshealth.ca) is the primary public healthcare delivery organization for the province of Nova Scotia, Canada. It operates hospitals, clinics, and ",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -377,7 +584,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -417,7 +625,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] LiveOps is a U.S.-based company providing cloud contact center technology and virtual customer service solutions. It operates in the business process outsourcing and",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -457,7 +666,8 @@
       "summary": "play 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. USA",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -497,7 +707,8 @@
       "summary": "play 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. USA",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -537,7 +748,8 @@
       "summary": "play 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. United States",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -577,7 +789,8 @@
       "summary": "play 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. United States",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -617,7 +830,8 @@
       "summary": "Gorgona 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. Revenue: 10.5m$ · Employees: 150-200 · Data exfiltrated: 1.7gb financial data",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -657,7 +871,8 @@
       "summary": "Spirals 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. BirdDog Media is a performance-driven lead generation company that also operates a call center. We partner with brands across home improvement, financial services, education, and m",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -1592,7 +1807,7 @@
       "origin": "KR",
       "source": "구글뉴스(국내보안)",
       "publishedAt": "2026-12-16T01:38:26+00:00",
-      "timeAgo": "36분 전",
+      "timeAgo": "52분 전",
       "category": "랜섬웨어",
       "severity": "CRITICAL",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9EbXFxNWVkbk4tdWVIN0xpblFOZWJKTVFhdll5NjV6Mzh6SWVaZzdEajVSX2lQaUtVNG9WSlRIenJxdnZnQ1FvMzFyQU1ONjlGa3Nsa3VUblNteTQ4V29JZFliMTQ?oc=5",
@@ -1609,7 +1824,7 @@
       "origin": "GLOBAL",
       "source": "Google News(Global CTI)",
       "publishedAt": "2026-12-15T23:21:46+00:00",
-      "timeAgo": "2시간 전",
+      "timeAgo": "3시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUEZ2Uk5mUGFhRG14RHZjNlYzWENNVUg1ODBnM0puemhvMkJZZUF0MFNKbHpLUEdqTHRTMmVVYlI4NS1idGZVMjFnU09rOGhPWlBLNE5MeW5BQ25Jc2dUTElmWGVZdElzWGFUT1dxcEpnZ0RsNGFrRzQ3ZmsyX2dGZVNIYVBDQU5YZmNZZm5oenlidVlaZlpXMHRKaHRuMEozTmloTGJaZzVIc3NsQzd4T2dxQ3c4WEdPTnBPR0t5ZkdlUlJhYy1CRlh5cThFV3JaWWNDUw?oc=5",
@@ -1660,7 +1875,7 @@
       "origin": "GLOBAL",
       "source": "Dark Reading",
       "publishedAt": "2026-12-15T22:27:20+00:00",
-      "timeAgo": "3시간 전",
+      "timeAgo": "4시간 전",
       "category": "랜섬웨어",
       "severity": "CRITICAL",
       "url": "https://www.darkreading.com/threat-intelligence/kryptos-logics-ties-intellexa-reveals-scope-spyware-ecosystem",
@@ -1758,6 +1973,227 @@
       "checkpoints": []
     },
     {
+      "id": "NEWS-2DD41284",
+      "origin": "GLOBAL",
+      "source": "The Record",
+      "publishedAt": "2026-12-15T19:31:00+00:00",
+      "timeAgo": "7시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://therecord.media/myanmar-scam-centers-chinese-national-charged-internet-services",
+      "title": "Chinese national charged for providing internet services to Myanmar scam compounds",
+      "summary": "U.S. prosecutors said Wu Huagang ran Laos Mobile, a company set up to offer internet access and proxy services to scam centers located in Myanmar.",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] U.S. prosecutors said Wu Huagang ran Laos Mobile, a company set up to offer internet access and proxy services to scam centers located in Myanmar.",
+      "fullEn": "U.S. prosecutors said Wu Huagang ran Laos Mobile, a company set up to offer internet access and proxy services to scam centers located in Myanmar.",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-88F29F78",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T19:09:53+00:00",
+      "timeAgo": "7시간 전",
+      "category": "랜섬웨어",
+      "severity": "CRITICAL",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZTJiLXA1eHNOOW9BdjRvYS15SWE0OVVGbUlWSkdGeW5ERHBEZ3p5TUZXVG5UYjVwajJlZmRPbUNoWWpLd2pST2RPWjVOaGFJQ1pJTVEyeGVocExiUWR3aWJqMWZhVHBLaEYyT29DMUJIQjdJVF80Y3J3TDZBcEt0VUdZUGdTbmJqOFZraHNLdTJoajBfMUM2VHB0LXhwRG9HU0lFTVJ3am9ibVcwdHdQWnJZYw?oc=5",
+      "title": "Hackers turn NemesIIS exploit into ransomware attack in 57 seconds - CSO Online",
+      "summary": "Hackers turn NemesIIS exploit into ransomware attack in 57 seconds CSO Online",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Hackers turn NemesIIS exploit into ransomware attack in 57 seconds CSO Online",
+      "fullEn": "Hackers turn NemesIIS exploit into ransomware attack in 57 seconds CSO Online",
+      "impact": "랜섬웨어 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-4DEFAE6E",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T18:34:47+00:00",
+      "timeAgo": "7시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSnJuS2M5NjhQdGVQTm1wREMySk1qWloxX1cxS0l4SmJ5a0h5dl94Y1YtX0s2Tm11UVNnM1h4Nk1MUVFlWXl6SDF0VE0yX2R2ams2NGFxc3F3amI4djB1M1Y3OXNqMGhqZzE5Q04tS3p2MmNNOE1XV1pBdER0SEh5UG53?oc=5",
+      "title": "Kirkland & Ellis says personal information stolen in data breach - Crain's Chicago Business",
+      "summary": "Kirkland & Ellis says personal information stolen in data breach Crain's Chicago Business",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Kirkland & Ellis says personal information stolen in data breach Crain's Chicago Business",
+      "fullEn": "Kirkland & Ellis says personal information stolen in data breach Crain's Chicago Business",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-56C6DAB4",
+      "origin": "GLOBAL",
+      "source": "The Record",
+      "publishedAt": "2026-12-15T18:26:00+00:00",
+      "timeAgo": "8시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals",
+      "title": "MetLife confirms cyberattack that exposed data on employee benefits portals",
+      "summary": "The New York City-based insurance giant told the Securities and Exchange Commission Tuesday that it took certain systems offline for several hours after discovering the incident, but those systems are now “operational and stable.”",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] The New York City-based insurance giant told the Securities and Exchange Commission Tuesday that it took certain systems offline for several hours after discovering the incident, but those systems are now “operational and stable.”",
+      "fullEn": "The New York City-based insurance giant told the Securities and Exchange Commission Tuesday that it took certain systems offline for several hours after discovering the incident, but those systems are now “operational and stable.”",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-68BD99DC",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T18:17:22+00:00",
+      "timeAgo": "8시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdy1FcHlDT2VkTDBLaUY5X01ycEdRQ1p6ZzVBbVEzQjJWVzdWWmF3Y3JVak1FbC1IbjVxaktuR1JZYWN5ckdiVkJRMGwwck1qVHNxRVJleVp1Und4Mjl6eXlJRVhqNlg5VnQ4dHdpMzhDQTdqOGdJNzYydXpoMTZScFgxUXR1SmdSZWl3ekJYRmRaQW41azVrOA?oc=5",
+      "title": "Spokane Colleges Go Offline Following Data Breach - GovTech",
+      "summary": "Spokane Colleges Go Offline Following Data Breach GovTech",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Spokane Colleges Go Offline Following Data Breach GovTech",
+      "fullEn": "Spokane Colleges Go Offline Following Data Breach GovTech",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-9D1A2764",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T18:03:39+00:00",
+      "timeAgo": "8시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRnZ3Rkp4UW1rQ0ZCWS1qelFidTBkeGE4cGp1Z1BpM0xvcmRUUXdkOXltcU10Mk5Kc3gxc2ZDelpGcWZzbUhEeTZDN3BRZHFFUGF2QnY4QXlyNThxSFdxMjBRRGoycFE2WE9WWndpTVdsRXk1bzFNT3J4X1Z2WnNZTU1BZUxuZlhsdTQ4Z0FramhfMHRKM0oyeFE4Q1NkYTg?oc=5",
+      "title": "MetLife reveals data breach as cyber hacks jump at life insurers - Reuters",
+      "summary": "MetLife reveals data breach as cyber hacks jump at life insurers Reuters",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] MetLife reveals data breach as cyber hacks jump at life insurers Reuters",
+      "fullEn": "MetLife reveals data breach as cyber hacks jump at life insurers Reuters",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-68E2CE82",
+      "origin": "GLOBAL",
+      "source": "Dark Reading",
+      "publishedAt": "2026-12-15T17:46:26+00:00",
+      "timeAgo": "8시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers",
+      "title": "Self-Spreading NemesIIS Worm Targeting Vulnerable Servers",
+      "summary": "AutoHunt NemesIIS could speed up attacks on the critical Microsoft .NET flaw that is already under widespread exploitation.",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] AutoHunt NemesIIS could speed up attacks on the critical Microsoft .NET flaw that is already under widespread exploitation.",
+      "fullEn": "AutoHunt NemesIIS could speed up attacks on the critical Microsoft .NET flaw that is already under widespread exploitation.",
+      "impact": "취약점·제로데이 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-5C5E0335",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T17:37:44+00:00",
+      "timeAgo": "8시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE81UUM4VlE1ZmctWElPRXBPZ3MxMzJSSjdDOXNLWkVXQ0YwZnZvVU9RbWtZeTNBN0M0NVNRdlFXLVRYWU9Odmx3NEpQY1NUaFBFWURHNU1feC0yZlVGV3NYU1ZFa05QWlhSYWpkZ1o0eGduU3FhYk8xdzZR?oc=5",
+      "title": "MetLife Data Breach Reported; U.S. Group Benefits Data Exposed - ClassAction.org",
+      "summary": "MetLife Data Breach Reported; U.S. Group Benefits Data Exposed ClassAction.org",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] MetLife Data Breach Reported; U.S. Group Benefits Data Exposed ClassAction.org",
+      "fullEn": "MetLife Data Breach Reported; U.S. Group Benefits Data Exposed ClassAction.org",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-1E5C3345",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T17:26:33+00:00",
+      "timeAgo": "9시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.securityweek.com/doppel-hits-1-25-billion-valuation-with-150-million-series-d-round/",
+      "title": "Doppel Hits $1.25 Billion Valuation With $150 Million Series D Round",
+      "summary": "Doppel’s platform protects companies and individuals from AI impersonation, deception, phishing, and fraud. The post Doppel Hits $1.25 Billion Valuation With $150 Million Series D Round appeared first on SecurityWeek .",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Doppel’s platform protects companies and individuals from AI impersonation, deception, phishing, and fraud. The post Doppel Hits $1.25 Billion Valuation With $150 Million Series D Round appeared first on SecurityWeek .",
+      "fullEn": "Doppel’s platform protects companies and individuals from AI impersonation, deception, phishing, and fraud. The post Doppel Hits $1.25 Billion Valuation With $150 Million Series D Round appeared first on SecurityWeek .",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-7E95235F",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T16:32:56+00:00",
+      "timeAgo": "9시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.securityweek.com/aurascape-raises-55-million-in-series-b-funding/",
+      "title": "Aurascape Raises $55 Million in Series B Funding",
+      "summary": "The company plans to expand its sales, channel, and customer success teams and to enter new markets worldwide. The post Aurascape Raises $55 Million in Series B Funding appeared first on SecurityWeek .",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] The company plans to expand its sales, channel, and customer success teams and to enter new markets worldwide. The post Aurascape Raises $55 Million in Series B Funding appeared first on SecurityWeek .",
+      "fullEn": "The company plans to expand its sales, channel, and customer success teams and to enter new markets worldwide. The post Aurascape Raises $55 Million in Series B Funding appeared first on SecurityWeek .",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-4697D648",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-15T16:22:43+00:00",
+      "timeAgo": "10시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+      "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+      "summary": "Cybersecurity researchers have identified a software supply chain attack targeting the \"bex-co/bex\" repository to exfiltrate secrets through GitHub Actions build logs. The malicious commits made to the repository \"plant credential-harvesting hooks in four cont...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Cybersecurity researchers have identified a software supply chain attack targeting the \"bex-co/bex\" repository to exfiltrate secrets through GitHub Actions build logs. The malicious commits made to the repository \"plant credential-harvesting hooks in four cont...",
+      "fullEn": "Cybersecurity researchers have identified a software supply chain attack targeting the \"bex-co/bex\" repository to exfiltrate secrets through GitHub Actions build logs. The malicious commits made to the repository \"plant credential-harvesting hooks in four continuous integration (CI) scripts and patch the repository's own log redactor to let the stolen data through — converting its public GitHub",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-EA1A1277",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-15T16:18:25+00:00",
+      "timeAgo": "10시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/",
+      "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
+      "summary": "A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds. [...]",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds. [...]",
+      "fullEn": "A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds. [...]",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-D39B5503",
+      "origin": "GLOBAL",
+      "source": "The Record",
+      "publishedAt": "2026-12-15T16:11:00+00:00",
+      "timeAgo": "10시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://therecord.media/radnet-radiology-company-reports-cyberattacks",
+      "title": "Healthcare imaging giant RadNet reports multiple AI-backed cyber intrusions",
+      "summary": "A report to the SEC by RadNet lists three incidents in October, November and December — each of which likely exposed patient data.",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] A report to the SEC by RadNet lists three incidents in October, November and December — each of which likely exposed patient data.",
+      "fullEn": "A report to the SEC by RadNet lists three incidents in October, November and December — each of which likely exposed patient data.",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
       "id": "NEWS-F44CA8B7",
       "origin": "KR",
       "source": "데일리시큐",
@@ -1771,6 +2207,74 @@
       "fullKo": "랜섬웨어 공격 조직 나이트스파이어(NightSpire)가 국내 발전사업 기업 CGN코리아홀딩스를 해킹해 353GB 규모의 내부 데이터를 탈취했다고 주장했다. 발전소 건설 관련 계약서와 입찰 기밀정보까지 확보했다고 주장하고 있어 실제 침해 여부와 피해 범위에 대한 확인이 필요하다.15일 데일리시큐가 글로벌 랜섬웨어 추적 플랫폼 여러 곳을 확인한 결과, 나이트스파이어는 14일 CGN코리아홀딩스를 피해 기업 명단에 올렸다.공격 조직이 주장한 공격 시점은 지난 11월 ...",
       "fullEn": null,
       "impact": "랜섬웨어 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-53894A3D",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-15T16:10:25+00:00",
+      "timeAgo": "10시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+      "title": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC",
+      "summary": "Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week. Those keys held about 102.83 BTC in August, and each key alone is s...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week. Those keys held about 102.83 BTC in August, and each key alone is s...",
+      "fullEn": "Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week. Those keys held about 102.83 BTC in August, and each key alone is sufficient to move any Bitcoin it holds. The researchers never used the keys, and they are not publishing them or the addresses they",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-8941D159",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T16:07:23+00:00",
+      "timeAgo": "10시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPa1hGMjhwSVNEMTJFbk9CQlJtTXZKa2RRekN1MThFNFNwaHFJdm03SjRPdzlaYlBKdkNRMk9xX3dmQ0hfcnFMOEN4MU56RjJTa2dLVGo3MXV4S2pDa0pvek1SQ2lzVjdWdUZUemljRkdEQnVTOUw0enBlRFpxM3JjZFpLTzQ1LUNFYU91bDB3?oc=5",
+      "title": "Introducing Pwned Rewind: Your Data Breach History in Review - Troy Hunt",
+      "summary": "Introducing Pwned Rewind: Your Data Breach History in Review Troy Hunt",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Introducing Pwned Rewind: Your Data Breach History in Review Troy Hunt",
+      "fullEn": "Introducing Pwned Rewind: Your Data Breach History in Review Troy Hunt",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-14A6436A",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-15T16:00:30+00:00",
+      "timeAgo": "10시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+      "title": "Trend Micro discloses data breach after NemesIIS attacks",
+      "summary": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials. [...]",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials. [...]",
+      "fullEn": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials. [...]",
+      "impact": "취약점·제로데이 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-D4950015",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T16:00:30+00:00",
+      "timeAgo": "10시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZXp5ZmpkeFVNaXNuZUo4NDVvbDh2M3FzR2NCOVVJcFUyZDJfaG5PWmtoNUR3czlMT3ZJUE5pY2d1Nlg2d3JaUGRJWjRlTEhZdWxDQVNpc1RfQURsYmtmRnpOVnJuMjc5NzRzQVBrc2puVVA0LWF0ZnhleW1BanBkOUFLM0xxejgzcG0tYU81NFBqRHd4YjJXM1loRUNiSWdRU0RpdE5ORQ?oc=5",
+      "title": "Trend Micro discloses data breach after NemesIIS attacks - BleepingComputer",
+      "summary": "Trend Micro discloses data breach after NemesIIS attacks BleepingComputer",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Trend Micro discloses data breach after NemesIIS attacks BleepingComputer",
+      "fullEn": "Trend Micro discloses data breach after NemesIIS attacks BleepingComputer",
+      "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     },
@@ -1809,6 +2313,23 @@
       "checkpoints": []
     },
     {
+      "id": "NEWS-6A8BE1D8",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-15T15:01:11+00:00",
+      "timeAgo": "11시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/",
+      "title": "Cloud security: Credentials can be rotated, but trust can't",
+      "summary": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and ...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and ...",
+      "fullEn": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships. [...]",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
       "id": "NEWS-3960866B",
       "origin": "KR",
       "source": "데일리시큐",
@@ -1822,6 +2343,125 @@
       "fullKo": "지란지교시큐리티(대표 조원희)가 20억 원 규모의 자사주 소각과 결산 배당을 추진하며 주주환원 정책을 강화한다. 기존 보안사업의 실적 개선을 바탕으로 주주가치를 높이고 양자보안 분야로 사업 영역을 확대해 중장기 성장 기반을 확보한다는 전략이다.지란지교시큐리티는 이사회 논의를 거쳐 이 같은 내용의 주주환원 계획을 12월 15일 공시했다.회사는 올해 취득한 20억 원 규모의 자기주식을 소각할 계획이다. 지난해 9월 약 34만 주, 올해 4월 40만 주를 소각한 데 ...",
       "fullEn": null,
       "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-9C07F3F6",
+      "origin": "KR",
+      "source": "데일리시큐",
+      "publishedAt": "2026-12-15T14:39:18+00:00",
+      "timeAgo": "11시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210260",
+      "title": "금융당국, 대형 전자금융업자 내부통제·FDS 운영 현황 공시 의무화",
+      "summary": "전자지급결제대행(PG)업자의 정산자금 보호와 전자금융업자의 경영건전성 확보를 위한 금융당국의 관리·감독이 강화된다.PG업자의 정산자금 외부관리가 의무화되고 대규모 전자금융업자의 자본금 요건이 두 배로 상향된다. 대형 전자금융업자는 내부통제 조직과 이상금융거래탐지시스템(FDS) 운영 현황 등 리스크관리 관련 정보도 공시해야 한다.금융위원회는 이 같은 내용을 담은 ‘전자금융거래법 시행령’ 개정안이 12월 15일 국무회의에서 의결됐으며 오는 17일부터 시행된다고 밝혔...",
+      "fullKo": "전자지급결제대행(PG)업자의 정산자금 보호와 전자금융업자의 경영건전성 확보를 위한 금융당국의 관리·감독이 강화된다.PG업자의 정산자금 외부관리가 의무화되고 대규모 전자금융업자의 자본금 요건이 두 배로 상향된다. 대형 전자금융업자는 내부통제 조직과 이상금융거래탐지시스템(FDS) 운영 현황 등 리스크관리 관련 정보도 공시해야 한다.금융위원회는 이 같은 내용을 담은 ‘전자금융거래법 시행령’ 개정안이 12월 15일 국무회의에서 의결됐으며 오는 17일부터 시행된다고 밝혔...",
+      "fullEn": null,
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-F42C1570",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T14:30:08+00:00",
+      "timeAgo": "12시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOF9zRWwyRDdTUUlzNUtKNDhMMEZoaERNdGtlVXVheElWc0Y3N2w3WTB1UWdCSUUyMjdBY2ZydEFLT2Z4MGpmNlVlWnlUZHFJdWsyR0l4UTlLMHhoRFNVY2laN1gxYTBXYVhtWXEtSHFUWE1hek55a0hMVXo1WXRlUlMyMDE2SVc3ZDhEbUVnbEpKOXE0ZkZjaTlQRVhjbE41ajFnNjFfN3RuV0JZVjVzbkJmdzF6RnhacnpqSGhOVQ?oc=5",
+      "title": "Trumbull nephrology practice notifies patients of data breach affecting 50,000 people - Hartford Business Journal",
+      "summary": "Trumbull nephrology practice notifies patients of data breach affecting 50,000 people Hartford Business Journal",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Trumbull nephrology practice notifies patients of data breach affecting 50,000 people Hartford Business Journal",
+      "fullEn": "Trumbull nephrology practice notifies patients of data breach affecting 50,000 people Hartford Business Journal",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-D4FC128C",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-15T14:27:17+00:00",
+      "timeAgo": "12시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+      "summary": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, i...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, i...",
+      "fullEn": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-05D56BD2",
+      "origin": "GLOBAL",
+      "source": "The Record",
+      "publishedAt": "2026-12-15T14:05:00+00:00",
+      "timeAgo": "12시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://therecord.media/ukraine-sbu-operation-against-scam-centers",
+      "title": "Ukraine busts call center networks that used deepfakes, dating scams to steal money",
+      "summary": "Dozens of people were detained in Ukraine in an operation against two networks of fraudulent scam centers, as part of a wider effort that also includes accusations of corruption against public officials.",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Dozens of people were detained in Ukraine in an operation against two networks of fraudulent scam centers, as part of a wider effort that also includes accusations of corruption against public officials.",
+      "fullEn": "Dozens of people were detained in Ukraine in an operation against two networks of fraudulent scam centers, as part of a wider effort that also includes accusations of corruption against public officials.",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-05D984BC",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T13:24:51+00:00",
+      "timeAgo": "13시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
+      "title": "Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores",
+      "summary": "The breach drew attention throughout Australia and in neighboring New Zealand because it threatened something basic: food on supermarket shelves. The post Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores appea...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] The breach drew attention throughout Australia and in neighboring New Zealand because it threatened something basic: food on supermarket shelves. The post Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores appea...",
+      "fullEn": "The breach drew attention throughout Australia and in neighboring New Zealand because it threatened something basic: food on supermarket shelves. The post Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores appeared first on SecurityWeek .",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-A3077EF9",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T13:19:29+00:00",
+      "timeAgo": "13시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/",
+      "title": "EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks",
+      "summary": "The Union sanctioned three individuals and a cyber unit within Iran’s IRGC for cyberattacks carried out on EU territory. The post EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks appeared first on SecurityWeek .",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] The Union sanctioned three individuals and a cyber unit within Iran’s IRGC for cyberattacks carried out on EU territory. The post EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks appeared first on SecurityWeek .",
+      "fullEn": "The Union sanctioned three individuals and a cyber unit within Iran’s IRGC for cyberattacks carried out on EU territory. The post EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks appeared first on SecurityWeek .",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-0E924DED",
+      "origin": "GLOBAL",
+      "source": "Dark Reading",
+      "publishedAt": "2026-12-15T13:00:00+00:00",
+      "timeAgo": "13시간 전",
+      "category": "취약점·제로데이",
+      "severity": "CRITICAL",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/lg-probe-south-korea-industrial-cyber-defenses",
+      "title": "LG Probe Puts South Korea's Industrial Cyber Defenses Under Scrutiny",
+      "summary": "Three cyberattacks targeted LG companies in South Korea, resulting in the shutdown of 15 battery plants and prompting government and law enforcement investigations.",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Three cyberattacks targeted LG companies in South Korea, resulting in the shutdown of 15 battery plants and prompting government and law enforcement investigations.",
+      "fullEn": "Three cyberattacks targeted LG companies in South Korea, resulting in the shutdown of 15 battery plants and prompting government and law enforcement investigations.",
+      "impact": "취약점·제로데이 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     },
@@ -1864,7 +2504,7 @@
       "origin": "GLOBAL",
       "source": "BleepingComputer",
       "publishedAt": "2026-12-15T07:29:12+00:00",
-      "timeAgo": "18시간 전",
+      "timeAgo": "19시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
