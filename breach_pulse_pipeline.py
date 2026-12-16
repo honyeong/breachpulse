@@ -130,17 +130,31 @@ CVE_REGEX = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.IGNORECASE)
 GITHUB_WORKFLOW_TEMPLATE = """name: BreachPulse Automated CTI Pipeline
 
 on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - "data/breach_data.json"
+      - "data/breach_pulse.db"
   schedule:
-    # 30분마다 자동 실행
+    # 30분마다 자동 수집 + GitHub Pages 자동 재배포
     - cron: '*/30 * * * *'
   workflow_dispatch: # 웹페이지 또는 Actions 탭에서 수동 실행 지원
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  collect-and-enrich:
+  collect-and-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -169,6 +183,31 @@ jobs:
             git commit -m "chore(cti): sync SQLite DB & JSON [$(date -u +'%Y-%m-%d %H:%M UTC')]"
             git push
           fi
+
+      - name: Stage static site files for GitHub Pages
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          if [ -f index.html ]; then
+            cp index.html _site/index.html
+          elif [ -f breach_pulse_portal.html ]; then
+            cp breach_pulse_portal.html _site/index.html
+          fi
+          if [ -f data/breach_data.json ]; then
+            cp data/breach_data.json _site/data/breach_data.json
+          fi
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 """
 
 
@@ -688,6 +727,11 @@ class BreachDatabase:
                 r["cve"].upper() for r in news_cves if r["cve"]
             }
 
+    def checkpoint(self) -> None:
+        """Git 커밋 전 SQLite WAL 로그를 메인 DB 파일로 병합."""
+        with self._write_lock, self._connect() as conn:
+            conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
+
     def export_payload(self, max_incidents: int = 250, max_news: int = 200) -> Dict[str, Any]:
         with self._connect() as conn:
             inc_rows = conn.execute(
@@ -802,7 +846,7 @@ class BreachDatabase:
 
         return {
             "meta": {
-                "version": "4.3",
+                "version": "4.4",
                 "storage": "sqlite",
                 "dbPath": str(self.db_path),
                 "generatedAt": latest_sync["finished_at"] if latest_sync else None,
@@ -1538,6 +1582,7 @@ class CollectionCoordinator:
                         feed_health=collector.health_metrics,
                     )
                     payload = self.db.export_payload()
+                    self.db.checkpoint()
                     self.output_json_path.parent.mkdir(parents=True, exist_ok=True)
                     with self.output_json_path.open("w", encoding="utf-8") as f:
                         json.dump(payload, f, ensure_ascii=False, indent=2)
