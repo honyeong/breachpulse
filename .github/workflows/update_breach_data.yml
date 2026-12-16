@@ -7,8 +7,8 @@ on:
       - "data/breach_data.json"
       - "data/breach_pulse.db"
   schedule:
-    # 30분마다 자동 수집 및 GitHub Pages 자동 재배포
-    - cron: "*/30 * * * *"
+    # 매시 13분, 43분 실행 (:00/:30 정각 혼잡으로 인한 GitHub Actions 스케줄 누락·지연 방지)
+    - cron: "13,43 * * * *"
   workflow_dispatch: # 웹페이지 또는 Actions 탭에서 수동 실행 지원
 
 permissions:
@@ -41,6 +41,7 @@ jobs:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
           python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 25 --max-ransom 20 --max-nvd 4
+          python -c "import json; d=json.load(open('data/breach_data.json', encoding='utf-8')); print('Updated generatedAt:', d['meta'].get('generatedAt'), '| counts:', d['meta'].get('counts'))"
 
       - name: Commit and push updated DB and JSON feed
         run: |
