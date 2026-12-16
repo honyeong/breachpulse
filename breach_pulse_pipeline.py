@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-BreachPulse v4.2 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
+BreachPulse v4.3 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
 ==============================================================================
 외부 pip 패키지 설치 없이 Python 3.10+ 표준 라이브러리(sqlite3, http.server 등)만으로
-실제 글로벌/국내 침해사고 데이터를 SQLite DB에 저장하고, 30분 주기 자동 수집과
+실제 글로벌/국내 침해사고 데이터를 SQLite DB에 누적 저장하고, 30분 주기 자동 수집과
 웹페이지 내 수동 업데이트 버튼 실행을 모두 지원합니다.
 """
 
@@ -45,7 +45,10 @@ logging.basicConfig(
 logger = logging.getLogger("BreachPulse")
 
 KST = timezone(timedelta(hours=9))
-USER_AGENT = "BreachPulse-CTI-Bot/4.1 (+https://github.com/breachpulse)"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 BreachPulse/4.3"
+)
 DEFAULT_TIMEOUT = 15
 
 FEED_URLS = {
@@ -56,12 +59,24 @@ FEED_URLS = {
 }
 
 RSS_SOURCES: List[Dict[str, str]] = [
-    {"name": "보안뉴스", "origin": "KR", "url": "http://www.boannews.com/media/news_rss.xml"},
+    {"name": "보안뉴스", "origin": "KR", "url": "https://www.boannews.com/media/news_rss.xml"},
     {"name": "데일리시큐", "origin": "KR", "url": "https://www.dailysecu.com/rss/allArticle.xml"},
+    {
+        "name": "구글뉴스(국내보안)",
+        "origin": "KR",
+        "url": "https://news.google.com/rss/search?q=%EC%B9%A8%ED%95%B4%EC%82%AC%EA%B3%A0+OR+%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4+OR+%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4+%EC%9C%A0%EC%B6%9C+OR+%EB%B3%B4%EC%95%88+%EC%B7%A8%EC%95%BD%EC%A0%90&hl=ko&gl=KR&ceid=KR:ko",
+    },
     {"name": "BleepingComputer", "origin": "GLOBAL", "url": "https://www.bleepingcomputer.com/feed/"},
     {"name": "The Hacker News", "origin": "GLOBAL", "url": "https://feeds.feedburner.com/TheHackersNews"},
     {"name": "SecurityWeek", "origin": "GLOBAL", "url": "https://feeds.feedburner.com/securityweek"},
     {"name": "Dark Reading", "origin": "GLOBAL", "url": "https://www.darkreading.com/rss.xml"},
+    {"name": "The Record", "origin": "GLOBAL", "url": "https://therecord.media/feed"},
+    {"name": "CISA Advisories", "origin": "GLOBAL", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"},
+    {
+        "name": "Google News(Global CTI)",
+        "origin": "GLOBAL",
+        "url": "https://news.google.com/rss/search?q=%22data+breach%22+OR+%22ransomware+attack%22+OR+%22zero-day+vulnerability%22&hl=en-US&gl=US&ceid=US:en",
+    },
 ]
 
 ATTACK_CATEGORIES = [
@@ -141,7 +156,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 14 --max-ransom 15 --max-nvd 4
+          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 25 --max-ransom 20 --max-nvd 4
 
       - name: Commit and push updated DB and JSON feed
         run: |
@@ -405,6 +420,74 @@ class BreachDatabase:
             news_cnt = conn.execute("SELECT COUNT(*) FROM news").fetchone()[0]
             return inc_cnt == 0 and news_cnt == 0
 
+    def bootstrap_from_json(self, json_path: Path) -> None:
+        """SQLite DB가 비어 있을 때 기존 data/breach_data.json 데이터를 복원해 누적 유지."""
+        if not json_path.exists():
+            return
+        try:
+            payload = json.loads(json_path.read_text(encoding="utf-8"))
+            if not isinstance(payload, dict):
+                return
+            incidents = payload.get("incidents") or []
+            cves_map = payload.get("cveDatabase") or {}
+            news_items = payload.get("news") or []
+
+            restored_incidents: List[Dict[str, Any]] = []
+            for inc in incidents:
+                if not isinstance(inc, dict) or not inc.get("company"):
+                    continue
+                date_str = str(inc.get("date") or datetime.now(KST).strftime("%Y-%m-%d"))
+                dedup_key = inc.get("dedupKey") or f"{normalize_company_key(inc['company'])}:{date_str[:7]}"
+                restored_incidents.append(
+                    {
+                        **inc,
+                        "dedupKey": dedup_key,
+                        "id": inc.get("id") or stable_id("INC", dedup_key),
+                        "date": date_str,
+                        "publishedAt": inc.get("publishedAt") or f"{date_str}T00:00:00+00:00",
+                        "scope": inc.get("scope") or ("KR" if inc.get("country") == "대한민국" else "GLOBAL"),
+                        "country": inc.get("country") or "미국",
+                        "isoNum": inc.get("isoNum") or "840",
+                        "lat": float(inc.get("lat", 38.90)),
+                        "lon": float(inc.get("lon", -77.03)),
+                        "industry": inc.get("industry") or "IT·클라우드",
+                        "attackCategory": inc.get("attackCategory") or "랜섬웨어·다중갈취",
+                        "vendor": inc.get("vendor") or "확인 중",
+                        "verification": inc.get("verification") or "언론 보도",
+                    }
+                )
+
+            if restored_incidents:
+                self.upsert_incidents(restored_incidents)
+            if isinstance(cves_map, dict) and cves_map:
+                self.upsert_cves([c for c in cves_map.values() if isinstance(c, dict) and c.get("id")])
+            if news_items:
+                valid_news = [
+                    {
+                        **n,
+                        "id": n.get("id") or stable_id("NEWS", n.get("url") or n.get("title", "")),
+                        "publishedAt": n.get("publishedAt") or datetime.now(timezone.utc).isoformat(),
+                        "origin": n.get("origin") or "GLOBAL",
+                        "source": n.get("source") or "CTI",
+                        "category": n.get("category") or "취약점·제로데이",
+                        "severity": n.get("severity") or "HIGH",
+                        "url": n.get("url") or "",
+                        "title": n.get("title") or "",
+                    }
+                    for n in news_items
+                    if isinstance(n, dict) and (n.get("url") or n.get("title"))
+                ]
+                self.upsert_news(valid_news)
+
+            logger.info(
+                "기존 JSON에서 SQLite DB 복원 완료 (사고 %d건, CVE %d건, 뉴스 %d건)",
+                len(restored_incidents),
+                len(cves_map),
+                len(news_items),
+            )
+        except Exception as e:
+            logger.warning("기존 JSON 복원 건너뜀 (%s): %s", json_path, e)
+
     def upsert_incidents(self, incoming: List[Dict[str, Any]]) -> int:
         if not incoming:
             return 0
@@ -597,7 +680,7 @@ class BreachDatabase:
                 ),
             )
 
-    def get_all_referenced_cves(self) -> set[str]:
+    def export_payload(self, max_incidents: int = 250, max_news: int = 200) -> Dict[str, Any]:
         with self._connect() as conn:
             inc_cves = conn.execute("SELECT DISTINCT cve FROM incidents WHERE cve IS NOT NULL").fetchall()
             news_cves = conn.execute("SELECT DISTINCT cve FROM news WHERE cve IS NOT NULL").fetchall()
@@ -719,7 +802,7 @@ class BreachDatabase:
 
         return {
             "meta": {
-                "version": "4.2",
+                "version": "4.3",
                 "storage": "sqlite",
                 "dbPath": str(self.db_path),
                 "generatedAt": latest_sync["finished_at"] if latest_sync else None,
@@ -858,9 +941,9 @@ class ThreatFeedCollector:
             logger.error("Ransomware.live 파싱 실패: %s", e)
             self._record_health("Ransomware.live", False, ms, 0)
             return []
-
-    def fetch_all_rss(self, per_source_limit: int = 4) -> List[Dict[str, Any]]:
+    def fetch_all_rss(self, per_source_limit: int = 12) -> List[Dict[str, Any]]:
         collected: List[Dict[str, Any]] = []
+        seen_urls: set[str] = set()
         kr_count = 0
         global_count = 0
         kr_ms = 0.0
@@ -904,19 +987,19 @@ class ThreatFeedCollector:
                                 "rawSummary": desc[:1600],
                                 "publishedAt": parse_rfc_date(pub_raw),
                             }
-                        )
-            except Exception as e:
-                logger.warning("RSS XML 파싱 실패 (%s): %s", src["name"], e)
-            return src, entries, ms
-
-        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
             for src, entries, ms in ex.map(_fetch_one, RSS_SOURCES):
-                collected.extend(entries)
+                unique_entries = []
+                for entry in entries:
+                    if entry["url"] not in seen_urls:
+                        seen_urls.add(entry["url"])
+                        unique_entries.append(entry)
+                collected.extend(unique_entries)
                 if src["origin"] == "KR":
-                    kr_count += len(entries)
+                    kr_count += len(unique_entries)
                     kr_ms = max(kr_ms, ms)
                 else:
-                    global_count += len(entries)
+                    global_count += len(unique_entries)
                     global_ms = max(global_ms, ms)
 
         self._record_health("국내 보안 RSS", kr_count > 0, kr_ms, kr_count)
@@ -1303,8 +1386,8 @@ class CollectionCoordinator:
         db: BreachDatabase,
         output_json_path: Path,
         interval_minutes: int = 30,
-        max_news: int = 12,
-        max_ransom: int = 15,
+        max_news: int = 25,
+        max_ransom: int = 20,
         max_nvd: int = 4,
     ) -> None:
         self.db = db
@@ -1368,12 +1451,16 @@ class CollectionCoordinator:
             enricher = ThreatLLMEnricher()
 
             try:
+                if self.db.is_empty() and self.output_json_path.exists():
+                    self._set_status(current_step="기존 JSON 데이터에서 SQLite DB 복원 중...")
+                    self.db.bootstrap_from_json(self.output_json_path)
+
                 self._set_status(current_step="CISA KEV 및 랜섬웨어 피드 수집 중...")
                 kev_map = collector.fetch_cisa_kev()
                 raw_ransom = collector.fetch_ransomware_victims(limit=self.max_ransom)
 
                 self._set_status(current_step="국내·해외 보안 뉴스 RSS 수집 중...")
-                raw_rss = collector.fetch_all_rss(per_source_limit=4)[: self.max_news]
+                raw_rss = collector.fetch_all_rss(per_source_limit=12)
 
                 new_incidents: List[Dict[str, Any]] = []
                 for v in raw_ransom:
@@ -1381,12 +1468,14 @@ class CollectionCoordinator:
                     if inc:
                         new_incidents.append(inc)
 
-                self._set_status(current_step=f"기사 정형화 및 번역 중 ({enricher.provider})...")
+                self._set_status(current_step=f"신규 기사 정형화 및 번역 중 ({enricher.provider})...")
                 existing_news_ids = self.db.get_existing_news_ids()
+                unseen_rss = [
+                    art for art in raw_rss if stable_id("NEWS", art["url"]) not in existing_news_ids
+                ][: self.max_news]
+
                 new_news: List[Dict[str, Any]] = []
-                for art in raw_rss:
-                    if stable_id("NEWS", art["url"]) in existing_news_ids:
-                        continue
+                for art in unseen_rss:
                     enriched = enricher.enrich_news_article(art)
                     new_news.append(enriched["news"])
                     if enriched["incident"]:
@@ -1609,7 +1698,7 @@ def init_github_actions_files() -> None:
 # ==============================================================================
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="BreachPulse v4.1 - SQLite DB 기반 자동/수동 위협 인텔리전스 수집기 & 웹 서버"
+        description="BreachPulse v4.3 - SQLite DB 기반 자동/수동 위협 인텔리전스 수집기 & 웹 서버"
     )
     parser.add_argument("--db", type=Path, default=Path("data/breach_pulse.db"), help="SQLite DB 파일 경로")
     parser.add_argument("--output", type=Path, default=Path("data/breach_data.json"), help="정적 내보내기 JSON 경로")
@@ -1617,8 +1706,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--host", type=str, default="127.0.0.1", help="서버 바인드 호스트 (기본: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="서버 포트 (기본: 8000)")
     parser.add_argument("--interval", type=int, default=30, help="서버 모드 자동 수집 주기(분, 기본: 30)")
-    parser.add_argument("--max-news", type=int, default=12, help="1회 실행 최대 뉴스 처리 수")
-    parser.add_argument("--max-ransom", type=int, default=15, help="1회 실행 최대 랜섬웨어 피해 수")
+    parser.add_argument("--max-news", type=int, default=25, help="1회 실행 최대 신규 뉴스 처리 수")
+    parser.add_argument("--max-ransom", type=int, default=20, help="1회 실행 최대 랜섬웨어 피해 수")
     parser.add_argument("--max-nvd", type=int, default=4, help="1회 실행 최대 NVD API 상세 조회 수")
     parser.add_argument("--dry-run", action="store_true", help="DB/파일 저장 없이 수집만 테스트")
     parser.add_argument("--init-github", action="store_true", help="30분 주기 GitHub Actions 워크플로우 생성")
@@ -1647,7 +1736,7 @@ def main() -> int:
             handler_cls = create_request_handler(coordinator, Path.cwd())
             server = ThreadingHTTPServer((args.host, args.port), handler_cls)
             logger.info("=" * 64)
-            logger.info("BreachPulse v4.1 서버 실행 중: http://%s:%d", args.host, args.port)
+            logger.info("BreachPulse v4.3 서버 실행 중: http://%s:%d", args.host, args.port)
             logger.info("SQLite DB 경로: %s | 자동 수집 주기: %d분", args.db, args.interval)
             logger.info("종료하려면 Ctrl+C를 누르세요.")
             logger.info("=" * 64)
