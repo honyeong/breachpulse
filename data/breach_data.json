@@ -3,49 +3,61 @@
     "version": "4.4",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-16T11:31:12.255576+09:00",
+    "generatedAt": "2026-12-16T11:41:10.498345+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 3.88,
+    "elapsedSeconds": 37.76,
     "counts": {
       "incidentsTotal": 35,
       "incidentsLast24h": 35,
       "incidentsKR": 0,
-      "cvesTotal": 10,
-      "newsTotal": 57
+      "cvesTotal": 22,
+      "newsTotal": 82
     },
     "feedHealth": [
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 497,
+        "latencyMs": 331,
         "collected": 1828
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 735,
+        "latencyMs": 749,
         "collected": 20
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2403,
+        "latencyMs": 2804,
         "collected": 24
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 786,
+        "latencyMs": 651,
         "collected": 75
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 171,
-        "collected": 8
+        "latencyMs": 124,
+        "collected": 20
       }
     ],
     "syncHistory": [
+      {
+        "id": 2,
+        "startedAt": "2026-12-16T11:40:32.739845+09:00",
+        "finishedAt": "2026-12-16T11:41:10.498345+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 37.76,
+        "incidentsAdded": 0,
+        "newsAdded": 25,
+        "error": null
+      },
       {
         "id": 1,
         "startedAt": "2026-12-16T11:31:08.377822+09:00",
@@ -97,7 +109,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -137,7 +150,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -177,7 +191,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A I don't have verified, reliable information about a company at \"uslawshield.com\" that I can confirm with confidence. Providing fabricated details about its opera",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -217,7 +232,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -257,7 +273,8 @@
       "summary": "BrainCipher 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. [AI generated] N/A",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -1478,6 +1495,28 @@
     }
   ],
   "cveDatabase": {
+    "CVE-2026-111497": {
+      "id": "CVE-2026-111497",
+      "vendor": "Google",
+      "product": "Brotli",
+      "title": "Google Brotli Unchecked Return Value Vulnerability",
+      "cvss": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "epss": 100.0,
+      "cwe": "CWE-252",
+      "kev": true,
+      "poc": true,
+      "kevDue": "기한 초과 (D+36)",
+      "summary": "Google Brotli contains an unchecked return value vulnerability that allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.",
+      "versions": [
+        {
+          "product": "Google Brotli",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
     "CVE-2026-123903": {
       "id": "CVE-2026-123903",
       "vendor": "Broadcom",
@@ -1538,6 +1577,28 @@
       "versions": [
         {
           "product": "Vite Vite",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-127148": {
+      "id": "CVE-2026-127148",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-127148 보안 취약점",
+      "cvss": 9.8,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "epss": 2.5,
+      "cwe": "CWE-787",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
           "vulnerable": "벤더 보안 권고 이전 버전",
           "patched": "최신 공식 보안 패치 버전"
         }
@@ -1676,6 +1737,50 @@
       ],
       "remediation": []
     },
+    "CVE-2026-121004": {
+      "id": "CVE-2026-121004",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-121004 보안 취약점",
+      "cvss": 7.8,
+      "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "epss": 0.2,
+      "cwe": "CWE-190",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "A vulnerability has been identified in Tecnomatix Plant Simulation V2504 (All versions < V2504.0021), Tecnomatix Plant Simulation V2606 (All versions < V2606.0008). The affected application is vulnerable to an integer overflow while parsing bitmap data in specially crafted SPP model files, which can result in a heap-based buffer overflow. This could allow an attacker to execute arbitrary code in the context of the current process if a user is tri",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-98432": {
+      "id": "CVE-2026-98432",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-98432 보안 취약점",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/N/A",
+      "epss": 86.7,
+      "cwe": "CWE-Unknown",
+      "kev": false,
+      "poc": true,
+      "kevDue": "해당 없음",
+      "summary": "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
     "CVE-2026-0342": {
       "id": "CVE-2026-0342",
       "vendor": "Palo Alto Networks",
@@ -1692,6 +1797,182 @@
       "versions": [
         {
           "product": "Palo Alto Networks PAN-OS",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-141110": {
+      "id": "CVE-2026-141110",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-141110 보안 취약점",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/N/A",
+      "epss": 0.8,
+      "cwe": "CWE-Unknown",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-133110": {
+      "id": "CVE-2026-133110",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-133110 보안 취약점",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/N/A",
+      "epss": 0.7,
+      "cwe": "CWE-Unknown",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-2648": {
+      "id": "CVE-2026-2648",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-2648 보안 취약점",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/N/A",
+      "epss": 0.6,
+      "cwe": "CWE-Unknown",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-33859": {
+      "id": "CVE-2026-33859",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-33859 보안 취약점",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/N/A",
+      "epss": 0.5,
+      "cwe": "CWE-Unknown",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-132613": {
+      "id": "CVE-2026-132613",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-132613 보안 취약점",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/N/A",
+      "epss": 0.2,
+      "cwe": "CWE-Unknown",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-137897": {
+      "id": "CVE-2026-137897",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-137897 보안 취약점",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/N/A",
+      "epss": 0.2,
+      "cwe": "CWE-Unknown",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-81572": {
+      "id": "CVE-2026-81572",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-81572 보안 취약점",
+      "cvss": 7.5,
+      "vector": "CVSS:3.1/N/A",
+      "epss": 0.1,
+      "cwe": "CWE-Unknown",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "NVD 및 제조사 공식 보안 권고문을 통해 상세 영향도를 확인하세요.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
+          "vulnerable": "벤더 보안 권고 이전 버전",
+          "patched": "최신 공식 보안 패치 버전"
+        }
+      ],
+      "remediation": []
+    },
+    "CVE-2026-101197": {
+      "id": "CVE-2026-101197",
+      "vendor": "Vendor Advisory",
+      "product": "Affected Product",
+      "title": "CVE-2026-101197 보안 취약점",
+      "cvss": 7.1,
+      "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+      "epss": 0.3,
+      "cwe": "CWE-787",
+      "kev": false,
+      "poc": false,
+      "kevDue": "해당 없음",
+      "summary": "A vulnerability has been identified in SCALANCE LPE9403 (6GK5998-3GS00-2AC2) (All versions), SCALANCE LPE9423 (6GK5998-3GS10-2AC2) (All versions). The affected application is vulnerable to an out-of-bounds write due to insufficient validation of input length. This could allow an unauthenticated attacker with adjacent network access to corrupt memory and cause a denial-of-service condition.",
+      "versions": [
+        {
+          "product": "Vendor Advisory Affected Product",
           "vulnerable": "벤더 보안 권고 이전 버전",
           "patched": "최신 공식 보안 패치 버전"
         }
@@ -1807,7 +2088,7 @@
       "origin": "KR",
       "source": "구글뉴스(국내보안)",
       "publishedAt": "2026-12-16T01:38:26+00:00",
-      "timeAgo": "52분 전",
+      "timeAgo": "1시간 전",
       "category": "랜섬웨어",
       "severity": "CRITICAL",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9EbXFxNWVkbk4tdWVIN0xpblFOZWJKTVFhdll5NjV6Mzh6SWVaZzdEajVSX2lQaUtVNG9WSlRIenJxdnZnQ1FvMzFyQU1ONjlGa3Nsa3VUblNteTQ4V29JZFliMTQ?oc=5",
@@ -1858,7 +2139,7 @@
       "origin": "KR",
       "source": "데일리시큐",
       "publishedAt": "2026-12-15T22:39:43+00:00",
-      "timeAgo": "3시간 전",
+      "timeAgo": "4시간 전",
       "category": "랜섬웨어",
       "severity": "CRITICAL",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210265",
@@ -2011,7 +2292,7 @@
       "origin": "GLOBAL",
       "source": "Google News(Global CTI)",
       "publishedAt": "2026-12-15T18:34:47+00:00",
-      "timeAgo": "7시간 전",
+      "timeAgo": "8시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSnJuS2M5NjhQdGVQTm1wREMySk1qWloxX1cxS0l4SmJ5a0h5dl94Y1YtX0s2Tm11UVNnM1h4Nk1MUVFlWXl6SDF0VE0yX2R2ams2NGFxc3F3amI4djB1M1Y3OXNqMGhqZzE5Q04tS3p2MmNNOE1XV1pBdER0SEh5UG53?oc=5",
@@ -2096,7 +2377,7 @@
       "origin": "GLOBAL",
       "source": "Google News(Global CTI)",
       "publishedAt": "2026-12-15T17:37:44+00:00",
-      "timeAgo": "8시간 전",
+      "timeAgo": "9시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE81UUM4VlE1ZmctWElPRXBPZ3MxMzJSSjdDOXNLWkVXQ0YwZnZvVU9RbWtZeTNBN0M0NVNRdlFXLVRYWU9Odmx3NEpQY1NUaFBFWURHNU1feC0yZlVGV3NYU1ZFa05QWlhSYWpkZ1o0eGduU3FhYk8xdzZR?oc=5",
@@ -2130,7 +2411,7 @@
       "origin": "GLOBAL",
       "source": "SecurityWeek",
       "publishedAt": "2026-12-15T16:32:56+00:00",
-      "timeAgo": "9시간 전",
+      "timeAgo": "10시간 전",
       "category": "공급망·계정탈취",
       "severity": "HIGH",
       "url": "https://www.securityweek.com/aurascape-raises-55-million-in-series-b-funding/",
@@ -2351,7 +2632,7 @@
       "origin": "KR",
       "source": "데일리시큐",
       "publishedAt": "2026-12-15T14:39:18+00:00",
-      "timeAgo": "11시간 전",
+      "timeAgo": "12시간 전",
       "category": "공급망·계정탈취",
       "severity": "HIGH",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210260",
@@ -2376,6 +2657,23 @@
       "summary": "Trumbull nephrology practice notifies patients of data breach affecting 50,000 people Hartford Business Journal",
       "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Trumbull nephrology practice notifies patients of data breach affecting 50,000 people Hartford Business Journal",
       "fullEn": "Trumbull nephrology practice notifies patients of data breach affecting 50,000 people Hartford Business Journal",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-FE2B9C96",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T14:28:43+00:00",
+      "timeAgo": "12시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNR01KTFExLVEzRklwMVVFbFl2S1hPOHFFSzFpZUwxSGVGdG5YUUF4bk1JdVhqT3lGVjBSOHY3T1ZHZ0x5endZMjdSQWpBYkk5ZnExdFJIazlUa2FUTi1xeTBDc1htajZvem5ZQmV3WnJac2EzUnI2aDNoNEt6Qmd6WnBDcU4yR1ZWN0lGaExiUXM2TXR3?oc=5",
+      "title": "MetLife confirms data breach after November cyberattack - TechCrunch",
+      "summary": "MetLife confirms data breach after November cyberattack TechCrunch",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] MetLife confirms data breach after November cyberattack TechCrunch",
+      "fullEn": "MetLife confirms data breach after November cyberattack TechCrunch",
       "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
       "checkpoints": []
@@ -2462,6 +2760,414 @@
       "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Three cyberattacks targeted LG companies in South Korea, resulting in the shutdown of 15 battery plants and prompting government and law enforcement investigations.",
       "fullEn": "Three cyberattacks targeted LG companies in South Korea, resulting in the shutdown of 15 battery plants and prompting government and law enforcement investigations.",
       "impact": "취약점·제로데이 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-8FD83B28",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T12:54:33+00:00",
+      "timeAgo": "13시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+      "title": "Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations",
+      "summary": "Using an agentic offensive framework, a threat actor hacked the hosting service the company uses for SerDia updates. The post Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations appeared first on SecurityWeek .",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Using an agentic offensive framework, a threat actor hacked the hosting service the company uses for SerDia updates. The post Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations appeared first on SecurityWeek .",
+      "fullEn": "Using an agentic offensive framework, a threat actor hacked the hosting service the company uses for SerDia updates. The post Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations appeared first on SecurityWeek .",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-117F328E",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T12:54:28+00:00",
+      "timeAgo": "13시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeEFOYV9TNng5VVlJU0RxczNxdnEzckR0d0tZMm1leldVUVNUN0cyMmNwTEdWbThLcy1VV0FJdllhRXFMdVQ3US1rdWYxU2NGSXZaeGZUUHMxUWk4TDU4eWRsQXJzWk44UXRZRHA4aGI3R1FwTmVZM0VIbEpINVFHcFlMODN4MVVxdFYzNGpYalNBSGs5QjdERWxB?oc=5",
+      "title": "AJ Bell Data Breach: Cyber Lessons for Investment Firms - Cyber Magazine",
+      "summary": "AJ Bell Data Breach: Cyber Lessons for Investment Firms Cyber Magazine",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] AJ Bell Data Breach: Cyber Lessons for Investment Firms Cyber Magazine",
+      "fullEn": "AJ Bell Data Breach: Cyber Lessons for Investment Firms Cyber Magazine",
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-B1149635",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-15T12:40:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
+      "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
+      "summary": "By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the fir...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the fir...",
+      "fullEn": "By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload? ANY.RUN’s 2026 Threat",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-0523098E",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-15T12:35:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "CRITICAL",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+      "summary": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticat...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticat...",
+      "fullEn": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation of the flaw",
+      "impact": "CVE-2026-141110 연관 자산",
+      "cve": "CVE-2026-141110",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-DB4FB514",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T12:28:46+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/",
+      "title": "Vulnerability Exploited in Chrome Among 347 Fixed by Apple",
+      "summary": "Most of the flaws impact macOS, including bugs that can lead to remote code execution, root access, and Gatekeeper bypasses. The post Vulnerability Exploited in Chrome Among 347 Fixed by Apple appeared first on SecurityWeek .",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Most of the flaws impact macOS, including bugs that can lead to remote code execution, root access, and Gatekeeper bypasses. The post Vulnerability Exploited in Chrome Among 347 Fixed by Apple appeared first on SecurityWeek .",
+      "fullEn": "Most of the flaws impact macOS, including bugs that can lead to remote code execution, root access, and Gatekeeper bypasses. The post Vulnerability Exploited in Chrome Among 347 Fixed by Apple appeared first on SecurityWeek .",
+      "impact": "취약점·제로데이 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-884DEE4F",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.securityweek.com/webinar-today-testing-and-verifying-ai-agents/",
+      "title": "Webinar Today: Testing and Verifying AI Agents",
+      "summary": "From Policy to Proof: Inside Legora’s SOC 2 + AIUC-1 Examination The post Webinar Today: Testing and Verifying AI Agents appeared first on SecurityWeek .",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] From Policy to Proof: Inside Legora’s SOC 2 + AIUC-1 Examination The post Webinar Today: Testing and Verifying AI Agents appeared first on SecurityWeek .",
+      "fullEn": "From Policy to Proof: Inside Legora’s SOC 2 + AIUC-1 Examination The post Webinar Today: Testing and Verifying AI Agents appeared first on SecurityWeek .",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-81575871",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "CRITICAL",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+      "title": "Siemens Polarion",
+      "summary": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recommends to update to the...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recommends to update to the...",
+      "fullEn": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recommends to update to the latest version. The following versions of Siemens Polarion are affected: Polarion V2506 vers:intdot/ CVSS Vendor Equipment v3 8.8 Siemens Polarion V2506 4 Vulnerabilities Allocation of Resources Without Limits or Throttling, Server-Side Request Forgery (SSRF), Exposure of Sensitive Information Through Data Queries, Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') Background Critical Infrastructure Sectors: Critical Manufacturing, Energy Countries/Areas Deployed: Worldwide Company Headquarters Location: Germany Vulnerabilities Expand All + CVE-2026-33859 Affected application is vulnerable to denial of service attack. An unauthenticated attacker could cause the ZooKeeper coordination process to exceed it's maximum buffer limit, and consequently fail the application. Read More 1 Affected Product Polarion V2506 Product Status: known_affected Remediations Vendor fix Update to V2506.2512 or later version Additional Metrics Relevant CWE: CWE-770 Allocation of Resources Without Limits or Throttling CVSS Version Base Score Base Severity Vector String 3.1 7.5 HIGH CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H View CVE Details CVE-2026-33860 Affected application is vulnerable to server side request forgery attack. This could allow an authenticated attacker to execute arbitrary code on the server. Rea",
+      "impact": "CVE-2026-33859 연관 자산",
+      "cve": "CVE-2026-33859",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-A3776969",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "CRITICAL",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07",
+      "title": "Siemens COMOS",
+      "summary": "View CSAF Summary COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium. An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or opening a crafted PDF file...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium. An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or opening a crafted PDF file...",
+      "fullEn": "View CSAF Summary COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium. An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or opening a crafted PDF file. Siemens has released a new version for COMOS and recommends to update to the latest version. The following versions of Siemens COMOS are affected: COMOS vers:intdot/ CVSS Vendor Equipment v3 8.8 Siemens COMOS 1 Vulnerability Heap-based Buffer Overflow Background Critical Infrastructure Sectors: Critical Manufacturing Countries/Areas Deployed: Worldwide Company Headquarters Location: Germany Vulnerabilities Expand All + CVE-2026-2648 Heap buffer overflow in PDFium in Google Chrome prior to 145.0.7632.109 allowed a remote attacker to perform an out of bounds memory write via a crafted PDF file. (Chromium security severity: High) Read More 1 Affected Product COMOS Product Status: known_affected Remediations Mitigation Ensure that all files, in particular PDF documents, imported into or opened with COMOS originate from trusted sources and are transmitted over secure channels Vendor fix Update to V10.6.2 or later version Additional Metrics Relevant CWE: CWE-122 Heap-based Buffer Overflow CVSS Version Base Score Base Severity Vector String 3.1 8.8 HIGH CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H View CVE Details CVE-2026-4455 Heap buffer overflow in PDFium in Google Chrome prior to 146.0.7680.153 allowed a remote attacker to potentially exploit heap corruption via a crafted PDF file. (Chromium security severity: High) Rea",
+      "impact": "CVE-2026-2648 연관 자산",
+      "cve": "CVE-2026-2648",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-AA5E65D6",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+      "title": "Siemens WIBU CodeMeter Runtime",
+      "summary": "View CSAF Summary WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products. Siemens has released new versions for seve...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products. Siemens has released new versions for seve...",
+      "fullEn": "View CSAF Summary WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products. Siemens has released new versions for several of the affected products and recommends updating to the latest versions. The following versions of Siemens WIBU CodeMeter Runtime are affected: SIMATIC PCS neo V5.0 vers:all/* (CVE-2026-81572, CVE-2026-81573, CVE-2026-81574, CVE-2026-81575, CVE-2026-81576) SIMATIC PCS neo V6.0 vers:all/* (CVE-2026-81572, CVE-2026-81573, CVE-2026-81574, CVE-2026-81575, CVE-2026-81576) SIMATIC PCS neo V7.0 vers:intdot/ SIMATIC WinCC OA V3.19 vers:intdot/ SIMATIC WinCC OA V3.20 vers:intdot/ SIMATIC WinCC OA V3.21 vers:intdot/ SIMIT OTS V2510 vers:all/* (CVE-2026-81572, CVE-2026-81573, CVE-2026-81574, CVE-2026-81575, CVE-2026-81576) SIMIT V11 vers:all/* (CVE-2026-81572, CVE-2026-81573, CVE-2026-81574, CVE-2026-81575, CVE-2026-81576) CVSS Vendor Equipment v3 8.6 Siemens SIMATIC PCS neo V5.0 5 Vulnerabilities Improper Link Resolution Before File Access ('Link Following'), Improper Access Control, Use of Externally-Controlled Format String, Improper Handling of Length Parameter Inconsistency, Authorization Bypass Through User-Controlled Key Background Critical Infrastructure Sectors: Critical Manufacturing Countries/Areas Deployed: Worldwide Company Headquarters Location: Germany Vulnerabilities Expand All + CVE-2026-81572 In CodeMeter Runtime from version 8.40 to (excluding) 8.41a and 9.00 to (excluding) 9.10, cmu.exe --create-io --file ",
+      "impact": "CVE-2026-81572 연관 자산",
+      "cve": "CVE-2026-81572",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-01960D9D",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
+      "title": "Schneider Electric PowerLogic Engineering Suite",
+      "summary": "View CSAF Summary Schneider Electric is aware of a vulnerability in its PowerLogic Engineering Suite (PLES) product The PowerLogic Engineering Suite (PLES) product is a configuration software for digital protection, metering and control devices, providing a un...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary Schneider Electric is aware of a vulnerability in its PowerLogic Engineering Suite (PLES) product The PowerLogic Engineering Suite (PLES) product is a configuration software for digital protection, metering and control devices, providing a un...",
+      "fullEn": "View CSAF Summary Schneider Electric is aware of a vulnerability in its PowerLogic Engineering Suite (PLES) product The PowerLogic Engineering Suite (PLES) product is a configuration software for digital protection, metering and control devices, providing a unified environment for configuration, integration, testing and maintenance Failure to apply the remediations provided below may risk exposure of sensitive data, which could result in unauthorized access to or modification of application data. The following versions of Schneider Electric PowerLogic Engineering Suite are affected: PowerLogic Engineering Suite (PLES) vers:intdot/ CVSS Vendor Equipment v3 7.3 Schneider Electric PowerLogic Engineering Suite (PLES) 1 Vulnerability Insufficiently Protected Credentials Background Critical Infrastructure Sectors: Critical Manufacturing, Energy Countries/Areas Deployed: Worldwide Company Headquarters Location: France Vulnerabilities CVE-2026-132613 A CWE-522: Insufficiently Protected Credentials vulnerability exists that could allow a local low-privileged user to recover sensitive database credentials due to insufficient protection of stored credential material. Read More 1 Affected Product PowerLogic Engineering Suite (PLES) Versions prior to 2.36.3 Product Status: fixed, known_affected Remediations Vendor fix Version 2.36.3 of PowerLogic Engineering Suite (PLES) includes a fix for this vulnerability and is available for download here: https://www.se.com/ww/en/download/document/PLES_CORE_01/ Reboot not required. Additional Metrics Relevant CWE: CWE-522 Insufficiently Protected C",
+      "impact": "CVE-2026-132613 연관 자산",
+      "cve": "CVE-2026-132613",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-88270F08",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11",
+      "title": "Siemens SENTRON 7KT PAC1261 Data Manager",
+      "summary": "View CSAF Summary SENTRON 7KT PAC1261 Data Manager is affected by CVE-2026-98432. The vulnerability is a use-after-free in the Linux kernel’s IPv4 TCP connection handling that could allow an unauthenticated remote attacker to cause memory corruption, a denial ...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary SENTRON 7KT PAC1261 Data Manager is affected by CVE-2026-98432. The vulnerability is a use-after-free in the Linux kernel’s IPv4 TCP connection handling that could allow an unauthenticated remote attacker to cause memory corruption, a denial ...",
+      "fullEn": "View CSAF Summary SENTRON 7KT PAC1261 Data Manager is affected by CVE-2026-98432. The vulnerability is a use-after-free in the Linux kernel’s IPv4 TCP connection handling that could allow an unauthenticated remote attacker to cause memory corruption, a denial of service, or potentially execute arbitrary code. Siemens is preparing fixes and recommends mitigations for products where fixes are not or not yet available. The following versions of Siemens SENTRON 7KT PAC1261 Data Manager are affected: SENTRON 7KT PAC1261 Data Manager vers:all/* (CVE-2026-98432) CVSS Vendor Equipment v3 9.8 Siemens SENTRON 7KT PAC1261 Data Manager 1 Vulnerability Use After Free Background Critical Infrastructure Sectors: Energy, Critical Manufacturing Countries/Areas Deployed: Worldwide Company Headquarters Location: Germany Vulnerabilities CVE-2026-98432 In the Linux kernel, the following vulnerability has been resolved: ipv4: free inet_opt and ireq_opt after an RCU grace period tcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the child socket (newinet->inet_opt) without copying it. Another cpu can concurrently process a retransmitted SYN for the same request socket, and send a SYNACK from tcp_check_req(). tcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt under rcu_read_lock() only, and ip_build_and_send_pkt() and ip_options_build() then read opt->optlen twice. Note that the SYNACK timer itself is not an issue: it holds a reference on its request socket, and inet_csk_reqsk_queue_drop() calls timer_delete_sync() before the child can be freed. Since commit 079096f103f",
+      "impact": "CVE-2026-98432 연관 자산",
+      "cve": "CVE-2026-98432",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-4C54A2C7",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "CRITICAL",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-123903 Broadcom VMware vCenter Server Improper Authentication Vulnerability CVE-2026-142119 ONLYOFFICE Workspace In...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-123903 Broadcom VMware vCenter Server Improper Authentication Vulnerability CVE-2026-142119 ONLYOFFICE Workspace In...",
+      "fullEn": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-123903 Broadcom VMware vCenter Server Improper Authentication Vulnerability CVE-2026-142119 ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities . CISA will continue to add vulnerabilities to the catalog that meet the specified criteria . Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s ",
+      "impact": "CVE-2026-123903 연관 자산",
+      "cve": "CVE-2026-123903",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-8C92EE27",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+      "title": "Siemens SIMATIC S7 PLCs Web Server",
+      "summary": "View CSAF Summary SIMATIC S7-1500 devices contain multiple vulnerabilities in the integrated web server that could allow remote attackers to retain unauthorized access through active sessions or perform unintended PLC variable writes through cross-site request...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary SIMATIC S7-1500 devices contain multiple vulnerabilities in the integrated web server that could allow remote attackers to retain unauthorized access through active sessions or perform unintended PLC variable writes through cross-site request...",
+      "fullEn": "View CSAF Summary SIMATIC S7-1500 devices contain multiple vulnerabilities in the integrated web server that could allow remote attackers to retain unauthorized access through active sessions or perform unintended PLC variable writes through cross-site request forgery. Successful exploitation could compromise the confidentiality, integrity, and availability of affected devices. Siemens has released new versions for several affected products and recommends to update to the latest versions. Siemens is preparing further fixes and recommends specific mitigations for products where fixes are not or not yet available. The following versions of Siemens SIMATIC S7 PLCs Web Server are affected: SIMATIC Drive Controller CPU 1504D TF (6ES7615-4DF10-0AB0) vers:all/* (CVE-2026-133110, CVE-2026-135681, CVE-2026-136204) SIMATIC Drive Controller CPU 1507D TF (6ES7615-7DF10-0AB0) vers:all/* (CVE-2026-133110, CVE-2026-135681, CVE-2026-136204) SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SJ00-0AB0) vers:all/* (CVE-2026-133110, CVE-2026-135681, CVE-2026-136204) SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SJ01-0AB0) vers:all/* (CVE-2026-133110, CVE-2026-135681, CVE-2026-136204) SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SK03-0AB0) vers:intdot/ SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DJ00-0AB0) vers:all/* (CVE-2026-133110, CVE-2026-135681, CVE-2026-136204) SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DJ01-0AB0) vers:all/* (CVE-2026-133110, CVE-2026-135681, CVE-2026-136204) SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DK03-0AB0) vers:intdot/ SIMATIC ET 200SP CPU 1512SP F-1 PN (6ES7512-1SK00-0AB",
+      "impact": "CVE-2026-133110 연관 자산",
+      "cve": "CVE-2026-133110",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-0E57901B",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
+      "title": "Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System",
+      "summary": "View CSAF Summary Schneider Electric is aware of a critical vulnerability CVE-2026-127148, part of the PLC2Shell research project, affecting the CODESYS Control runtime and affecting multiple Schneider Electric products. Failure to apply mitigations provided b...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary Schneider Electric is aware of a critical vulnerability CVE-2026-127148, part of the PLC2Shell research project, affecting the CODESYS Control runtime and affecting multiple Schneider Electric products. Failure to apply mitigations provided b...",
+      "fullEn": "View CSAF Summary Schneider Electric is aware of a critical vulnerability CVE-2026-127148, part of the PLC2Shell research project, affecting the CODESYS Control runtime and affecting multiple Schneider Electric products. Failure to apply mitigations provided below may risk unauthenticated remote code execution which could result in disruption of normal system operations and compromise of the affected systems. Schneider Electric has identified potentially affected products and is providing remediation and mitigation guidance to help customers reduce their exposure. The following versions of Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System are affected: Modicon M241 vers:all/* (CVE-2026-127148) Modicon M251 vers:all/* (CVE-2026-127148) Modicon M262 vers:all/* (CVE-2026-127148) Modicon M660 vers:all/* (CVE-2026-127148) PacDrive 3 LMC Eco/Pro/Pro2 vers:all/* (CVE-2026-127148) EcoStruxure Microgrid Operations - Medium (EMO-M) System vers:all/* (CVE-2026-127148) Battery Energy Storage System (BESS) vers:all/* (CVE-2026-127148) Modicon M258/LMC058 vers:all/* (CVE-2026-127148) Modicon LMC078 vers:all/* (CVE-2026-127148) Easy Modicon M310 vers:all/* (CVE-2026-127148) CVSS Vendor Equipment v3 9.8 Schneider Electric Modicon M241 1 Vulnerability Out-of-bounds Write Background Critical Infrastructure Sectors: Energy, Critical Manufacturing, Commercial Facilities Countries/Areas Deployed: Worldwide Company Headquarters Location: France Vulnerabilities CVE-2026-127148 The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control ru",
+      "impact": "CVE-2026-127148 연관 자산",
+      "cve": "CVE-2026-127148",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-5FE26E5E",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
+      "title": "Schneider Electric Google Brotli Decoder",
+      "summary": "View CSAF Summary Schneider Electric is aware of a critical vulnerability, commonly referred to as Node2Shell, Brotli2Shell, HTTP2Shell, or Broccoli2Shell, affecting the Google Brotli decompression library. This vulnerability impacts several third-party softwa...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary Schneider Electric is aware of a critical vulnerability, commonly referred to as Node2Shell, Brotli2Shell, HTTP2Shell, or Broccoli2Shell, affecting the Google Brotli decompression library. This vulnerability impacts several third-party softwa...",
+      "fullEn": "View CSAF Summary Schneider Electric is aware of a critical vulnerability, commonly referred to as Node2Shell, Brotli2Shell, HTTP2Shell, or Broccoli2Shell, affecting the Google Brotli decompression library. This vulnerability impacts several third-party software components, including Node.js and Microsoft .NET, used in Schneider Electric products. Successful exploitation of this vulnerability could allow an unauthenticated attacker to cause a denial of service, disclose sensitive information, or potentially execute arbitrary code. This could result in disruption of normal system operations, reduced product availability, or compromise of affected systems. Schneider Electric has identified potentially affected products and is providing remediation and mitigation guidance to help customers reduce their exposure. The following versions of Schneider Electric Google Brotli Decoder are affected: CIPOptimize vers:intdot/25.1|26.1 (CVE-2026-111497) Easy Modicon M310 vers:all/* (CVE-2026-111497) Modicon Device Manager vers:all/* (CVE-2026-111497) EcoStruxure™ Automation Expert Platform vers:all/* (CVE-2026-111497) EcoStruxure™ Automation Expert vers:all/* (CVE-2026-111497) EcoStruxure™ Machine Expert vers:all/* (CVE-2026-111497) EcoSUI WebHMI vers:intdot/ Cybersecurity Application Platform vers:all/* (CVE-2026-111497) Plant iT vers:intdot/>=9.70 (CVE-2026-111497) Plant Integrate iT vers:intdot/>=9.70 (CVE-2026-111497) Plant iT LMS vers:intdot/>=4.0 (CVE-2026-111497) PowerLogic Engineering Suite (PLES) vers:all/* (CVE-2026-111497) Pro-face GP6000 Advanced vers:all/* (CVE-2026-111497) ",
+      "impact": "CVE-2026-111497 연관 자산",
+      "cve": "CVE-2026-111497",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-FBBEEDAA",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
+      "title": "Siemens SCALANCE LPE9403 and LPE9423",
+      "summary": "View CSAF Summary SCALANCE LPE9403 and LPE9423 with Firmware ≤ V5.0 contain memory corruption vulnerabilities. This could allow an unauthenticated attacker with adjacent network access to cause a denial-of-service condition. Siemens recommends mitigations for ...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary SCALANCE LPE9403 and LPE9423 with Firmware ≤ V5.0 contain memory corruption vulnerabilities. This could allow an unauthenticated attacker with adjacent network access to cause a denial-of-service condition. Siemens recommends mitigations for ...",
+      "fullEn": "View CSAF Summary SCALANCE LPE9403 and LPE9423 with Firmware ≤ V5.0 contain memory corruption vulnerabilities. This could allow an unauthenticated attacker with adjacent network access to cause a denial-of-service condition. Siemens recommends mitigations for products where fixes are not or not yet available. The following versions of Siemens SCALANCE LPE9403 and LPE9423 are affected: SCALANCE LPE9403 (6GK5998-3GS00-2AC2) vers:all/* (CVE-2026-101197, CVE-2026-101198) SCALANCE LPE9423 (6GK5998-3GS10-2AC2) vers:all/* (CVE-2026-101197, CVE-2026-101198) CVSS Vendor Equipment v3 7.1 Siemens SCALANCE LPE9403 (6GK5998-3GS00-2AC2) 2 Vulnerabilities Out-of-bounds Write, Integer Underflow (Wrap or Wraparound) Background Critical Infrastructure Sectors: Critical Manufacturing Countries/Areas Deployed: Worldwide Company Headquarters Location: Germany Vulnerabilities Expand All + CVE-2026-101197 The affected application is vulnerable to an out-of-bounds write due to insufficient validation of input length. This could allow an unauthenticated attacker with adjacent network access to corrupt memory and cause a denial-of-service condition. Read More 2 Affected Products SCALANCE LPE9403 (6GK5998-3GS00-2AC2) Product Status: known_affected Remediations Mitigation Configure DCP in read-only mode using \"sudo ipconfig –dcp=ro\", as described in the official product manual. This prevents exploitation via the affected DCP functionality. Additionally, DCP is automatically switched to read-only mode after the first device login, consistent with the behaviour of our switch devices. No fix planned Curr",
+      "impact": "CVE-2026-101197 연관 자산",
+      "cve": "CVE-2026-101197",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-65A4B832",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "CRITICAL",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18",
+      "title": "Siemens debsbom",
+      "summary": "View CSAF Summary debsbom contains an improper checksum verification vulnerability in its download functionality that could allow an attacker to introduce modified source files without detection. Successful exploitation could compromise the integrity of downlo...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary debsbom contains an improper checksum verification vulnerability in its download functionality that could allow an attacker to introduce modified source files without detection. Successful exploitation could compromise the integrity of downlo...",
+      "fullEn": "View CSAF Summary debsbom contains an improper checksum verification vulnerability in its download functionality that could allow an attacker to introduce modified source files without detection. Successful exploitation could compromise the integrity of downloaded source packages. Siemens has released a new version for debsbom and recommends to update to the latest version. The following versions of Siemens debsbom are affected: debsbom vers:intdot/ CVSS Vendor Equipment v3 3.1 Siemens debsbom 1 Vulnerability Improper Validation of Integrity Check Value Background Critical Infrastructure Sectors: Critical Manufacturing Countries/Areas Deployed: Worldwide Company Headquarters Location: Germany Vulnerabilities CVE-2026-137897 Affected versions of debsbom do not properly verify the integrity of downloaded source files. This could allow an attacker who can manipulate downloaded file contents to cause debsbom to save modified source files and incorrectly report them as successfully verified. Read More 1 Affected Product debsbom Product Status: known_affected Remediations Vendor fix Update to V0.11.0 or later version Additional Metrics Relevant CWE: CWE-354 Improper Validation of Integrity Check Value CVSS Version Base Score Base Severity Vector String 3.1 3.1 LOW CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N View CVE Details Acknowledgments Siemens ProductCERT reported this vulnerability to CISA. General Recommendations As a general security measure, Siemens strongly recommends to protect network access to devices with appropriate mechanisms. In order to operate the devices in a ",
+      "impact": "CVE-2026-137897 연관 자산",
+      "cve": "CVE-2026-137897",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-98C33E08",
+      "origin": "GLOBAL",
+      "source": "CISA Advisories",
+      "publishedAt": "2026-12-15T12:00:00+00:00",
+      "timeAgo": "14시간 전",
+      "category": "취약점·제로데이",
+      "severity": "HIGH",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16",
+      "title": "Siemens Tecnomatix Plant Simulation",
+      "summary": "View CSAF Summary Siemens Tecnomatix Plant Simulation contains two file parsing vulnerabilities that could be triggered when the application reads files in the SPP format. If a user is tricked into opening a malicious file, this could cause the application to ...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] View CSAF Summary Siemens Tecnomatix Plant Simulation contains two file parsing vulnerabilities that could be triggered when the application reads files in the SPP format. If a user is tricked into opening a malicious file, this could cause the application to ...",
+      "fullEn": "View CSAF Summary Siemens Tecnomatix Plant Simulation contains two file parsing vulnerabilities that could be triggered when the application reads files in the SPP format. If a user is tricked into opening a malicious file, this could cause the application to crash or lead to arbitrary code execution. Siemens has released new versions for the affected products and recommends to update to the latest versions. The following versions of Siemens Tecnomatix Plant Simulation are affected: Tecnomatix Plant Simulation V2504 vers:intdot/ Tecnomatix Plant Simulation V2606 vers:intdot/ CVSS Vendor Equipment v3 7.8 Siemens Tecnomatix Plant Simulation V2504 2 Vulnerabilities Integer Overflow or Wraparound, Signed to Unsigned Conversion Error Background Critical Infrastructure Sectors: Critical Manufacturing, Energy Countries/Areas Deployed: Worldwide Company Headquarters Location: Germany Vulnerabilities Expand All + CVE-2026-121004 The affected application is vulnerable to an integer overflow while parsing bitmap data in specially crafted SPP model files, which can result in a heap-based buffer overflow. This could allow an attacker to execute arbitrary code in the context of the current process if a user is tricked into opening a malicious SPP file Read More 2 Affected Products Tecnomatix Plant Simulation V2504 Product Status: known_affected Remediations Vendor fix Update to V2504.0021 or later version Tecnomatix Plant Simulation V2606 Product Status: known_affected Remediations Vendor fix Update to V2606.0008 or later version Additional Metrics Relevant CWE: CWE-190 Integer Overflow ",
+      "impact": "CVE-2026-121004 연관 자산",
+      "cve": "CVE-2026-121004",
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-319125F5",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T11:37:57+00:00",
+      "timeAgo": "15시간 전",
+      "category": "취약점·제로데이",
+      "severity": "CRITICAL",
+      "url": "https://www.securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days/",
+      "title": "US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days",
+      "summary": "Kryptos Logic allegedly continued supplying exploits to Intellexa even after the spyware maker was blacklisted by the US government. The post US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days appeared first on SecurityWeek .",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Kryptos Logic allegedly continued supplying exploits to Intellexa even after the spyware maker was blacklisted by the US government. The post US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days appeared first on SecurityWeek .",
+      "fullEn": "Kryptos Logic allegedly continued supplying exploits to Intellexa even after the spyware maker was blacklisted by the US government. The post US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days appeared first on SecurityWeek .",
+      "impact": "취약점·제로데이 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-C4D6427A",
+      "origin": "KR",
+      "source": "구글뉴스(국내보안)",
+      "publishedAt": "2026-12-15T11:31:00+00:00",
+      "timeAgo": "15시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9QblRCaWNGcTJWLTF2ZDcwTGhvbEt6Tm9XNzlsTnBPSUVnckx5LU84UXVlMkRSdFV5cTZjNkRuYjZTWlVyYVBkVUJ3OE5sV3djUUNnSA?oc=5",
+      "title": "부산디자인진흥원 온라인 플랫폼 해킹…회원 1만5117명 개인정보 유출 - 이투데이",
+      "summary": "부산디자인진흥원 온라인 플랫폼 해킹…회원 1만5117명 개인정보 유출 이투데이",
+      "fullKo": "부산디자인진흥원 온라인 플랫폼 해킹…회원 1만5117명 개인정보 유출 이투데이",
+      "fullEn": null,
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-BE717521",
+      "origin": "GLOBAL",
+      "source": "SecurityWeek",
+      "publishedAt": "2026-12-15T11:29:22+00:00",
+      "timeAgo": "15시간 전",
+      "category": "랜섬웨어",
+      "severity": "CRITICAL",
+      "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/",
+      "title": "Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested",
+      "summary": "Investigators arrested a suspect in Romania, seized or disrupted over 300 servers and domains, and seized over $3.2 million. The post Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested appeared first on SecurityWeek .",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Investigators arrested a suspect in Romania, seized or disrupted over 300 servers and domains, and seized over $3.2 million. The post Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested appeared first on SecurityWeek .",
+      "fullEn": "Investigators arrested a suspect in Romania, seized or disrupted over 300 servers and domains, and seized over $3.2 million. The post Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested appeared first on SecurityWeek .",
+      "impact": "랜섬웨어 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-C157087E",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-15T11:14:19+00:00",
+      "timeAgo": "15시간 전",
+      "category": "취약점·제로데이",
+      "severity": "CRITICAL",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+      "title": "Woolworths reports $180 million sales loss after cyberattacks",
+      "summary": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]",
+      "fullEn": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]",
+      "impact": "취약점·제로데이 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-DD800CAC",
+      "origin": "GLOBAL",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-15T11:00:00+00:00",
+      "timeAgo": "15시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html",
+      "title": "Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands",
+      "summary": "TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and ...",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and ...",
+      "fullEn": "TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from",
+      "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-277FCC96",
+      "origin": "GLOBAL",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-15T09:54:27+00:00",
+      "timeAgo": "16시간 전",
+      "category": "공급망·계정탈취",
+      "severity": "HIGH",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/",
+      "title": "Microsoft warns of freezes, performance issues on PCs without TPM",
+      "summary": "Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates. [...]",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates. [...]",
+      "fullEn": "Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates. [...]",
+      "impact": "공급망·계정탈취 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     },
