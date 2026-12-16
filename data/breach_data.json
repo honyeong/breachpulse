@@ -3,9 +3,9 @@
     "version": "4.6",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-16T14:53:31.501740+09:00",
+    "generatedAt": "2026-12-16T14:54:09.764878+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 3.51,
+    "elapsedSeconds": 2.83,
     "counts": {
       "incidentsTotal": 36,
       "incidentsLast24h": 36,
@@ -17,35 +17,47 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 91,
+        "latencyMs": 290,
         "collected": 1828
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 648,
+        "latencyMs": 816,
         "collected": 20
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2489,
+        "latencyMs": 1570,
         "collected": 24
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2004,
+        "latencyMs": 1352,
         "collected": 75
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 217,
+        "latencyMs": 32,
         "collected": 21
       }
     ],
     "syncHistory": [
+      {
+        "id": 6,
+        "startedAt": "2026-12-16T14:54:06.936584+09:00",
+        "finishedAt": "2026-12-16T14:54:09.764878+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 2.83,
+        "incidentsAdded": 0,
+        "newsAdded": 0,
+        "error": null
+      },
       {
         "id": 5,
         "startedAt": "2026-12-16T14:53:27.995985+09:00",
@@ -2420,7 +2432,7 @@
       "origin": "GLOBAL",
       "source": "Google News(Global CTI)",
       "publishedAt": "2026-12-15T22:53:47+00:00",
-      "timeAgo": "6시간 전",
+      "timeAgo": "7시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUWgwMUJRU3BIZERHRHZ6akw1UXhLWWk1bnZDQkF0dmd0cl8zQ2VWSXc0N1FZNzQ2eERPUS10R0N3Tm5aTWw0VUJISDdpMjVzS1NwMTRiZDFlLWN3U2pEZWdvNEg1eFVsY016NUFNc1o2cTRqSjhXTEF0cXFFcy10RlNNeEdzMlRpRnVhS0oxdDFxRUwyenNxLUFR?oc=5",
@@ -2505,7 +2517,7 @@
       "origin": "GLOBAL",
       "source": "BleepingComputer",
       "publishedAt": "2026-12-15T20:53:52+00:00",
-      "timeAgo": "8시간 전",
+      "timeAgo": "9시간 전",
       "category": "취약점·제로데이",
       "severity": "CRITICAL",
       "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
