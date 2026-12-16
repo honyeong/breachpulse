@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BreachPulse v4.3 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
+BreachPulse v4.6 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
 ==============================================================================
 외부 pip 패키지 설치 없이 Python 3.10+ 표준 라이브러리(sqlite3, http.server 등)만으로
 실제 글로벌/국내 침해사고 데이터를 SQLite DB에 누적 저장하고, 30분 주기 자동 수집과
@@ -47,7 +47,7 @@ logger = logging.getLogger("BreachPulse")
 KST = timezone(timedelta(hours=9))
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 BreachPulse/4.3"
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 BreachPulse/4.6"
 )
 DEFAULT_TIMEOUT = 15
 
@@ -136,25 +136,23 @@ on:
       - "data/breach_data.json"
       - "data/breach_pulse.db"
   schedule:
-    # 30분마다 자동 수집 + GitHub Pages 자동 재배포
-    - cron: '*/30 * * * *'
+    # 매시 13분, 43분 실행 (:00/:30 정각 혼잡으로 인한 스케줄 누락·지연 방지)
+    - cron: "13,43 * * * *"
   workflow_dispatch: # 웹페이지 또는 Actions 탭에서 수동 실행 지원
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  collect-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -162,7 +160,7 @@ jobs:
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Run BreachPulse SQLite DB & JSON Sync
         env:
@@ -171,6 +169,7 @@ jobs:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
           python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 25 --max-ransom 20 --max-nvd 4
+          python -c "import json; d=json.load(open('data/breach_data.json', encoding='utf-8')); print('Updated generatedAt:', d['meta'].get('generatedAt'), '| counts:', d['meta'].get('counts'))"
 
       - name: Commit and push updated DB and JSON feed
         run: |
@@ -181,6 +180,7 @@ jobs:
             echo "No new threat intelligence changes to commit."
           else
             git commit -m "chore(cti): sync SQLite DB & JSON [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+            git pull --rebase --autostash origin main
             git push
           fi
 
@@ -188,26 +188,51 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/data
+          touch _site/.nojekyll
           if [ -f index.html ]; then
             cp index.html _site/index.html
           elif [ -f breach_pulse_portal.html ]; then
             cp breach_pulse_portal.html _site/index.html
+          else
+            echo "ERROR: index.html 또는 breach_pulse_portal.html 파일을 찾을 수 없습니다."
+            exit 1
           fi
           if [ -f data/breach_data.json ]; then
             cp data/breach_data.json _site/data/breach_data.json
           fi
+          ls -la _site _site/data
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: '_site'
+          path: "_site"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for github-pages artifact indexing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 12); do
+            COUNT=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages" --jq '.total_count' 2>/dev/null || echo 0)
+            echo "Artifact check $i/12: count=$COUNT"
+            if [ "${COUNT:-0}" -ge 1 ]; then
+              break
+            fi
+            sleep 5
+          done
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 """
 
 
@@ -846,7 +871,7 @@ class BreachDatabase:
 
         return {
             "meta": {
-                "version": "4.4",
+                "version": "4.6",
                 "storage": "sqlite",
                 "dbPath": str(self.db_path),
                 "generatedAt": latest_sync["finished_at"] if latest_sync else None,
@@ -1590,11 +1615,12 @@ class CollectionCoordinator:
                     payload = self.db.export_payload()
 
                 logger.info(
-                    "[%s] 수집 완료 -> 신규 사고 +%d건, 신규 뉴스 +%d건 (%.2f초)",
+                    "[%s] 수집 완료 -> 신규 사고 +%d건, 신규 뉴스 +%d건 (%.2f초) | generatedAt=%s",
                     trigger_type.upper(),
                     incidents_added,
                     news_added,
                     elapsed,
+                    finished_at,
                 )
                 self._set_status(
                     is_running=False,
@@ -1741,7 +1767,7 @@ def init_github_actions_files() -> None:
     wf_path = Path(".github/workflows/update_breach_data.yml")
     wf_path.parent.mkdir(parents=True, exist_ok=True)
     wf_path.write_text(GITHUB_WORKFLOW_TEMPLATE, encoding="utf-8")
-    logger.info("GitHub Actions 30분 주기 워크플로우 생성 완료: %s", wf_path)
+    logger.info("GitHub Actions 워크플로우 생성 완료: %s", wf_path)
 
 
 # ==============================================================================
@@ -1749,7 +1775,7 @@ def init_github_actions_files() -> None:
 # ==============================================================================
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="BreachPulse v4.3 - SQLite DB 기반 자동/수동 위협 인텔리전스 수집기 & 웹 서버"
+        description="BreachPulse v4.6 - SQLite DB 기반 자동/수동 위협 인텔리전스 수집기 & 웹 서버"
     )
     parser.add_argument("--db", type=Path, default=Path("data/breach_pulse.db"), help="SQLite DB 파일 경로")
     parser.add_argument("--output", type=Path, default=Path("data/breach_data.json"), help="정적 내보내기 JSON 경로")
@@ -1761,7 +1787,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-ransom", type=int, default=20, help="1회 실행 최대 랜섬웨어 피해 수")
     parser.add_argument("--max-nvd", type=int, default=4, help="1회 실행 최대 NVD API 상세 조회 수")
     parser.add_argument("--dry-run", action="store_true", help="DB/파일 저장 없이 수집만 테스트")
-    parser.add_argument("--init-github", action="store_true", help="30분 주기 GitHub Actions 워크플로우 생성")
+    parser.add_argument("--init-github", action="store_true", help="GitHub Actions 워크플로우 생성")
     return parser.parse_args()
 
 
@@ -1787,7 +1813,7 @@ def main() -> int:
             handler_cls = create_request_handler(coordinator, Path.cwd())
             server = ThreadingHTTPServer((args.host, args.port), handler_cls)
             logger.info("=" * 64)
-            logger.info("BreachPulse v4.3 서버 실행 중: http://%s:%d", args.host, args.port)
+            logger.info("BreachPulse v4.6 서버 실행 중: http://%s:%d", args.host, args.port)
             logger.info("SQLite DB 경로: %s | 자동 수집 주기: %d분", args.db, args.interval)
             logger.info("종료하려면 Ctrl+C를 누르세요.")
             logger.info("=" * 64)
@@ -1800,6 +1826,9 @@ def main() -> int:
             return 0
 
         payload = coordinator.run_sync(trigger_type="cli", dry_run=args.dry_run)
+        if coordinator.last_error:
+            logger.error("수집 파이프라인 실패로 비정상 종료합니다: %s", coordinator.last_error)
+            return 1
         if args.dry_run:
             print(json.dumps(payload["meta"], ensure_ascii=False, indent=2))
         return 0
