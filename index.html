@@ -245,7 +245,7 @@
         <div class="panel rounded-2xl p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between text-xs text-slate-400">
             <span>최종 데이터 동기화</span>
-            <span id="kpiIntervalBadge" class="font-mono text-[11px] text-emerald-400">30분 주기</span>
+            <span id="kpiIntervalBadge" class="font-mono text-[11px] text-emerald-400">30분 수집 · 1분 체크</span>
           </div>
           <div class="mt-3">
             <div id="kpiLastSyncTime" class="text-lg font-bold font-mono text-white">-</div>
@@ -615,13 +615,30 @@
       state.ghRepo = getActiveGithubRepo();
       loadSavedGithubConfig();
       initWorldMap();
-      fetchRealData(false);
+      fetchRealData(false, true);
       checkGithubActionsStatus();
 
-      // 5분마다 최신 데이터 자동 재조회 (수동 수집 진행 중이 아닐 때)
+      // 1분마다 가볍게 최신 배포 JSON 자동 확인 (GitHub API 레이트 리밋 소모 없음)
       setInterval(() => {
-        if (!state.pollTimer) fetchRealData(false);
+        if (!state.pollTimer && document.visibilityState === "visible") {
+          fetchRealData(false, false);
+        }
+      }, 60 * 1000);
+
+      // 5분마다 GitHub 최신 커밋 SHA 및 Actions 실행 상태까지 정밀 동기화
+      setInterval(() => {
+        if (!state.pollTimer && document.visibilityState === "visible") {
+          fetchRealData(false, true);
+          checkGithubActionsStatus();
+        }
       }, 5 * 60 * 1000);
+
+      // 다른 탭에 갔다가 돌아오면 즉시 최신 데이터 확인
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && !state.pollTimer) {
+          fetchRealData(false, false);
+        }
+      });
 
       // ESC 키로 드로어 및 모달 닫기
       document.addEventListener("keydown", (ev) => {
@@ -642,8 +659,9 @@
       return Number.isNaN(ts) ? 0 : ts;
     }
 
-    async function fetchRealData(showNotice = false) {
+    async function fetchRealData(showNotice = false, includeGithubApi = true) {
       const checkedNow = new Date().toISOString();
+      const prevGeneratedAt = state.meta && state.meta.generatedAt;
 
       // 1순위: 로컬 Python SQLite 서버 API (/api/data) — GitHub Pages에서는 건너뜀
       if (!detectGithubPagesRepo()) {
@@ -654,14 +672,14 @@
             if (payload && typeof payload === "object" && Array.isArray(payload.incidents)) {
               state.lastCheckedAt = checkedNow;
               applyRealPayload(payload, "SERVER_DB");
-              if (showNotice) showToast("SQLite DB에서 최신 실제 데이터를 불러왔습니다.");
+              notifyIfTimestampUpdated(prevGeneratedAt, showNotice, "SQLite DB에서 최신 실제 데이터를 불러왔습니다.");
               return true;
             }
           }
         } catch (_) {}
       }
 
-      // 2순위 & 3순위: GitHub 최신 커밋 SHA raw URL + 정적 JSON을 모두 확인해 가장 최신 generatedAt 채택
+      // 2순위 & 3순위: GitHub 최신 커밋 SHA raw URL + 정적 JSON을 비교해 가장 최신 generatedAt 채택
       let bestPayload = null;
       let bestMode = "NONE";
       let bestTs = -1;
@@ -679,7 +697,7 @@
       const ghRepo = getActiveGithubRepo();
       const tasks = [];
 
-      if (ghRepo) {
+      if (ghRepo && includeGithubApi) {
         tasks.push(
           (async () => {
             try {
@@ -688,8 +706,8 @@
               if (token) headers.Authorization = `Bearer ${token}`;
 
               const commitRes = await fetch(
-                `https://api.github.com/repos/${ghRepo}/commits?path=data/breach_data.json&per_page=1&_ts=${Date.now()}`,
-                { headers }
+                `https://api.github.com/repos/${ghRepo}/commits?path=data/breach_data.json&per_page=1`,
+                { headers, cache: "no-store" }
               );
               if (commitRes.ok) {
                 const commits = await commitRes.json();
@@ -707,8 +725,7 @@
             // GitHub API 레이트 리밋 시 main 브랜치 raw URL로 폴백
             try {
               const rawMainRes = await fetch(
-                `https://raw.githubusercontent.com/${ghRepo}/main/data/breach_data.json?t=${Date.now()}`,
-                { cache: "no-store" }
+                `https://raw.githubusercontent.com/${ghRepo}/main/data/breach_data.json?t=${Date.now()}`
               );
               if (rawMainRes.ok) considerCandidate(await rawMainRes.json(), "GITHUB_LIVE");
             } catch (_) {}
@@ -729,8 +746,14 @@
 
       state.lastCheckedAt = checkedNow;
       if (bestPayload) {
-        applyRealPayload(bestPayload, bestMode);
-        if (showNotice) showToast("최신 실제 데이터를 불러왔습니다.");
+        // 기존에 이미 더 최신 데이터를 들고 있었다면 구버전 캐시로 덮어쓰지 않고 화면 확인 시각만 갱신
+        const currentTs = state.meta ? Date.parse(state.meta.generatedAt || "") || 0 : 0;
+        if (bestTs >= currentTs || state.sourceMode === "NONE") {
+          applyRealPayload(bestPayload, bestMode);
+        } else {
+          renderOverview();
+        }
+        notifyIfTimestampUpdated(prevGeneratedAt, showNotice, "최신 실제 데이터를 불러왔습니다.");
         return true;
       }
 
@@ -738,6 +761,15 @@
       renderEverything();
       if (showNotice) showToast("수집된 data/breach_data.json을 찾을 수 없습니다. GitHub Actions를 먼저 실행해 주세요.");
       return false;
+    }
+
+    function notifyIfTimestampUpdated(prevGeneratedAt, showNotice, fallbackMsg) {
+      const nextGeneratedAt = state.meta && state.meta.generatedAt;
+      if (prevGeneratedAt && nextGeneratedAt && prevGeneratedAt !== nextGeneratedAt) {
+        showToast(`새 수집 데이터(${formatShortTime(nextGeneratedAt, true)})가 자동 반영되었습니다.`);
+      } else if (showNotice) {
+        showToast(fallbackMsg);
+      }
     }
 
     function applyRealPayload(payload, mode) {
@@ -772,8 +804,8 @@
 
         // pages-build-deployment를 제외하고 실제 BreachPulse 수집 워크플로우 실행 이력만 필터링
         const res = await fetch(
-          `https://api.github.com/repos/${ghRepo}/actions/runs?per_page=10&_ts=${Date.now()}`,
-          { headers }
+          `https://api.github.com/repos/${ghRepo}/actions/runs?per_page=10`,
+          { headers, cache: "no-store" }
         );
         if (!res.ok) return null;
         const data = await res.json();
@@ -894,7 +926,7 @@
       const prevGeneratedAt = state.meta && state.meta.generatedAt;
       setCollectingUI(true, "GitHub 저장소 최신 데이터 확인 중...", "캐시 우회 조회");
       const [loaded, latestRun] = await Promise.all([
-        fetchRealData(false),
+        fetchRealData(false, true),
         checkGithubActionsStatus()
       ]);
       setCollectingUI(false);
@@ -931,7 +963,7 @@
             clearInterval(state.pollTimer);
             state.pollTimer = null;
             setCollectingUI(false);
-            await fetchRealData(false);
+            await fetchRealData(false, true);
             showToast(status.lastError ? `수집 오류: ${status.lastError}` : "실제 위협 데이터 수집 및 DB 갱신이 완료되었습니다.");
           }
         } catch (_) {
@@ -952,7 +984,7 @@
           clearInterval(state.pollTimer);
           state.pollTimer = null;
           setCollectingUI(false);
-          await fetchRealData(true);
+          await fetchRealData(true, true);
           return;
         }
 
@@ -975,7 +1007,7 @@
           setCollectingUI(true, "새 커밋 데이터 반영 중...", "GitHub Actions");
           await new Promise((r) => setTimeout(r, 1500));
           setCollectingUI(false);
-          await fetchRealData(false);
+          await fetchRealData(false, true);
           showToast("GitHub Actions 수집이 완료되어 최신 시각과 데이터로 자동 갱신했습니다!");
         } else {
           showToast(`GitHub Actions 실행 실패 (${latest.conclusion}). 상단 로그 버튼을 확인해 주세요.`);
@@ -1206,7 +1238,7 @@
 
       const meta = state.meta || {};
       const interval = (state.collectorStatus && state.collectorStatus.intervalMinutes) || 30;
-      document.getElementById("kpiIntervalBadge").textContent = `${interval}분 주기`;
+      document.getElementById("kpiIntervalBadge").textContent = `${interval}분 수집 · 1분 체크`;
       document.getElementById("kpiLastSyncTime").textContent = formatShortTime(meta.generatedAt, true);
       const feeds = meta.feedHealth || [];
       const online = feeds.filter((f) => f.status === "ONLINE").length;
