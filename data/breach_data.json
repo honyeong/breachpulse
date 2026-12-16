@@ -1,51 +1,63 @@
 {
   "meta": {
-    "version": "4.4",
+    "version": "4.6",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-16T14:53:02.992248+09:00",
+    "generatedAt": "2026-12-16T14:53:31.501740+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 3.79,
+    "elapsedSeconds": 3.51,
     "counts": {
       "incidentsTotal": 36,
       "incidentsLast24h": 36,
       "incidentsKR": 0,
       "cvesTotal": 22,
-      "newsTotal": 117
+      "newsTotal": 118
     },
     "feedHealth": [
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 254,
+        "latencyMs": 91,
         "collected": 1828
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 655,
+        "latencyMs": 648,
         "collected": 20
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2736,
+        "latencyMs": 2489,
         "collected": 24
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 439,
+        "latencyMs": 2004,
         "collected": 75
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 83,
+        "latencyMs": 217,
         "collected": 21
       }
     ],
     "syncHistory": [
+      {
+        "id": 5,
+        "startedAt": "2026-12-16T14:53:27.995985+09:00",
+        "finishedAt": "2026-12-16T14:53:31.501740+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 3.51,
+        "incidentsAdded": 0,
+        "newsAdded": 1,
+        "error": null
+      },
       {
         "id": 4,
         "startedAt": "2026-12-16T14:52:59.197882+09:00",
@@ -133,7 +145,8 @@
       "summary": "Aoqin 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. Grupo Prilux specializes in the development, manufacturing, and application of innovative technological lighting solutions featuring intelligent control systems. Their products cat",
       "timeline": [
         "2026-12-16 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-16 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -3011,6 +3024,23 @@
       "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Dozens of people were detained in Ukraine in an operation against two networks of fraudulent scam centers, as part of a wider effort that also includes accusations of corruption against public officials.",
       "fullEn": "Dozens of people were detained in Ukraine in an operation against two networks of fraudulent scam centers, as part of a wider effort that also includes accusations of corruption against public officials.",
       "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-02BE7528",
+      "origin": "GLOBAL",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-15T13:51:19+00:00",
+      "timeAgo": "16시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTExXTC1Kb0V4V2hybUY5M2FhaGtXLUMwamZnbU41cEdWQVBnajBONklUME14S2k0TDJLZVpSeTFfSmpBS3pIOWNsZ2RyeHZkQTVIYWE2MFJUa0JUdTZKYXlTZkk1YU1lYklFZy1KZkZESWRzdVlxQ3BKRlR3YnpBTTdSVXFtYzhiNmNoY2VTcFpFcHplLUIxOEZDeGluMnB3RUhhM0k3TGxPSi1IdFZwRXJHekFBWmZ1VHJR?oc=5",
+      "title": "MetLife data breach exposes US group benefits portals - Insurance Business",
+      "summary": "MetLife data breach exposes US group benefits portals Insurance Business",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] MetLife data breach exposes US group benefits portals Insurance Business",
+      "fullEn": "MetLife data breach exposes US group benefits portals Insurance Business",
+      "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     },
