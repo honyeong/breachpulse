@@ -1,17 +1,31 @@
 name: BreachPulse Automated CTI Pipeline
 
 on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - "data/breach_data.json"
+      - "data/breach_pulse.db"
   schedule:
-    # 5분마다 자동 실행 (한국시간 03시, 09시, 15시, 21시)
+    # 30분마다 자동 수집 + GitHub Pages 자동 재배포
     - cron: '*/5 * * * *'
-  workflow_dispatch: # 수동 즉시 실행 버튼 활성화
+  workflow_dispatch: # 웹페이지 또는 Actions 탭에서 수동 실행 지원
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  collect-and-enrich:
+  collect-and-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,22 +35,47 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run BreachPulse Collection & LLM Enrichment Pipeline
+      - name: Run BreachPulse SQLite DB & JSON Sync
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          python breach_pulse_pipeline.py --output data/breach_data.json --max-news 16 --max-ransom 15
+          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 25 --max-ransom 20 --max-nvd 4
 
-      - name: Commit and push updated JSON feed
+      - name: Commit and push updated DB and JSON feed
         run: |
           git config --local user.name "BreachPulse Bot"
           git config --local user.email "bot@breachpulse.local"
-          git add data/breach_data.json
+          git add data/breach_pulse.db data/breach_data.json
           if git diff --staged --quiet; then
             echo "No new threat intelligence changes to commit."
           else
-            git commit -m "chore(cti): update breach_data.json [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+            git commit -m "chore(cti): sync SQLite DB & JSON [$(date -u +'%Y-%m-%d %H:%M UTC')]"
             git push
           fi
+
+      - name: Stage static site files for GitHub Pages
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          if [ -f index.html ]; then
+            cp index.html _site/index.html
+          elif [ -f breach_pulse_portal.html ]; then
+            cp breach_pulse_portal.html _site/index.html
+          fi
+          if [ -f data/breach_data.json ]; then
+            cp data/breach_data.json _site/data/breach_data.json
+          fi
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
