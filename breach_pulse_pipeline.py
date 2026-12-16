@@ -680,7 +680,7 @@ class BreachDatabase:
                 ),
             )
 
-    def export_payload(self, max_incidents: int = 250, max_news: int = 200) -> Dict[str, Any]:
+    def get_all_referenced_cves(self) -> set[str]:
         with self._connect() as conn:
             inc_cves = conn.execute("SELECT DISTINCT cve FROM incidents WHERE cve IS NOT NULL").fetchall()
             news_cves = conn.execute("SELECT DISTINCT cve FROM news WHERE cve IS NOT NULL").fetchall()
@@ -688,7 +688,7 @@ class BreachDatabase:
                 r["cve"].upper() for r in news_cves if r["cve"]
             }
 
-    def export_payload(self, max_incidents: int = 250, max_news: int = 120) -> Dict[str, Any]:
+    def export_payload(self, max_incidents: int = 250, max_news: int = 200) -> Dict[str, Any]:
         with self._connect() as conn:
             inc_rows = conn.execute(
                 "SELECT * FROM incidents ORDER BY published_at DESC LIMIT ?", (max_incidents,)
@@ -941,6 +941,7 @@ class ThreatFeedCollector:
             logger.error("Ransomware.live 파싱 실패: %s", e)
             self._record_health("Ransomware.live", False, ms, 0)
             return []
+
     def fetch_all_rss(self, per_source_limit: int = 12) -> List[Dict[str, Any]]:
         collected: List[Dict[str, Any]] = []
         seen_urls: set[str] = set()
@@ -987,6 +988,11 @@ class ThreatFeedCollector:
                                 "rawSummary": desc[:1600],
                                 "publishedAt": parse_rfc_date(pub_raw),
                             }
+                        )
+            except Exception as e:
+                logger.warning("RSS 파싱 실패 (%s): %s", src["name"], e)
+            return src, entries, ms
+
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
             for src, entries, ms in ex.map(_fetch_one, RSS_SOURCES):
                 unique_entries = []
