@@ -7,9 +7,11 @@ on:
       - "data/breach_data.json"
       - "data/breach_pulse.db"
   schedule:
-    # 5분 주기 실행 (참고: GitHub 무료 플랜 특성상 실제 실행은 5~15분 지연될 수 있음)
-    - cron: "*/5 * * * *"
-  workflow_dispatch: # 웹페이지 또는 Actions 탭에서 수동 실행 지원
+    # 매 15분 (비혼잡 오프셋: 매시 7, 22, 37, 52분)
+    # 주의: GitHub 무료 플랜에서 */5 같은 5분 크론은 혼잡 시 생략(Drop)되는 경우가 잦습니다.
+    # 정확히 5분마다 실행하려면 manual_actions_guide.md의 방법 2 또는 방법 3(cron-job.org)을 연결하세요.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch: # 웹페이지 수동 버튼 및 외부 스케줄러 호출 지원
 
 permissions:
   contents: write
@@ -22,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 1단계: 실제 위협 데이터 수집 -> 충돌 없는 커밋/푸시 -> Pages 아티팩트 업로드
+  # 1단계: 국내·해외 실제 위협 데이터 수집 -> 충돌 없는 커밋/푸시 -> Pages 아티팩트 업로드
   build:
     runs-on: ubuntu-latest
     steps:
@@ -43,7 +45,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 25 --max-ransom 20 --max-nvd 4
+          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 30 --max-ransom 12 --max-nvd 4
           python -c "import json; d=json.load(open('data/breach_data.json', encoding='utf-8')); print('Updated generatedAt:', d['meta'].get('generatedAt'), '| counts:', d['meta'].get('counts'))"
 
       - name: Commit and push updated DB and JSON feed (conflict-free)
@@ -51,7 +53,6 @@ jobs:
           git config --local user.name "BreachPulse Bot"
           git config --local user.email "bot@breachpulse.local"
 
-          # 방금 생성한 DB/JSON을 임시 백업해 두고, 원격 최신 main 위에 충돌 없이 반영
           rm -rf /tmp/bp_sync
           mkdir -p /tmp/bp_sync
           [ -f data/breach_pulse.db ] && cp data/breach_pulse.db /tmp/bp_sync/breach_pulse.db
@@ -79,7 +80,7 @@ jobs:
               break
             fi
 
-            echo "Push rejected on attempt $attempt, retrying after rebase-free reset..."
+            echo "Push rejected on attempt $attempt, retrying..."
             sleep 3
           done
 
