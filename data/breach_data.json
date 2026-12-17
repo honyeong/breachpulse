@@ -3,9 +3,9 @@
     "version": "4.6",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-17T11:33:53.592377+09:00",
+    "generatedAt": "2026-12-17T11:34:37.338058+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 4.44,
+    "elapsedSeconds": 4.18,
     "counts": {
       "incidentsTotal": 74,
       "incidentsLast24h": 74,
@@ -17,35 +17,47 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 247,
+        "latencyMs": 319,
         "collected": 1850
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 1400,
+        "latencyMs": 724,
         "collected": 20
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2621,
+        "latencyMs": 2751,
         "collected": 24
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 478,
+        "latencyMs": 723,
         "collected": 75
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 121,
+        "latencyMs": 271,
         "collected": 26
       }
     ],
     "syncHistory": [
+      {
+        "id": 17,
+        "startedAt": "2026-12-17T11:34:33.160132+09:00",
+        "finishedAt": "2026-12-17T11:34:37.338058+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 4.18,
+        "incidentsAdded": 0,
+        "newsAdded": 1,
+        "error": null
+      },
       {
         "id": 16,
         "startedAt": "2026-12-17T11:33:49.147972+09:00",
@@ -152,18 +164,6 @@
         "elapsedSeconds": 4.01,
         "incidentsAdded": 0,
         "newsAdded": 2,
-        "error": null
-      },
-      {
-        "id": 7,
-        "startedAt": "2026-12-16T15:27:47.344805+09:00",
-        "finishedAt": "2026-12-16T15:27:51.033823+09:00",
-        "triggerType": "cli",
-        "status": "SUCCESS",
-        "llmProvider": "heuristic",
-        "elapsedSeconds": 3.69,
-        "incidentsAdded": 0,
-        "newsAdded": 3,
         "error": null
       }
     ]
@@ -4136,7 +4136,7 @@
       "origin": "GLOBAL",
       "source": "BleepingComputer",
       "publishedAt": "2026-12-17T01:34:34+00:00",
-      "timeAgo": "59분 전",
+      "timeAgo": "1시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
@@ -5462,7 +5462,7 @@
       "origin": "GLOBAL",
       "source": "BleepingComputer",
       "publishedAt": "2026-12-16T09:34:00+00:00",
-      "timeAgo": "16시간 전",
+      "timeAgo": "17시간 전",
       "category": "공급망·계정탈취",
       "severity": "HIGH",
       "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
@@ -7362,19 +7362,19 @@
       "checkpoints": []
     },
     {
-      "id": "NEWS-86F65183",
+      "id": "NEWS-5732C1BC",
       "origin": "GLOBAL",
-      "source": "Dark Reading",
-      "publishedAt": "2026-12-11T21:13:30+00:00",
+      "source": "Google News(Global CTI)",
+      "publishedAt": "2026-12-12T02:20:51+00:00",
       "timeAgo": "5일 전",
-      "category": "랜섬웨어",
-      "severity": "CRITICAL",
-      "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4",
-      "title": "International Police Take Down Chaos Ransomware, Arrest 4",
-      "summary": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
-      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
-      "fullEn": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
-      "impact": "랜섬웨어 대응 대상 자산",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVW94MWJvSGZBUzRFdVprZnRQTFJvUy14OXZtN21RLXN1dDlHOGtCR3EtdlNFM1BDN0ltdDAwdHU0dEpMaG1VTGd0eUpPMVplSURZdnM0VnJyeVFpSDQtVW01djF2R2JWeV9vOVcweFJQamdrRnU0b2laQnY4Sjd5cjV3VzJZY002MEZIM3Fha1FRX2Nxc1RnVGlxT3hSQdIBowFBVV95cUxQS3ZWQnBENXlJbm1fblpxU09Ea0lZWThuVzNPODNsa1hVUnVLTmFqWW5jWVBZdWc3U0RGUFVWaU54QlVCSUw3VFBESV81MTRZU1ZFdDVCZEl6cFVTVGlhV2FMd3FmTkhHZlZ5U0E1U3BHUDJqTG5qWjRFc0RtR1pFZUVsaklFWG9QS1ZJV25sZzdRbjNpRVdCZ09GUkpPNFAyUUdz?oc=5",
+      "title": "Ryanair confirms data breach affecting 500,000 customers - Al Jazeera",
+      "summary": "Ryanair confirms data breach affecting 500,000 customers Al Jazeera",
+      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Ryanair confirms data breach affecting 500,000 customers Al Jazeera",
+      "fullEn": "Ryanair confirms data breach affecting 500,000 customers Al Jazeera",
+      "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     }
