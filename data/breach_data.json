@@ -3,13 +3,13 @@
     "version": "4.7",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-17T13:21:35.036879+09:00",
+    "generatedAt": "2026-12-17T13:22:18.194218+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 7.03,
+    "elapsedSeconds": 4.21,
     "counts": {
-      "incidentsTotal": 141,
+      "incidentsTotal": 152,
       "incidentsLast24h": 124,
-      "incidentsKR": 20,
+      "incidentsKR": 30,
       "cvesTotal": 38,
       "newsTotal": 200
     },
@@ -17,35 +17,47 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 238,
+        "latencyMs": 253,
         "collected": 1850
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 1024,
-        "collected": 20
+        "latencyMs": 972,
+        "collected": 12
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 1883,
+        "latencyMs": 2691,
         "collected": 45
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 721,
+        "latencyMs": 507,
         "collected": 90
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 410,
+        "latencyMs": 239,
         "collected": 28
       }
     ],
     "syncHistory": [
+      {
+        "id": 21,
+        "startedAt": "2026-12-17T13:22:13.984489+09:00",
+        "finishedAt": "2026-12-17T13:22:18.194218+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 4.21,
+        "incidentsAdded": 11,
+        "newsAdded": 17,
+        "error": null
+      },
       {
         "id": 20,
         "startedAt": "2026-12-17T13:21:28.011637+09:00",
@@ -153,18 +165,6 @@
         "incidentsAdded": 20,
         "newsAdded": 25,
         "error": null
-      },
-      {
-        "id": 11,
-        "startedAt": "2026-12-17T02:16:07.191345+09:00",
-        "finishedAt": "2026-12-17T02:16:12.815032+09:00",
-        "triggerType": "cli",
-        "status": "SUCCESS",
-        "llmProvider": "heuristic",
-        "elapsedSeconds": 5.62,
-        "incidentsAdded": 9,
-        "newsAdded": 25,
-        "error": null
       }
     ]
   },
@@ -231,10 +231,14 @@
       "threatActor": "미상",
       "ttps": [
         "T1190",
-        "T1505.003"
+        "T1505.003",
+        "T1566",
+        "T1078"
       ],
       "exposedData": [
-        "PCI"
+        "PCI",
+        "PII",
+        "Credentials"
       ],
       "kisaAlert": true,
       "pipc72h": false,
@@ -245,7 +249,8 @@
       "timeline": [
         "2026-12-17 [데일리시큐] 침해사고 최초 수집",
         "2026-12-17 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)",
-        "2026-12-17 [데일리시큐] 후속 정보 병합"
+        "2026-12-17 [데일리시큐] 후속 정보 병합",
+        "2026-12-13 [데일리시큐] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -5495,7 +5500,8 @@
       "summary": "64원 vs 1만1300원… 개보위 과징금 ‘열린 법정’ 심판대에 아시아경제",
       "timeline": [
         "2026-12-14 [아시아경제] 침해사고 최초 수집",
-        "2026-12-14 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+        "2026-12-14 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)",
+        "2026-12-12 [법률신문] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -5573,7 +5579,8 @@
       "summary": "LG CNS, 개인정보 유출 가능성... VM 관련 정보 유출 의심 보안뉴스",
       "timeline": [
         "2026-12-14 [보안뉴스] 침해사고 최초 수집",
-        "2026-12-14 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+        "2026-12-14 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)",
+        "2026-12-14 [디일렉] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -5656,6 +5663,124 @@
       "actions": []
     },
     {
+      "id": "INC-5313A467",
+      "dedupKey": "ai:2026-12",
+      "date": "2026-12-14",
+      "publishedAt": "2026-12-13T21:15:01+00:00",
+      "hoursAgo": 79,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "AI",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "데일리시큐",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBiWFFITkxQeDFJaUpWZ1JwNHRxUXloWnB4RWZqMzFfd3JXZzhmTGlveTlPaU9LZXBLTk04czFXbzNRc0M4dERMUTc0LURBbFVHekIxZTVOdGtyNkhYcWotWHNVSW41dkphZ2pnSg?oc=5",
+      "summary": "[이슈 분석] AI 해킹 도구 ‘아르텍스’ 전 세계 2,500대 서버서 탐지…한국에도 344대, 스텔스몰 추적 데일리시큐",
+      "timeline": [
+        "2026-12-14 [데일리시큐] 침해사고 최초 수집",
+        "2026-12-14 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)",
+        "2026-12-12 [BBC] 후속 정보 병합"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-8998ADF6",
+      "dedupKey": "클라우드운영lgcns임직원:2026-12",
+      "date": "2026-12-14",
+      "publishedAt": "2026-12-13T19:30:00+00:00",
+      "hoursAgo": 80,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "클라우드 운영 LG CNS, 임직원",
+      "industry": "IT·클라우드",
+      "attackCategory": "클라우드·권한 오구성",
+      "vendor": "클라우드 스토리지·IAM",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1530",
+        "T1078.004"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "동아일보",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5uVkx0eHpXQjVMNFBudVNHTkNyZG9ydVBXSmpSd2Q4MFAxQklJdVBTVmRWcHpacFctOHB4eW5Gb21RMVVZU3gyamcyRWlVMnBOeVJpbHZNR09DN1F0NzIzQzluRTl4c3JydUNGQURIYzlTS0NjeEHSAWZBVV95cUxPc3pxOE9Nb25TclJXQUJqOUk3VXIzYWRITkRXajhXcGl5WDBmSkhRRm03Z3JuVm5Qc2dXSmR6dG1LZnI2WkJaWm1EWE1UbFRxYThoUGd2THc5YlEyaEpyT2tfVkZNQ3c?oc=5",
+      "summary": "[단독]‘클라우드 운영’ LG CNS, 임직원 정보 유출 가능성 동아일보",
+      "timeline": [
+        "2026-12-14 [동아일보] 침해사고 최초 수집",
+        "2026-12-14 SQLite DB 저장 및 자동 분류 (클라우드·권한 오구성)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-9A88B713",
+      "dedupKey": "연봉메일피했더니kisa훈련서41:2026-12",
+      "date": "2026-12-13",
+      "publishedAt": "2026-12-13T06:21:00+00:00",
+      "hoursAgo": 94,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "연봉 메일 피했더니…KISA 훈련서 41%…",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "공식 확인",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "한국신용신문",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE93c3NoMFV0TFNTQ2xYXzk1UWhSWTRSc25NcFVVTUR3MDB1MEJKOHZvZU1laG9Nbm9qRzNpaU84bkdueFdtYkJqeFhlTnozbXNVNklxWkhZanJrbnB2Sy1Nbm5tWFVCd1AxMnZj?oc=5",
+      "summary": "연봉 메일 피했더니…KISA 훈련서 41% 당한 '해킹 메일' 한국신용신문",
+      "timeline": [
+        "2026-12-13 [한국신용신문] 침해사고 최초 수집",
+        "2026-12-13 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
       "id": "INC-0FD09874",
       "dedupKey": "ryanairandjet2:2026-12",
       "date": "2026-12-12",
@@ -5691,6 +5816,85 @@
       "timeline": [
         "2026-12-12 [BBC] 침해사고 최초 수집",
         "2026-12-12 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-BA44D4DA",
+      "dedupKey": "풀무원:2026-12",
+      "date": "2026-12-12",
+      "publishedAt": "2026-12-12T06:12:00+00:00",
+      "hoursAgo": 118,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "풀무원",
+      "industry": "IT·클라우드",
+      "attackCategory": "자격증명 탈취·피싱",
+      "vendor": "계정·인증 체계",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1566",
+        "T1078"
+      ],
+      "exposedData": [
+        "PII",
+        "Credentials"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "KBS 뉴스",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE94WDdyUEFRTTNtaUw2VTRpbHBBRFFDWnBVY3lKbHBmYjNuNzdsTno3QTZTdklNUWp1aDJxR1JieXdWYVRVMWh1V2NaaVJpNnlpOXJ4bWlaWkViT0E?oc=5",
+      "summary": "풀무원 고객 57만 명 개인정보 유출…공동현관 비밀번호 5,800명 털려 KBS 뉴스",
+      "timeline": [
+        "2026-12-12 [KBS 뉴스] 침해사고 최초 수집",
+        "2026-12-12 SQLite DB 저장 및 자동 분류 (자격증명 탈취·피싱)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-AC461A4F",
+      "dedupKey": "기아샵:2026-12",
+      "date": "2026-12-12",
+      "publishedAt": "2026-12-12T05:18:16+00:00",
+      "hoursAgo": 119,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "기아샵",
+      "industry": "IT·클라우드",
+      "attackCategory": "클라우드·권한 오구성",
+      "vendor": "클라우드 스토리지·IAM",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1530",
+        "T1078.004"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "보안뉴스",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB2d1R5VXBMb0plYWhtY2RPYjdFYnAwckVya2xaM1hfdkxQS1NXbHVnX2NwTjFMVEJoQ1BmNVFWbFY0c3F2NVZwMkE0Q25nTlJ5TEtReEk0QTdWY25FSm9XUGUwb0dmYzlVZUFv?oc=5",
+      "summary": "기아샵 고객 90만명 차량정보 유출... NHN클라우드 해킹 여파 보안뉴스",
+      "timeline": [
+        "2026-12-12 [보안뉴스] 침해사고 최초 수집",
+        "2026-12-12 SQLite DB 저장 및 자동 분류 (클라우드·권한 오구성)"
       ],
       "actions": []
     },
@@ -5773,6 +5977,201 @@
       "actions": []
     },
     {
+      "id": "INC-C890F166",
+      "dedupKey": "과기정통부알뜰폰:2026-12",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-11T05:31:46+00:00",
+      "hoursAgo": 142,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "과기정통부, 알뜰폰",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "공식 확인",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "연합뉴스",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkdzZ4elpxcUdPQ3VYLTdkUTVDZVRIalNHWWFTRnBHbDI0OWxJYkhRQnZMRDNTRldteWw2dGZEUE9LUm0ycjBKamNDemhCLUZNc0JVRXhPZTBXSnfSAWBBVV95cUxOM2Z1SXZnOFAzRVJuS3dmS2diTV9IQjNlVkgwOXhxX19kMjdfMDV6SzhrVHBmX1dvUXJQVlFqd3hJSl9tSHA2T0JpOUEwSmFGNGxWUWZDTUF3aHF1QjRVOUI?oc=5",
+      "summary": "과기정통부, 알뜰폰 해킹 긴급 점검…연내 KISA 모의해킹 착수 연합뉴스",
+      "timeline": [
+        "2026-12-11 [연합뉴스] 침해사고 최초 수집",
+        "2026-12-11 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-84493D1F",
+      "dedupKey": "lg전자:2026-12",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-11T05:24:03+00:00",
+      "hoursAgo": 142,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "LG전자",
+      "industry": "제조·반도체",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "공식 확인",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "뉴스필드",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNMk5yZXNiQTRNRkxMTVpWSlBhMXFiTW9ENWNMclNkejJLanNRazlfdmM5TWtfRklJTExySTI2VDhkeXp6dzdWWjBneEVvRWl4amFfVmZaUFlMN1VOYV9LcWlqUGtuS3ZqUFlTZTN6a21kRW5ETm9tOUN5alR5TUxIQmRyYXhaeWlKRnp1M0VLa2xVMVhTb2hVQ09zRTlLSWNNeDlud2oxMThsN2U2X0VKRS1INVgxa0g1c3pfcVJqLVBlaTRPM3hHRHhrODh0c2FKMDU2Y3Rvazd5bHdWWUxBVE10UDZUM1ljaW8xNGxPUGsxTWFRbE1QOTFNM3pnc2FiRlJ1bDBDazJjVFl4VGJ0WjFldlk4R2FaaWFxdQ?oc=5",
+      "summary": "LG CNS·LG엔솔 6일, LG전자 8일…해킹 신고 ‘이틀 차’ 이유는 뉴스필드",
+      "timeline": [
+        "2026-12-11 [뉴스필드] 침해사고 최초 수집",
+        "2026-12-11 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-B518099D",
+      "dedupKey": "롯데온:2026-12",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-11T00:07:00+00:00",
+      "hoursAgo": 148,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "롯데온",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "KBS 뉴스",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9DRHlwRUR2eW45SXFKeGExWjRfODJBa2NlSmNyRlhpYkJKN0pya2tYazd0Z19vMHFjOEJ6c0w3Q1B4TU80RmMwblF2RVVGUnNYRERPN0huQURwYmM?oc=5",
+      "summary": "롯데온 “회원 714만 명 개인정보 유출…통관고유부호·공동현관 비번 포함” KBS 뉴스",
+      "timeline": [
+        "2026-12-11 [KBS 뉴스] 침해사고 최초 수집",
+        "2026-12-11 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-C6A18126",
+      "dedupKey": "fbi:2026-12",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-10T21:09:39+00:00",
+      "hoursAgo": 151,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "FBI",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "TechCrunch",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPX3ExVEVCei1uSnRIUGhOMEt0ZnBMNzVGdFJ1Zk9kektXbkpITWRfbldUXzc2RlgyTHRHejBmSEd0dkV6U21KY1l4RHpVblF5UE9JSURIdENmbjVCX2Z5SHhJU3RkNWktRDVXYzlPUjNuTFRlOUViQWlkQ1Z5bTNYN1JWZHpFMWVkaGJHQnI4bFhTTTF5RkNXcHExVkptbjF6Zjk2cGdUcUdiVHFzengw?oc=5",
+      "summary": "FBI data breach exposed personal information of 100,000 people, lawmaker says TechCrunch",
+      "timeline": [
+        "2026-12-11 [TechCrunch] 침해사고 최초 수집",
+        "2026-12-11 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-C0B5CC5C",
+      "dedupKey": "사이버전심장부사이버사령부:2026-12",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-10T19:27:20+00:00",
+      "hoursAgo": 152,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "美사이버전 심장부 사이버사령부",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "연합뉴스",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5LTVE4QlBtU0NwMFdLNjhjTEpmVWFOdm0waXpQMlhJZW9JSGl1cV81bURwT0VmVV9jQWpBa29NV1M1aFVDRm5wSHA3U3BIUTBqaHVJUXJkVElFZEnSAWBBVV95cUxPVzR2NzZ3QzkyNWVTaU8xQURNZ3VGRDgxY21oM2pJY1BpSDdaUGRpSFFRcU9oRVVMQXRQSlZDUEF1YkFkSElrdnI2M1pZMlJUTl9OZ3BCNEs3RFRiS2Q5YTE?oc=5",
+      "summary": "美사이버전 심장부 사이버사령부 해킹…외국 적대세력 침입 연합뉴스",
+      "timeline": [
+        "2026-12-11 [연합뉴스] 침해사고 최초 수집",
+        "2026-12-11 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
       "id": "INC-A276C8F3",
       "dedupKey": "emperador:2026-12",
       "date": "2026-12-11",
@@ -5846,6 +6245,45 @@
       "summary": "Nestlé confirms data breach after two hacking groups claim responsibility The Record from Recorded Future News",
       "timeline": [
         "2026-12-10 [Google News(Global CTI)] 침해사고 최초 수집",
+        "2026-12-10 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-F9CFAE0B",
+      "dedupKey": "긴급점검어렵다면기술지원받자개보위:2026-12",
+      "date": "2026-12-10",
+      "publishedAt": "2026-12-10T05:00:00+00:00",
+      "hoursAgo": 167,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "긴급 점검 어렵다면 기술지원 받자 …개보위",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "공식 확인",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "IP"
+      ],
+      "kisaAlert": true,
+      "pipc72h": false,
+      "regulator": "KISA·개보위",
+      "feedSource": "뉴시스",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBaZjFVYmJnTjlLUVFndzFMem9PUUNOY24yYURXNUJBM0VBR01nZ2RWOHVjT2ZoX0tHWmJ3QVhUaThIMEhEaEdHS1ZXb0NTREkyY3ZodUt1MWRfbjZCTVVvVNIBeEFVX3lxTE5HODlncjJEWjdLU0hfWW1wa3hjdm5ibTR3N2lEYnQxUEpNQTZxZlNENHc3VWwzY1l1UVAtSDlpcXM5bDJ3OE8wX0M1RnlUS0FMeXdjOW9fSFNSM29KaXFBWWhYc0FMYTZENk1TMmdWRC1kaTRQRlpraQ?oc=5",
+      "summary": "\"긴급 점검 어렵다면 기술지원 받자\"…개보위, 정보 유출 현장 전문가 투입 뉴시스",
+      "timeline": [
+        "2026-12-10 [뉴시스] 침해사고 최초 수집",
         "2026-12-10 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
       ],
       "actions": []
@@ -8561,6 +8999,23 @@
       "checkpoints": []
     },
     {
+      "id": "NEWS-CC38A13F",
+      "origin": "KR",
+      "source": "연합뉴스",
+      "publishedAt": "2026-12-16T03:00:11+00:00",
+      "timeAgo": "1일 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE45Q2hTNU1FZHRyVFFxV0hTZl9jOUNhU2prM2FmbnJaeUd1QlN6eXgzYWszV0p2UEt3b250TDBWT1NWTndGUXF2WThvNVNMaUZIWS1fWWV2cDh4VHM1Q0ZqTmlhMkJISENYSUR5SFhvRmRLT2lTLWhEX1BvWlo?oc=5",
+      "title": "개보위 \"대학 개인정보 유출급증…총장 중심 보호체계 구축해야\"",
+      "summary": "개보위 \"대학 개인정보 유출급증…총장 중심 보호체계 구축해야\" 연합뉴스",
+      "fullKo": "개보위 \"대학 개인정보 유출급증…총장 중심 보호체계 구축해야\" 연합뉴스",
+      "fullEn": null,
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
       "id": "NEWS-CAA768C4",
       "origin": "GLOBAL",
       "source": "Google News(Global CTI)",
@@ -10070,23 +10525,6 @@
       "fullKo": "법무부마저 해킹에 뚫렸다…외국인 1만2000명 개인정보 유출 지이코노미",
       "fullEn": null,
       "impact": "개인정보 유출 대응 대상 자산",
-      "cve": null,
-      "checkpoints": []
-    },
-    {
-      "id": "NEWS-B9B5AE5D",
-      "origin": "GLOBAL",
-      "source": "BleepingComputer",
-      "publishedAt": "2026-12-14T21:56:54+00:00",
-      "timeAgo": "2일 전",
-      "category": "공급망·계정탈취",
-      "severity": "HIGH",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
-      "summary": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
-      "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
-      "fullEn": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
-      "impact": "공급망·계정탈취 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     }
