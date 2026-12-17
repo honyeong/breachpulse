@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-BreachPulse v4.6 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
+BreachPulse v4.7 - SQLite DB 기반 자동/수동 수집 파이프라인 & 내장 웹/API 서버
 ==============================================================================
 외부 pip 패키지 설치 없이 Python 3.10+ 표준 라이브러리(sqlite3, http.server 등)만으로
-실제 글로벌/국내 침해사고 데이터를 SQLite DB에 누적 저장하고, 30분 주기 자동 수집과
+실제 글로벌/국내 침해사고 데이터를 SQLite DB에 누적 저장하고, 자동 수집과
 웹페이지 내 수동 업데이트 버튼 실행을 모두 지원합니다.
 """
 
@@ -47,7 +47,7 @@ logger = logging.getLogger("BreachPulse")
 KST = timezone(timedelta(hours=9))
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 BreachPulse/4.6"
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 BreachPulse/4.7"
 )
 DEFAULT_TIMEOUT = 15
 
@@ -62,9 +62,14 @@ RSS_SOURCES: List[Dict[str, str]] = [
     {"name": "보안뉴스", "origin": "KR", "url": "https://www.boannews.com/media/news_rss.xml"},
     {"name": "데일리시큐", "origin": "KR", "url": "https://www.dailysecu.com/rss/allArticle.xml"},
     {
-        "name": "구글뉴스(국내보안)",
+        "name": "구글뉴스(국내침해사고)",
         "origin": "KR",
-        "url": "https://news.google.com/rss/search?q=%EC%B9%A8%ED%95%B4%EC%82%AC%EA%B3%A0+OR+%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4+OR+%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4+%EC%9C%A0%EC%B6%9C+OR+%EB%B3%B4%EC%95%88+%EC%B7%A8%EC%95%BD%EC%A0%90&hl=ko&gl=KR&ceid=KR:ko",
+        "url": "https://news.google.com/rss/search?q=(%22%ED%95%B4%ED%82%B9%22+OR+%22%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4+%EC%9C%A0%EC%B6%9C%22+OR+%22%EC%B9%A8%ED%95%B4%EC%82%AC%EA%B3%A0%22+OR+%22%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4%22+OR+%22%EC%A0%95%EB%B3%B4%EC%9C%A0%EC%B6%9C%22)+when:7d&hl=ko&gl=KR&ceid=KR:ko",
+    },
+    {
+        "name": "구글뉴스(KISA·개보위)",
+        "origin": "KR",
+        "url": "https://news.google.com/rss/search?q=(KISA+OR+%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EC%9C%84%EC%9B%90%ED%9A%8C+OR+%EA%B0%9C%EB%B3%B4%EC%9C%84)+(%EC%9C%A0%EC%B6%9C+OR+%ED%95%B4%ED%82%B9+OR+%EA%B3%BC%EC%A7%95%EA%B8%88+OR+%EC%B9%A8%ED%95%B4)+when:7d&hl=ko&gl=KR&ceid=KR:ko",
     },
     {"name": "BleepingComputer", "origin": "GLOBAL", "url": "https://www.bleepingcomputer.com/feed/"},
     {"name": "The Hacker News", "origin": "GLOBAL", "url": "https://feeds.feedburner.com/TheHackersNews"},
@@ -75,7 +80,7 @@ RSS_SOURCES: List[Dict[str, str]] = [
     {
         "name": "Google News(Global CTI)",
         "origin": "GLOBAL",
-        "url": "https://news.google.com/rss/search?q=%22data+breach%22+OR+%22ransomware+attack%22+OR+%22zero-day+vulnerability%22&hl=en-US&gl=US&ceid=US:en",
+        "url": "https://news.google.com/rss/search?q=%22data+breach%22+OR+%22ransomware+attack%22+OR+%22zero-day+vulnerability%22+when:7d&hl=en-US&gl=US&ceid=US:en",
     },
 ]
 
@@ -127,6 +132,37 @@ COUNTRY_GEO_MAP: Dict[str, Tuple[str, str, float, float, str]] = {
 
 CVE_REGEX = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.IGNORECASE)
 
+KNOWN_VENDORS: List[Tuple[str, str]] = [
+    ("fortinet", "Fortinet FortiOS"),
+    ("fortios", "Fortinet FortiOS"),
+    ("ivanti", "Ivanti Connect Secure"),
+    ("palo alto", "Palo Alto PAN-OS"),
+    ("pan-os", "Palo Alto PAN-OS"),
+    ("cisco", "Cisco IOS/ASA"),
+    ("citrix", "Citrix NetScaler"),
+    ("netscaler", "Citrix NetScaler"),
+    ("vmware", "VMware ESXi/vCenter"),
+    ("microsoft", "Microsoft Exchange/365"),
+    ("sharepoint", "Microsoft SharePoint"),
+    ("exchange", "Microsoft Exchange"),
+    ("oracle", "Oracle WebLogic/ERP"),
+    ("sap", "SAP NetWeaver"),
+    ("apache", "Apache HTTP/Tomcat"),
+    ("wordpress", "WordPress CMS"),
+    ("aws", "AWS Cloud"),
+    ("azure", "Microsoft Azure"),
+    ("snowflake", "Snowflake Cloud"),
+    ("salesforce", "Salesforce CRM"),
+    ("moveit", "Progress MOVEit"),
+    ("sonicwall", "SonicWall VPN"),
+    ("juniper", "Juniper Junos"),
+    ("check point", "Check Point Gateway"),
+    ("그룹웨어", "국내 그룹웨어"),
+    ("전자결재", "전자결재 솔루션"),
+    ("방화벽", "네트워크 방화벽"),
+    ("vpn", "SSL VPN 장비"),
+]
+
 GITHUB_WORKFLOW_TEMPLATE = """name: BreachPulse Automated CTI Pipeline
 
 on:
@@ -136,9 +172,9 @@ on:
       - "data/breach_data.json"
       - "data/breach_pulse.db"
   schedule:
-    # 매시 13분, 43분 실행 (:00/:30 정각 혼잡으로 인한 스케줄 누락·지연 방지)
-    - cron: "13,43 * * * *"
-  workflow_dispatch: # 웹페이지 또는 Actions 탭에서 수동 실행 지원
+    # 매 15분 (비혼잡 오프셋 7, 22, 37, 52분 - 정각/5분 혼잡으로 인한 GitHub 크론 누락 최소화)
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch: # 웹페이지 수동 버튼 또는 외부 스케줄러(Cloudflare/cron-job.org) 호출 지원
 
 permissions:
   contents: write
@@ -154,8 +190,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout latest main branch
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -168,20 +207,49 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 25 --max-ransom 20 --max-nvd 4
+          python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 30 --max-ransom 12 --max-nvd 4
           python -c "import json; d=json.load(open('data/breach_data.json', encoding='utf-8')); print('Updated generatedAt:', d['meta'].get('generatedAt'), '| counts:', d['meta'].get('counts'))"
 
-      - name: Commit and push updated DB and JSON feed
+      - name: Commit and push updated DB and JSON feed (conflict-free)
         run: |
           git config --local user.name "BreachPulse Bot"
           git config --local user.email "bot@breachpulse.local"
-          git add data/breach_pulse.db data/breach_data.json
-          if git diff --staged --quiet; then
-            echo "No new threat intelligence changes to commit."
-          else
+
+          rm -rf /tmp/bp_sync
+          mkdir -p /tmp/bp_sync
+          [ -f data/breach_pulse.db ] && cp data/breach_pulse.db /tmp/bp_sync/breach_pulse.db
+          [ -f data/breach_data.json ] && cp data/breach_data.json /tmp/bp_sync/breach_data.json
+
+          PUSHED=false
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p data
+            [ -f /tmp/bp_sync/breach_pulse.db ] && cp /tmp/bp_sync/breach_pulse.db data/breach_pulse.db
+            [ -f /tmp/bp_sync/breach_data.json ] && cp /tmp/bp_sync/breach_data.json data/breach_data.json
+
+            git add data/breach_pulse.db data/breach_data.json
+            if git diff --staged --quiet; then
+              echo "No new threat intelligence changes to commit."
+              PUSHED=true
+              break
+            fi
+
             git commit -m "chore(cti): sync SQLite DB & JSON [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-            git pull --rebase --autostash origin main
-            git push
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt"
+              PUSHED=true
+              break
+            fi
+
+            echo "Push rejected on attempt $attempt, retrying..."
+            sleep 3
+          done
+
+          rm -rf /tmp/bp_sync
+          if [ "$PUSHED" != "true" ]; then
+            echo "ERROR: Failed to push after 3 attempts."
+            exit 1
           fi
 
       - name: Stage static site files for GitHub Pages
@@ -227,7 +295,7 @@ jobs:
             if [ "${COUNT:-0}" -ge 1 ]; then
               break
             fi
-            sleep 5
+            sleep 3
           done
 
       - name: Deploy to GitHub Pages
@@ -299,6 +367,17 @@ def clean_html_text(raw: Optional[str]) -> str:
     return text
 
 
+def split_google_news_title(title: str, default_source: str) -> Tuple[str, str]:
+    """구글뉴스 RSS 제목 끝의 ' - 언론사명'을 깔끔하게 분리."""
+    if not default_source.startswith(("구글뉴스", "Google News")):
+        return title, default_source
+    if " - " in title:
+        head, tail = title.rsplit(" - ", 1)
+        if 2 <= len(tail.strip()) <= 35 and len(head.strip()) >= 8:
+            return head.strip(), tail.strip()
+    return title, default_source
+
+
 def parse_rfc_date(date_str: Optional[str]) -> datetime:
     now_utc = datetime.now(timezone.utc)
     if not date_str:
@@ -360,7 +439,248 @@ def stable_id(prefix: str, seed: str) -> str:
 
 
 # ==============================================================================
-# 3. SQLite 데이터베이스 저장소 계층
+# 3. 규칙 기반 침해사고 탐지 / 국가·산업·6대 공격유형 정밀 분류기
+# ==============================================================================
+NON_INCIDENT_KEYWORDS = (
+    "모집", "개최", "컨퍼런스", "세미나", "웨비나", "업무협약", "mou", "체결",
+    "신제품", "출시", "수상", "선정", "채용", "인사발령", "인터뷰", "기고", "칼럼",
+    "전시회", "박람회", "설명회", "교육과정", "자격증", "보고서 발간", "전망", "트렌드",
+    "webinar", "podcast", "sponsored", "opinion", "best practices", "how to ",
+    "buyer's guide", "funding", "raises $", "acquires", "partnership", "conference",
+)
+
+KR_INCIDENT_SIGNALS = (
+    "해킹", "침해사고", "침해 사고", "개인정보 유출", "고객정보 유출", "정보 유출",
+    "정보유출", "데이터 유출", "랜섬웨어", "계정 탈취", "악성코드 감염", "디도스",
+    "ddos", "과징금", "과태료", "서버 침투", "웹쉘", "유출 사고", "유출 확인",
+    "유출 피해", "공격받아", "공격 당해", "내부망 침투", "피싱 피해", "사이버 공격",
+    "사이버공격", "무단 접속", "무단 접근", "취약점 악용", "제로데이 악용",
+)
+
+GLOBAL_INCIDENT_SIGNALS = (
+    "data breach", "breached", "hacked", "ransomware attack", "cyberattack",
+    "cyber attack", "discloses breach", "confirms breach", "exposed records",
+    "stolen data", "data leak", "compromised", "extortion", "hit by",
+    "suffers breach", "supply chain attack", "exploited in the wild",
+    "zero-day attack", "unauthorized access", "customer data",
+)
+
+KR_COUNTRY_HINTS = (
+    "국내", "한국", "우리나라", "개보위", "개인정보보호위원회", "kisa", "한국인터넷진흥원",
+    "금감원", "금융감독원", "방통위", "과기정통부", "경찰청", "국정원", "금융보안원",
+    "서울", "부산", "대구", "인천", "경기", "시청", "구청", "도청", "교육청",
+    "만원", "억원", "만명", "만건", "국내 기업", "한국법인", "국산",
+)
+
+FOREIGN_COUNTRY_HINTS: List[Tuple[str, Tuple[str, ...]]] = [
+    ("US", ("미국", "u.s.", "united states", "american", "fbi", "sec filing", "california", "texas", "new york")),
+    ("GB", ("영국", "british", "uk ", "u.k.", "london", "ico ")),
+    ("JP", ("일본", "japan", "japanese", "tokyo")),
+    ("DE", ("독일", "germany", "german", "berlin")),
+    ("FR", ("프랑스", "france", "french", "paris")),
+    ("AU", ("호주", "australia", "australian", "sydney")),
+    ("CA", ("캐나다", "canada", "canadian", "toronto")),
+    ("SG", ("싱가포르", "singapore")),
+    ("NL", ("네덜란드", "netherlands", "dutch")),
+    ("IT", ("이탈리아", "italy", "italian")),
+    ("ES", ("스페인", "spain", "spanish")),
+    ("BR", ("브라질", "brazil", "brazilian")),
+    ("IN", ("인도", "india", "indian")),
+    ("TW", ("대만", "taiwan", "taiwanese")),
+    ("CH", ("스위스", "switzerland", "swiss")),
+    ("SE", ("스웨덴", "sweden", "swedish")),
+]
+
+
+def is_breach_incident_article(title: str, body: str, origin: str) -> bool:
+    t_lower = (title or "").lower()
+    combined = f"{title} {body[:600]}".lower()
+
+    if any(bad in t_lower for bad in NON_INCIDENT_KEYWORDS):
+        return False
+
+    if origin == "KR":
+        return any(sig in t_lower for sig in KR_INCIDENT_SIGNALS) or (
+            sum(1 for sig in KR_INCIDENT_SIGNALS if sig in combined) >= 2
+        )
+
+    return any(sig in t_lower for sig in GLOBAL_INCIDENT_SIGNALS)
+
+
+def detect_country_iso2(origin: str, title: str, body: str) -> str:
+    combined = f"{title} {body[:500]}".lower()
+
+    if origin == "KR":
+        has_kr = any(k in combined for k in KR_COUNTRY_HINTS)
+        if has_kr:
+            return "KR"
+        for iso2, hints in FOREIGN_COUNTRY_HINTS:
+            if any(h in combined for h in hints):
+                return iso2
+        return "KR"
+
+    if any(k in combined for k in ("south korea", "korean", "seoul", "sk telecom", "kakao", "naver", "samsung", "lg ", "hyundai")):
+        return "KR"
+    for iso2, hints in FOREIGN_COUNTRY_HINTS:
+        if any(h in combined for h in hints):
+            return iso2
+    return "US"
+
+
+def classify_attack_category(title: str, body: str, cve_val: Optional[str]) -> str:
+    text = f"{title} {body[:700]}".lower()
+
+    if any(k in text for k in (
+        "vpn", "방화벽", "firewall", "fortinet", "fortios", "ivanti", "palo alto",
+        "pan-os", "cisco", "juniper", "sonicwall", "citrix", "netscaler", "라우터",
+        "router", "네트워크 장비", "엣지", "edge device", "gateway", "f5", "big-ip", "vmware", "esxi"
+    )):
+        return "엣지·네트워크 장비 취약점"
+
+    if any(k in text for k in (
+        "공급망", "supply chain", "서드파티", "third-party", "협력사", "위탁사", "외주",
+        "오픈소스", "npm", "pypi", "패키지", "라이브러리", "유지보수 업체", "moveit", "msp"
+    )):
+        return "공급망·서드파티 침해"
+
+    if any(k in text for k in (
+        "클라우드", "cloud", "aws", "s3", "azure", "gcp", "버킷", "오구성", "misconfig",
+        "접근통제", "접근 통제", "권한 설정", "공개 설정", "스토리지 노출", "db 노출",
+        "elasticsearch", "mongodb", "firebase", "관리자 페이지 노출", "open database"
+    )):
+        return "클라우드·권한 오구성"
+
+    if any(k in text for k in (
+        "피싱", "phishing", "스미싱", "크리덴셜", "credential", "계정 탈취", "계정 유출",
+        "비밀번호", "패스워드", "인포스틸러", "infostealer", "토큰 탈취", "세션 탈취",
+        "oauth", "mfa", "사회공학", "social engineering", "사칭", "무차별 대입", "brute force", "내부자"
+    )):
+        return "자격증명 탈취·피싱"
+
+    if any(k in text for k in (
+        "랜섬웨어", "ransomware", "다중갈취", "extortion", "lockbit", "akira", "ransomhub",
+        "cl0p", "blackcat", "alphv", "qilin", "medusa", "lynx", "dragonforce", "복호화", "몸값"
+    )):
+        return "랜섬웨어·다중갈취"
+
+    if cve_val or any(k in text for k in (
+        "웹쉘", "webshell", "sql", "xss", "rce", "원격 코드", "취약점", "제로데이", "zero-day",
+        "홈페이지", "웹사이트", "웹서버", "api", "그룹웨어", "erp", "게시판", "개인정보 유출", "해킹"
+    )):
+        return "웹·애플리케이션 취약점"
+
+    return "웹·애플리케이션 취약점"
+
+
+def detect_vendor_from_text(text: str, attack_category: str) -> str:
+    lower = (text or "").lower()
+    for kw, label in KNOWN_VENDORS:
+        if kw in lower:
+            return label
+    fallback_map = {
+        "엣지·네트워크 장비 취약점": "네트워크·VPN 장비",
+        "웹·애플리케이션 취약점": "웹 서비스·DB",
+        "랜섬웨어·다중갈취": "랜섬웨어 침투 (확인 중)",
+        "자격증명 탈취·피싱": "계정·인증 체계",
+        "공급망·서드파티 침해": "서드파티·협력사 솔루션",
+        "클라우드·권한 오구성": "클라우드 스토리지·IAM",
+    }
+    return fallback_map.get(attack_category, "확인 중")
+
+
+def detect_verification_status(text: str) -> str:
+    lower = (text or "").lower()
+    if any(k in lower for k in (
+        "개보위", "개인정보보호위원회", "과징금", "과태료", "kisa", "공식 발표", "공식 확인",
+        "사과문", "공지", "신고", "confirms", "discloses", "sec filing", "cisa", "advisory", "official"
+    )):
+        return "공식 확인"
+    if any(k in lower for k in (
+        "다크웹", "해커 주장", "유출 사이트", "해커 포럼", "판매 글", "claims", "leak site", "dark web"
+    )):
+        return "해커 주장"
+    return "언론 보도"
+
+
+def detect_exposed_data(text: str) -> List[str]:
+    lower = (text or "").lower()
+    found: List[str] = []
+    if any(k in lower for k in ("개인정보", "고객정보", "회원정보", "주민번호", "연락처", "pii", "personal", "customer")):
+        found.append("PII")
+    if any(k in lower for k in ("계정", "비밀번호", "패스워드", "토큰", "api 키", "credential", "password", "login")):
+        found.append("Credentials")
+    if any(k in lower for k in ("의료", "환자", "진료", "병원", "patient", "medical", "phi", "health")):
+        found.append("PHI")
+    if any(k in lower for k in ("금융", "카드", "계좌", "결제", "payment", "credit card", "bank")):
+        found.append("PCI")
+    if any(k in lower for k in ("소스코드", "기밀", "설계도", "기술", "source code", "internal", "intellectual")):
+        found.append("IP")
+    return found or ["PII"]
+
+
+def detect_ttps(attack_category: str, cve_val: Optional[str]) -> List[str]:
+    base_map = {
+        "엣지·네트워크 장비 취약점": ["T1190", "T1133"],
+        "웹·애플리케이션 취약점": ["T1190", "T1505.003"],
+        "랜섬웨어·다중갈취": ["T1486", "T1041"],
+        "자격증명 탈취·피싱": ["T1566", "T1078"],
+        "공급망·서드파티 침해": ["T1195", "T1199"],
+        "클라우드·권한 오구성": ["T1530", "T1078.004"],
+    }
+    ttps = list(base_map.get(attack_category, ["T1190"]))
+    if cve_val and "T1190" not in ttps:
+        ttps.insert(0, "T1190")
+    return ttps[:4]
+
+
+def extract_company_name(title: str, origin: str) -> str:
+    # 말머리 태그([단독], [속보], (종합) 등) 제거
+    cleaned = re.sub(r"^\s*(\[[^\]]+\]|\([^)]+\)|【[^】]+】)\s*", "", title or "").strip()
+    cleaned = re.sub(r"\s*['\"‘’“”]\s*", " ", cleaned).strip()
+
+    if origin == "KR":
+        # 1) 국내 주요 기관/기업 접미사 패턴 매칭
+        suffix_pat = re.compile(
+            r"([가-힣A-Za-z0-9&·]{2,16}"
+            r"(?:은행|증권|카드|보험|캐피탈|저축은행|병원|의료원|대학교|대학|전자|통신|텔레콤|모바일|"
+            r"페이|커머스|마켓|그룹|물산|건설|항공|공항|공사|공단|시청|구청|도청|교육청|센터|재단|"
+            r"협회|제약|바이오|솔루션|시스템|네트웍스|소프트|게임즈|백화점|마트|코리아|홀딩스|택배|로지스|연구원|진흥원))"
+        )
+        m = suffix_pat.search(cleaned)
+        if m:
+            return m.group(1).strip()
+
+        # 2) 침해/유출 핵심어 앞의 주어 추출
+        split_m = re.split(
+            r"(?:에서|의|측|고객|회원|개인정보|정보유출|정보 유출|해킹|랜섬웨어|침해사고|침해|과징금|홈페이지|서버)",
+            cleaned,
+            maxsplit=1,
+        )
+        if split_m and split_m[0].strip():
+            cand = split_m[0].strip(" ,·:;-")
+            cand = re.sub(r"(?:은|는|이|가|도|에|을|를)$", "", cand).strip()
+            if 2 <= len(cand) <= 24:
+                return cand
+
+        return cleaned[:24].strip() + ("…" if len(cleaned) > 24 else "")
+
+    # GLOBAL: 침해 동사 앞의 조직/기업명 추출
+    verb_split = re.split(
+        r"\b(?:discloses|confirms|suffers|hit by|breached|hacked|warns|reports|says|data breach|ransomware|cyberattack)\b",
+        cleaned,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )
+    if verb_split and verb_split[0].strip():
+        cand = verb_split[0].strip(" ,:;-")
+        if 2 <= len(cand) <= 32:
+            return cand
+
+    return cleaned[:28].strip() + ("…" if len(cleaned) > 28 else "")
+
+
+# ==============================================================================
+# 4. SQLite 데이터베이스 저장소 계층
 # ==============================================================================
 class BreachDatabase:
     def __init__(self, db_path: Path) -> None:
@@ -478,6 +798,18 @@ class BreachDatabase:
         with self._connect() as conn:
             return {r["id"] for r in conn.execute("SELECT id FROM cves").fetchall()}
 
+    def get_existing_incident_urls(self) -> set[str]:
+        with self._connect() as conn:
+            rows = conn.execute("SELECT source_url FROM incidents WHERE source_url IS NOT NULL").fetchall()
+            return {r["source_url"] for r in rows if r["source_url"]}
+
+    def get_recent_news_rows(self, limit: int = 80) -> List[Dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM news ORDER BY published_at DESC LIMIT ?", (limit,)
+            ).fetchall()
+            return [dict(r) for r in rows]
+
     def is_empty(self) -> bool:
         with self._connect() as conn:
             inc_cnt = conn.execute("SELECT COUNT(*) FROM incidents").fetchone()[0]
@@ -485,7 +817,6 @@ class BreachDatabase:
             return inc_cnt == 0 and news_cnt == 0
 
     def bootstrap_from_json(self, json_path: Path) -> None:
-        """SQLite DB가 비어 있을 때 기존 data/breach_data.json 데이터를 복원해 누적 유지."""
         if not json_path.exists():
             return
         try:
@@ -515,7 +846,7 @@ class BreachDatabase:
                         "lat": float(inc.get("lat", 38.90)),
                         "lon": float(inc.get("lon", -77.03)),
                         "industry": inc.get("industry") or "IT·클라우드",
-                        "attackCategory": inc.get("attackCategory") or "랜섬웨어·다중갈취",
+                        "attackCategory": inc.get("attackCategory") or "웹·애플리케이션 취약점",
                         "vendor": inc.get("vendor") or "확인 중",
                         "verification": inc.get("verification") or "언론 보도",
                     }
@@ -753,7 +1084,6 @@ class BreachDatabase:
             }
 
     def checkpoint(self) -> None:
-        """Git 커밋 전 SQLite WAL 로그를 메인 DB 파일로 병합."""
         with self._write_lock, self._connect() as conn:
             conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
 
@@ -871,7 +1201,7 @@ class BreachDatabase:
 
         return {
             "meta": {
-                "version": "4.6",
+                "version": "4.7",
                 "storage": "sqlite",
                 "dbPath": str(self.db_path),
                 "generatedAt": latest_sync["finished_at"] if latest_sync else None,
@@ -894,7 +1224,7 @@ class BreachDatabase:
 
 
 # ==============================================================================
-# 4. 위협 피드 수집기 & LLM 정형화 엔진
+# 5. 위협 피드 수집기 & LLM/규칙 기반 정형화 엔진
 # ==============================================================================
 class ThreatFeedCollector:
     def __init__(self, nvd_api_key: Optional[str] = None) -> None:
@@ -994,7 +1324,7 @@ class ThreatFeedCollector:
             logger.warning("NVD 상세 파싱 실패 (%s): %s", cve_id, e)
             return {}
 
-    def fetch_ransomware_victims(self, limit: int = 15) -> List[Dict[str, Any]]:
+    def fetch_ransomware_victims(self, limit: int = 12) -> List[Dict[str, Any]]:
         raw, status, ms = http_request(FEED_URLS["ransomware_live"])
         if not raw or status != 200:
             self._record_health("Ransomware.live", False, ms, 0)
@@ -1011,7 +1341,7 @@ class ThreatFeedCollector:
             self._record_health("Ransomware.live", False, ms, 0)
             return []
 
-    def fetch_all_rss(self, per_source_limit: int = 12) -> List[Dict[str, Any]]:
+    def fetch_all_rss(self, per_source_limit: int = 15) -> List[Dict[str, Any]]:
         collected: List[Dict[str, Any]] = []
         seen_urls: set[str] = set()
         kr_count = 0
@@ -1028,9 +1358,10 @@ class ThreatFeedCollector:
                 root = ET.fromstring(decode_xml_bytes(raw))
                 items = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
                 for node in items[:per_source_limit]:
-                    title = clean_html_text(
+                    raw_title = clean_html_text(
                         node.findtext("title") or node.findtext("{http://www.w3.org/2005/Atom}title")
                     )
+                    title, real_source = split_google_news_title(raw_title, src["name"])
                     atom_link = node.find("{http://www.w3.org/2005/Atom}link")
                     link = (
                         node.findtext("link")
@@ -1051,7 +1382,7 @@ class ThreatFeedCollector:
                         entries.append(
                             {
                                 "origin": src["origin"],
-                                "source": src["name"],
+                                "source": real_source,
                                 "title": title,
                                 "url": link,
                                 "rawSummary": desc[:1600],
@@ -1062,7 +1393,7 @@ class ThreatFeedCollector:
                 logger.warning("RSS 파싱 실패 (%s): %s", src["name"], e)
             return src, entries, ms
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
             for src, entries, ms in ex.map(_fetch_one, RSS_SOURCES):
                 unique_entries = []
                 for entry in entries:
@@ -1143,7 +1474,9 @@ class ThreatLLMEnricher:
         if self.provider in ("gemini", "openai"):
             system_prompt = (
                 "당신은 사이버보안 위협 인텔리전스(CTI) 분석가입니다. "
-                "제공된 기사를 분석해 지정된 JSON 형식으로만 응답하고 해외 기사는 자연스러운 한국어로 번역하세요."
+                "제공된 기사를 분석해 지정된 JSON 형식으로만 응답하고 해외 기사는 자연스러운 한국어로 번역하세요. "
+                "특정 기업·기관·서비스의 해킹, 개인정보 유출, 랜섬웨어, 과징금, 취약점 침해사고라면 반드시 is_company_incident를 true로 설정하고 "
+                "6대 attackCategory 중 실제 공격 원인과 가장 정확한 항목을 고르세요."
             )
             user_prompt = json.dumps(
                 {
@@ -1166,8 +1499,8 @@ class ThreatLLMEnricher:
                         "cve": "대표 CVE-YYYY-NNNNN 또는 null",
                         "is_company_incident": "특정 기업/기관의 실제 침해사고면 true",
                         "incident": {
-                            "company": "피해 기업명 또는 null",
-                            "country_iso2": "2자리 국가코드",
+                            "company": "피해 기업 또는 기관명 (없으면 null)",
+                            "country_iso2": "2자리 국가코드 (국내 사고면 KR)",
                             "industry": "allowed_industries 중 1개",
                             "attackCategory": "allowed_attack_categories 중 1개",
                             "vendor": "악용 벤더/제품명",
@@ -1217,16 +1550,16 @@ class ThreatLLMEnricher:
             inc_raw = llm_res["incident"]
             company = (inc_raw.get("company") or "").strip()
             if company and company.lower() not in ("null", "none", "unknown", "미상"):
-                iso2 = (inc_raw.get("country_iso2") or ("KR" if not is_global else "US")).upper()
+                iso2 = (inc_raw.get("country_iso2") or detect_country_iso2(article["origin"], article["title"], article["rawSummary"])).upper()
                 incident_obj = build_incident_record(
                     company=company,
                     country_iso2=iso2,
                     pub_dt=pub_dt,
-                    industry=inc_raw.get("industry") or "IT·클라우드",
-                    attack_category=inc_raw.get("attackCategory") or "웹·애플리케이션 취약점",
-                    vendor=inc_raw.get("vendor") or "확인 중",
+                    industry=inc_raw.get("industry") or map_industry_keyword(f"{article['title']} {article['rawSummary']}"),
+                    attack_category=inc_raw.get("attackCategory") or classify_attack_category(article["title"], article["rawSummary"], cve_val),
+                    vendor=inc_raw.get("vendor") or detect_vendor_from_text(f"{article['title']} {article['rawSummary']}", "웹·애플리케이션 취약점"),
                     cve=cve_val,
-                    verification=inc_raw.get("verification") or "언론 보도",
+                    verification=inc_raw.get("verification") or detect_verification_status(f"{article['title']} {article['rawSummary']}"),
                     threat_actor=inc_raw.get("threatActor") or "미상",
                     ttps=inc_raw.get("ttps") or ["T1190"],
                     exposed_data=inc_raw.get("exposedData") or ["PII"],
@@ -1235,6 +1568,18 @@ class ThreatLLMEnricher:
                     feed_source=article["source"],
                     source_url=article["url"],
                 )
+        elif is_breach_incident_article(article["title"], article["rawSummary"], article["origin"]):
+            incident_obj = extract_incident_heuristic(
+                title=news_item["title"],
+                body=article["rawSummary"],
+                origin=article["origin"],
+                source=article["source"],
+                url=article["url"],
+                pub_dt=pub_dt,
+                summary=news_item["summary"],
+                cve_val=cve_val,
+            )
+
         return {"news": news_item, "incident": incident_obj}
 
     def _heuristic_enrich(self, article: Dict[str, Any], is_global: bool) -> Dict[str, Any]:
@@ -1249,14 +1594,27 @@ class ThreatLLMEnricher:
         elif cve_val or any(k in lower for k in ("zero-day", "제로데이", "취약점", "vulnerability", "rce", "exploit", "kev")):
             news_cat = "취약점·제로데이"
             severity = "CRITICAL" if ("zero-day" in lower or "제로데이" in lower or "rce" in lower) else "HIGH"
-        elif any(k in lower for k in ("breach", "leak", "유출", "개인정보", "exposed")):
+        elif any(k in lower for k in ("breach", "leak", "유출", "개인정보", "exposed", "과징금")):
             news_cat, severity = "개인정보 유출", "HIGH"
         else:
             news_cat, severity = "공급망·계정탈취", "HIGH"
 
         summary_text = article["rawSummary"][:260] + ("..." if len(article["rawSummary"]) > 260 else "")
-        if not summary_text:
+        if not summary_text or summary_text == article["title"]:
             summary_text = article["title"]
+
+        incident_obj = None
+        if is_breach_incident_article(article["title"], article["rawSummary"], article["origin"]):
+            incident_obj = extract_incident_heuristic(
+                title=article["title"],
+                body=article["rawSummary"],
+                origin=article["origin"],
+                source=article["source"],
+                url=article["url"],
+                pub_dt=pub_dt,
+                summary=summary_text,
+                cve_val=cve_val,
+            )
 
         return {
             "news": {
@@ -1275,26 +1633,73 @@ class ThreatLLMEnricher:
                 "cve": cve_val,
                 "checkpoints": [],
             },
-            "incident": None,
+            "incident": incident_obj,
         }
 
 
+def extract_incident_heuristic(
+    title: str,
+    body: str,
+    origin: str,
+    source: str,
+    url: str,
+    pub_dt: datetime,
+    summary: str,
+    cve_val: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    """LLM 없이도 국내/해외 침해사고 뉴스에서 실제 사고 레코드를 정확히 추출."""
+    combined = f"{title} {body}"
+    if not cve_val:
+        cves = CVE_REGEX.findall(combined)
+        cve_val = cves[0].upper() if cves else None
+
+    company = extract_company_name(title, origin)
+    if not company or len(company) < 2:
+        return None
+
+    iso2 = detect_country_iso2(origin, title, body)
+    attack_cat = classify_attack_category(title, body, cve_val)
+    industry = map_industry_keyword(combined)
+    vendor = detect_vendor_from_text(combined, attack_cat)
+    verification = detect_verification_status(combined)
+    exposed_data = detect_exposed_data(combined)
+    ttps = detect_ttps(attack_cat, cve_val)
+
+    return build_incident_record(
+        company=company,
+        country_iso2=iso2,
+        pub_dt=pub_dt,
+        industry=industry,
+        attack_category=attack_cat,
+        vendor=vendor,
+        cve=cve_val,
+        verification=verification,
+        threat_actor="미상",
+        ttps=ttps,
+        exposed_data=exposed_data,
+        summary=summary or title,
+        actions=[],
+        feed_source=source,
+        source_url=url,
+    )
+
+
 # ==============================================================================
-# 5. 레코드 정규화 빌더
+# 6. 레코드 정규화 빌더
 # ==============================================================================
 def map_industry_keyword(raw_sector: str) -> str:
     s = (raw_sector or "").lower()
-    if any(k in s for k in ("finan", "bank", "insur", "pay", "금융", "증권", "은행")):
+    if any(k in s for k in ("finan", "bank", "insur", "pay", "금융", "증권", "은행", "카드", "보험", "캐피탈", "저축은행", "가상자산", "거래소")):
         return "금융"
-    if any(k in s for k in ("manuf", "semi", "auto", "industr", "chem", "제조", "반도체")):
+    if any(k in s for k in ("manuf", "semi", "auto", "industr", "chem", "제조", "반도체", "자동차", "전자", "중공업", "건설", "조선")):
         return "제조·반도체"
-    if any(k in s for k in ("health", "medic", "hosp", "pharma", "bio", "의료", "병원", "바이오")):
+    if any(k in s for k in ("health", "medic", "hosp", "pharma", "bio", "의료", "병원", "의원", "약국", "바이오", "제약")):
         return "의료·바이오"
-    if any(k in s for k in ("retail", "comm", "shop", "food", "유통", "이커머스")):
+    if any(k in s for k in ("retail", "comm", "shop", "food", "유통", "이커머스", "쇼핑", "마켓", "백화점", "마트", "프랜차이즈", "배달")):
         return "유통·이커머스"
-    if any(k in s for k in ("telco", "telecom", "energy", "util", "power", "통신", "인프라", "에너지")):
+    if any(k in s for k in ("telco", "telecom", "energy", "util", "power", "통신", "텔레콤", "인프라", "에너지", "전력", "가스", "공공", "시청", "구청", "대학", "교육")):
         return "통신·인프라"
-    if any(k in s for k in ("logist", "transp", "air", "ship", "freight", "물류", "항공", "해운")):
+    if any(k in s for k in ("logist", "transp", "air", "ship", "freight", "물류", "항공", "공항", "해운", "택배", "운송")):
         return "물류·항공"
     return "IT·클라우드"
 
@@ -1322,7 +1727,7 @@ def build_incident_record(
     )
     scope = "KR" if iso2 == "KR" else "GLOBAL"
     norm_industry = industry if industry in INDUSTRIES else map_industry_keyword(industry)
-    norm_attack = attack_category if attack_category in ATTACK_CATEGORIES else "랜섬웨어·다중갈취"
+    norm_attack = attack_category if attack_category in ATTACK_CATEGORIES else "웹·애플리케이션 취약점"
     norm_verify = verification if verification in VERIFICATION_PRIORITY else "언론 보도"
 
     date_str = pub_dt.astimezone(KST).strftime("%Y-%m-%d")
@@ -1388,7 +1793,7 @@ def convert_ransomware_victim(victim: Dict[str, Any]) -> Optional[Dict[str, Any]
         pub_dt=pub_dt,
         industry=map_industry_keyword(activity),
         attack_category="랜섬웨어·다중갈취",
-        vendor="확인 중 (Ransomware)",
+        vendor="랜섬웨어 침투 (확인 중)",
         cve=cve_val,
         verification="해커 주장",
         threat_actor=group_name,
@@ -1453,16 +1858,16 @@ def build_cve_entry(
 
 
 # ==============================================================================
-# 6. 수집 조율기 (동시 실행 방지 + 30분 스케줄러 + 수동 트리거)
+# 7. 수집 조율기 (동시 실행 방지 + 스케줄러 + 수동 트리거 + 기존 뉴스 소급 추출)
 # ==============================================================================
 class CollectionCoordinator:
     def __init__(
         self,
         db: BreachDatabase,
         output_json_path: Path,
-        interval_minutes: int = 30,
-        max_news: int = 25,
-        max_ransom: int = 20,
+        interval_minutes: int = 15,
+        max_news: int = 30,
+        max_ransom: int = 12,
         max_nvd: int = 4,
     ) -> None:
         self.db = db
@@ -1535,7 +1940,7 @@ class CollectionCoordinator:
                 raw_ransom = collector.fetch_ransomware_victims(limit=self.max_ransom)
 
                 self._set_status(current_step="국내·해외 보안 뉴스 RSS 수집 중...")
-                raw_rss = collector.fetch_all_rss(per_source_limit=12)
+                raw_rss = collector.fetch_all_rss(per_source_limit=15)
 
                 new_incidents: List[Dict[str, Any]] = []
                 for v in raw_ransom:
@@ -1543,18 +1948,49 @@ class CollectionCoordinator:
                     if inc:
                         new_incidents.append(inc)
 
-                self._set_status(current_step=f"신규 기사 정형화 및 번역 중 ({enricher.provider})...")
+                self._set_status(current_step=f"신규 기사 침해사고 추출 및 분류 중 ({enricher.provider})...")
                 existing_news_ids = self.db.get_existing_news_ids()
-                unseen_rss = [
+                unseen_all = [
                     art for art in raw_rss if stable_id("NEWS", art["url"]) not in existing_news_ids
-                ][: self.max_news]
+                ]
+                # 국내(KR)와 해외(GLOBAL) 뉴스가 균형 있게 처리되도록 우선 배분
+                kr_unseen = [a for a in unseen_all if a["origin"] == "KR"]
+                gl_unseen = [a for a in unseen_all if a["origin"] != "KR"]
+                half = max(1, self.max_news // 2)
+                selected_rss = kr_unseen[:half] + gl_unseen[: self.max_news - len(kr_unseen[:half])]
+                if len(selected_rss) < self.max_news:
+                    rem = self.max_news - len(selected_rss)
+                    selected_rss += kr_unseen[half : half + rem]
 
                 new_news: List[Dict[str, Any]] = []
-                for art in unseen_rss:
+                for art in selected_rss:
                     enriched = enricher.enrich_news_article(art)
                     new_news.append(enriched["news"])
                     if enriched["incident"]:
                         new_incidents.append(enriched["incident"])
+
+                # 이미 DB에 저장된 최근 국내/해외 뉴스 중 침해사고로 미추출된 기사도 소급 반영
+                existing_inc_urls = self.db.get_existing_incident_urls()
+                for row in self.db.get_recent_news_rows(limit=80):
+                    url = row.get("url") or ""
+                    if not url or url in existing_inc_urls:
+                        continue
+                    title = row.get("title") or ""
+                    body = row.get("full_ko") or row.get("summary") or ""
+                    origin = row.get("origin") or "GLOBAL"
+                    if is_breach_incident_article(title, body, origin):
+                        backfilled = extract_incident_heuristic(
+                            title=title,
+                            body=body,
+                            origin=origin,
+                            source=row.get("source") or "CTI",
+                            url=url,
+                            pub_dt=parse_rfc_date(row.get("published_at")),
+                            summary=row.get("summary") or title,
+                            cve_val=row.get("cve"),
+                        )
+                        if backfilled:
+                            new_incidents.append(backfilled)
 
                 incidents_added = 0
                 news_added = 0
@@ -1615,9 +2051,10 @@ class CollectionCoordinator:
                     payload = self.db.export_payload()
 
                 logger.info(
-                    "[%s] 수집 완료 -> 신규 사고 +%d건, 신규 뉴스 +%d건 (%.2f초) | generatedAt=%s",
+                    "[%s] 수집 완료 -> 신규 사고 +%d건 (국내 총 %d건), 신규 뉴스 +%d건 (%.2f초) | generatedAt=%s",
                     trigger_type.upper(),
                     incidents_added,
+                    payload["meta"]["counts"]["incidentsKR"],
                     news_added,
                     elapsed,
                     finished_at,
@@ -1676,7 +2113,7 @@ class CollectionCoordinator:
 
 
 # ==============================================================================
-# 7. 내장 웹 서버 & REST API 핸들러 (`--serve`)
+# 8. 내장 웹 서버 & REST API 핸들러 (`--serve`)
 # ==============================================================================
 def create_request_handler(coordinator: CollectionCoordinator, web_root: Path):
     class BreachPulseHandler(BaseHTTPRequestHandler):
@@ -1771,20 +2208,20 @@ def init_github_actions_files() -> None:
 
 
 # ==============================================================================
-# 8. CLI 엔트리포인트
+# 9. CLI 엔트리포인트
 # ==============================================================================
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="BreachPulse v4.6 - SQLite DB 기반 자동/수동 위협 인텔리전스 수집기 & 웹 서버"
+        description="BreachPulse v4.7 - SQLite DB 기반 자동/수동 위협 인텔리전스 수집기 & 웹 서버"
     )
     parser.add_argument("--db", type=Path, default=Path("data/breach_pulse.db"), help="SQLite DB 파일 경로")
     parser.add_argument("--output", type=Path, default=Path("data/breach_data.json"), help="정적 내보내기 JSON 경로")
     parser.add_argument("--serve", action="store_true", help="웹 포털 + SQLite 조회 API + 수동 수집 API 서버 실행")
     parser.add_argument("--host", type=str, default="127.0.0.1", help="서버 바인드 호스트 (기본: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="서버 포트 (기본: 8000)")
-    parser.add_argument("--interval", type=int, default=30, help="서버 모드 자동 수집 주기(분, 기본: 30)")
-    parser.add_argument("--max-news", type=int, default=25, help="1회 실행 최대 신규 뉴스 처리 수")
-    parser.add_argument("--max-ransom", type=int, default=20, help="1회 실행 최대 랜섬웨어 피해 수")
+    parser.add_argument("--interval", type=int, default=15, help="서버 모드 자동 수집 주기(분, 기본: 15)")
+    parser.add_argument("--max-news", type=int, default=30, help="1회 실행 최대 신규 뉴스 처리 수")
+    parser.add_argument("--max-ransom", type=int, default=12, help="1회 실행 최대 랜섬웨어 피해 수")
     parser.add_argument("--max-nvd", type=int, default=4, help="1회 실행 최대 NVD API 상세 조회 수")
     parser.add_argument("--dry-run", action="store_true", help="DB/파일 저장 없이 수집만 테스트")
     parser.add_argument("--init-github", action="store_true", help="GitHub Actions 워크플로우 생성")
@@ -1813,7 +2250,7 @@ def main() -> int:
             handler_cls = create_request_handler(coordinator, Path.cwd())
             server = ThreadingHTTPServer((args.host, args.port), handler_cls)
             logger.info("=" * 64)
-            logger.info("BreachPulse v4.6 서버 실행 중: http://%s:%d", args.host, args.port)
+            logger.info("BreachPulse v4.7 서버 실행 중: http://%s:%d", args.host, args.port)
             logger.info("SQLite DB 경로: %s | 자동 수집 주기: %d분", args.db, args.interval)
             logger.info("종료하려면 Ctrl+C를 누르세요.")
             logger.info("=" * 64)
