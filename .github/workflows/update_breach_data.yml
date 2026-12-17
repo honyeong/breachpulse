@@ -7,8 +7,8 @@ on:
       - "data/breach_data.json"
       - "data/breach_pulse.db"
   schedule:
-    # 매시 13분, 43분 실행 (:00/:30 정각 혼잡으로 인한 GitHub Actions 스케줄 누락·지연 방지)
-    - cron: "13,43 * * * *"
+    # 5분 주기 실행 (참고: GitHub 무료 플랜 특성상 실제 실행은 5~15분 지연될 수 있음)
+    - cron: "*/5 * * * *"
   workflow_dispatch: # 웹페이지 또는 Actions 탭에서 수동 실행 지원
 
 permissions:
@@ -22,12 +22,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 1단계: 실제 위협 데이터 수집 -> SQLite/JSON 커밋 -> Pages 아티팩트 업로드
+  # 1단계: 실제 위협 데이터 수집 -> 충돌 없는 커밋/푸시 -> Pages 아티팩트 업로드
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout latest main branch
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -43,17 +46,47 @@ jobs:
           python breach_pulse_pipeline.py --db data/breach_pulse.db --output data/breach_data.json --max-news 25 --max-ransom 20 --max-nvd 4
           python -c "import json; d=json.load(open('data/breach_data.json', encoding='utf-8')); print('Updated generatedAt:', d['meta'].get('generatedAt'), '| counts:', d['meta'].get('counts'))"
 
-      - name: Commit and push updated DB and JSON feed
+      - name: Commit and push updated DB and JSON feed (conflict-free)
         run: |
           git config --local user.name "BreachPulse Bot"
           git config --local user.email "bot@breachpulse.local"
-          git add data/breach_pulse.db data/breach_data.json
-          if git diff --staged --quiet; then
-            echo "No new threat intelligence changes to commit."
-          else
+
+          # 방금 생성한 DB/JSON을 임시 백업해 두고, 원격 최신 main 위에 충돌 없이 반영
+          rm -rf /tmp/bp_sync
+          mkdir -p /tmp/bp_sync
+          [ -f data/breach_pulse.db ] && cp data/breach_pulse.db /tmp/bp_sync/breach_pulse.db
+          [ -f data/breach_data.json ] && cp data/breach_data.json /tmp/bp_sync/breach_data.json
+
+          PUSHED=false
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p data
+            [ -f /tmp/bp_sync/breach_pulse.db ] && cp /tmp/bp_sync/breach_pulse.db data/breach_pulse.db
+            [ -f /tmp/bp_sync/breach_data.json ] && cp /tmp/bp_sync/breach_data.json data/breach_data.json
+
+            git add data/breach_pulse.db data/breach_data.json
+            if git diff --staged --quiet; then
+              echo "No new threat intelligence changes to commit."
+              PUSHED=true
+              break
+            fi
+
             git commit -m "chore(cti): sync SQLite DB & JSON [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-            git pull --rebase --autostash origin main
-            git push
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt"
+              PUSHED=true
+              break
+            fi
+
+            echo "Push rejected on attempt $attempt, retrying after rebase-free reset..."
+            sleep 3
+          done
+
+          rm -rf /tmp/bp_sync
+          if [ "$PUSHED" != "true" ]; then
+            echo "ERROR: Failed to push after 3 attempts."
+            exit 1
           fi
 
       - name: Stage static site files for GitHub Pages
@@ -100,7 +133,7 @@ jobs:
             if [ "${COUNT:-0}" -ge 1 ]; then
               break
             fi
-            sleep 5
+            sleep 3
           done
 
       - name: Deploy to GitHub Pages
