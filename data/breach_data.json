@@ -3,13 +3,13 @@
     "version": "4.7",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-17T13:22:18.194218+09:00",
+    "generatedAt": "2026-12-17T13:23:54.563958+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 4.21,
+    "elapsedSeconds": 3.93,
     "counts": {
-      "incidentsTotal": 152,
-      "incidentsLast24h": 124,
-      "incidentsKR": 30,
+      "incidentsTotal": 154,
+      "incidentsLast24h": 125,
+      "incidentsKR": 31,
       "cvesTotal": 38,
       "newsTotal": 200
     },
@@ -17,35 +17,47 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 253,
+        "latencyMs": 126,
         "collected": 1850
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 972,
+        "latencyMs": 813,
         "collected": 12
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2691,
+        "latencyMs": 2739,
         "collected": 45
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 507,
+        "latencyMs": 1293,
         "collected": 90
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 239,
+        "latencyMs": 132,
         "collected": 28
       }
     ],
     "syncHistory": [
+      {
+        "id": 22,
+        "startedAt": "2026-12-17T13:23:50.630367+09:00",
+        "finishedAt": "2026-12-17T13:23:54.563958+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 3.93,
+        "incidentsAdded": 2,
+        "newsAdded": 3,
+        "error": null
+      },
       {
         "id": 21,
         "startedAt": "2026-12-17T13:22:13.984489+09:00",
@@ -152,18 +164,6 @@
         "elapsedSeconds": 7.2,
         "incidentsAdded": 2,
         "newsAdded": 20,
-        "error": null
-      },
-      {
-        "id": 12,
-        "startedAt": "2026-12-17T08:35:52.545040+09:00",
-        "finishedAt": "2026-12-17T08:36:02.934956+09:00",
-        "triggerType": "cli",
-        "status": "SUCCESS",
-        "llmProvider": "heuristic",
-        "elapsedSeconds": 10.39,
-        "incidentsAdded": 20,
-        "newsAdded": 25,
         "error": null
       }
     ]
@@ -3685,6 +3685,45 @@
       "actions": []
     },
     {
+      "id": "INC-89AE52EF",
+      "dedupKey": "skt:2026-12",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T07:03:23+00:00",
+      "hoursAgo": 21,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "SKT",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "공식 확인",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "뉴스임팩트",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE85TmM2ODVvZGtUS3h5RXBpZ3V0aktEOFR2M3ExT09MZW40SFRYb2NSVnlweW5kWWhsdlRmWHJCY3BHaldwNnNIUEc0SkRZNzAyM24zbGdRb1ZUUVlzdF9mdDBLQ1d1dGlNa2FNSUJEUDgwZw?oc=5",
+      "summary": "SKT 개인정보 유출 과징금 소송…개보위 심의 공정성 쟁점 뉴스임팩트",
+      "timeline": [
+        "2026-12-16 [뉴스임팩트] 침해사고 최초 수집",
+        "2026-12-16 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
+      ],
+      "actions": []
+    },
+    {
       "id": "INC-31EDDB1D",
       "dedupKey": "grupoprilux:2026-12",
       "date": "2026-12-16",
@@ -5431,7 +5470,7 @@
       "dedupKey": "databreachcompromisesinfo:2026-12",
       "date": "2026-12-15",
       "publishedAt": "2026-12-14T20:23:00+00:00",
-      "hoursAgo": 55,
+      "hoursAgo": 56,
       "scope": "GLOBAL",
       "country": "영국",
       "isoNum": "826",
@@ -5566,7 +5605,9 @@
       "threatActor": "미상",
       "ttps": [
         "T1190",
-        "T1505.003"
+        "T1505.003",
+        "T1195",
+        "T1199"
       ],
       "exposedData": [
         "PII"
@@ -5580,7 +5621,8 @@
       "timeline": [
         "2026-12-14 [보안뉴스] 침해사고 최초 수집",
         "2026-12-14 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)",
-        "2026-12-14 [디일렉] 후속 정보 병합"
+        "2026-12-14 [디일렉] 후속 정보 병합",
+        "2026-12-14 [AI타임스] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -5895,6 +5937,45 @@
       "timeline": [
         "2026-12-12 [보안뉴스] 침해사고 최초 수집",
         "2026-12-12 SQLite DB 저장 및 자동 분류 (클라우드·권한 오구성)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-69E7FAAC",
+      "dedupKey": "mcminnville:2026-12",
+      "date": "2026-12-12",
+      "publishedAt": "2026-12-12T02:44:00+00:00",
+      "hoursAgo": 121,
+      "scope": "GLOBAL",
+      "country": "미국",
+      "isoNum": "840",
+      "lat": 38.9,
+      "lon": -77.03,
+      "company": "McMinnville",
+      "industry": "IT·클라우드",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": false,
+      "pipc72h": false,
+      "regulator": "US CISA",
+      "feedSource": "KPTV",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQU3dmQUFZemVEZGNZcGQzakxiNW5iMGczRlBxOGVHdUk4RGpZNVhBM2JuLUZaOUYyTWRFTjI5MHlfN0hHTnZxRXJ5Wk56Z0V2cG1KZEdBcWhPOU5qOVhXN05yc2F1UHp1cGlGanZmUFFuNmhSU1RURVZqQTZDdDRTS3NyeDJtTXRRYW1yTkMxVmdLME9RWGVrSV9JYnLSAbABQVVfeXFMUGhadzcyMHd1SmVCYW1oYU8zVThFOFlCWWlyUmJjSjREQi1ieEZzYXNTbkR4SHhVRUxLcUM0VGk3VVBrRTJOLTU4WnJVeGIwbGxWdU1HNlVWYkx3RE9WaVJKSnBpRUJIX0RwU2MtUFpIV3ZQeVR0WWYwUG02TTZEZm1oZ3BWMWh2d3V6c1VVdEx2V0w1RzBLM2lzOWhhc1VKNF9mZ0VFbTBMdUwtWHduRGY?oc=5",
+      "summary": "McMinnville data breach exposes growing reach of cybercrime in Oregon KPTV",
+      "timeline": [
+        "2026-12-12 [KPTV] 침해사고 최초 수집",
+        "2026-12-12 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
       ],
       "actions": []
     },
@@ -7337,7 +7418,7 @@
       "origin": "KR",
       "source": "구글뉴스(국내보안)",
       "publishedAt": "2026-12-17T03:40:20+00:00",
-      "timeAgo": "41분 전",
+      "timeAgo": "43분 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE14OWJraEcyNnRyY25LaUY4eFpacFFhb0lNN2RpbDRNTWdhQXRtNWtPcWw2LVk3TnBobjcxZzNTSWpJYW9fTFA0eDc3TXFVdnNDbkhPYVF1SjhKbWRldFFQei12TlY5YllUT1hpRA?oc=5",
@@ -7473,7 +7554,7 @@
       "origin": "GLOBAL",
       "source": "Dark Reading",
       "publishedAt": "2026-12-16T22:23:17+00:00",
-      "timeAgo": "5시간 전",
+      "timeAgo": "6시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks",
@@ -8170,7 +8251,7 @@
       "origin": "GLOBAL",
       "source": "SecurityWeek",
       "publishedAt": "2026-12-16T14:22:28+00:00",
-      "timeAgo": "13시간 전",
+      "timeAgo": "14시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
@@ -8510,7 +8591,7 @@
       "origin": "KR",
       "source": "데일리시큐",
       "publishedAt": "2026-12-16T12:23:31+00:00",
-      "timeAgo": "15시간 전",
+      "timeAgo": "16시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210272",
@@ -8893,6 +8974,23 @@
       "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] A newly identified Iran-aligned threat group has been observed targeting an Israeli company with military ties using a Rust-based Unified Extensible Firmware Interface (UEFI) wiper called RandReaper with an aim to render systems inoperable. According to ESET, ...",
       "fullEn": "A newly identified Iran-aligned threat group has been observed targeting an Israeli company with military ties using a Rust-based Unified Extensible Firmware Interface (UEFI) wiper called RandReaper with an aim to render systems inoperable. According to ESET, the target of the attack was an Israeli construction and device manufacturing company with connections to the defense industry. The",
       "impact": "공급망·계정탈취 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
+      "id": "NEWS-30556A00",
+      "origin": "KR",
+      "source": "뉴스임팩트",
+      "publishedAt": "2026-12-16T07:03:23+00:00",
+      "timeAgo": "21시간 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE85TmM2ODVvZGtUS3h5RXBpZ3V0aktEOFR2M3ExT09MZW40SFRYb2NSVnlweW5kWWhsdlRmWHJCY3BHaldwNnNIUEc0SkRZNzAyM24zbGdRb1ZUUVlzdF9mdDBLQ1d1dGlNa2FNSUJEUDgwZw?oc=5",
+      "title": "SKT 개인정보 유출 과징금 소송…개보위 심의 공정성 쟁점",
+      "summary": "SKT 개인정보 유출 과징금 소송…개보위 심의 공정성 쟁점 뉴스임팩트",
+      "fullKo": "SKT 개인정보 유출 과징금 소송…개보위 심의 공정성 쟁점 뉴스임팩트",
+      "fullEn": null,
+      "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     },
@@ -10508,23 +10606,6 @@
       "fullKo": "[원문 요약 · GEMINI_API_KEY 설정 시 자동 한글 번역 지원] The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
       "fullEn": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
       "impact": "취약점·제로데이 대응 대상 자산",
-      "cve": null,
-      "checkpoints": []
-    },
-    {
-      "id": "NEWS-A6A896D8",
-      "origin": "KR",
-      "source": "구글뉴스(국내보안)",
-      "publishedAt": "2026-12-14T22:20:10+00:00",
-      "timeAgo": "2일 전",
-      "category": "개인정보 유출",
-      "severity": "HIGH",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5VVU9pLXRtUUFUbjhaNEtRZVdtQXhvQkdWUUVRZ0FJd09rR2NSUFBDSERRM1dDX1lBMVJPT2h1MUMwTURsV3BGcW9YVWJya2tSWFluanNOb055cmZfRVVUQ0dZQ2JKdG8?oc=5",
-      "title": "법무부마저 해킹에 뚫렸다…외국인 1만2000명 개인정보 유출 - 지이코노미",
-      "summary": "법무부마저 해킹에 뚫렸다…외국인 1만2000명 개인정보 유출 지이코노미",
-      "fullKo": "법무부마저 해킹에 뚫렸다…외국인 1만2000명 개인정보 유출 지이코노미",
-      "fullEn": null,
-      "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     }
