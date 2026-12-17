@@ -3,13 +3,13 @@
     "version": "4.7",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-17T13:41:09.114215+09:00",
+    "generatedAt": "2026-12-17T13:41:35.571305+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 4.16,
+    "elapsedSeconds": 3.49,
     "counts": {
-      "incidentsTotal": 155,
-      "incidentsLast24h": 126,
-      "incidentsKR": 31,
+      "incidentsTotal": 156,
+      "incidentsLast24h": 127,
+      "incidentsKR": 32,
       "cvesTotal": 38,
       "newsTotal": 200
     },
@@ -17,35 +17,47 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 169,
+        "latencyMs": 335,
         "collected": 1850
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 824,
+        "latencyMs": 1042,
         "collected": 12
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2990,
-        "collected": 30
+        "latencyMs": 1946,
+        "collected": 45
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 463,
+        "latencyMs": 693,
         "collected": 90
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 98,
+        "latencyMs": 93,
         "collected": 28
       }
     ],
     "syncHistory": [
+      {
+        "id": 25,
+        "startedAt": "2026-12-17T13:41:32.080749+09:00",
+        "finishedAt": "2026-12-17T13:41:35.571305+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 3.49,
+        "incidentsAdded": 1,
+        "newsAdded": 1,
+        "error": null
+      },
       {
         "id": 24,
         "startedAt": "2026-12-17T13:41:04.952373+09:00",
@@ -152,18 +164,6 @@
         "elapsedSeconds": 4.44,
         "incidentsAdded": 0,
         "newsAdded": 0,
-        "error": null
-      },
-      {
-        "id": 15,
-        "startedAt": "2026-12-17T11:32:15.949171+09:00",
-        "finishedAt": "2026-12-17T11:32:18.845459+09:00",
-        "triggerType": "cli",
-        "status": "SUCCESS",
-        "llmProvider": "heuristic",
-        "elapsedSeconds": 2.9,
-        "incidentsAdded": 2,
-        "newsAdded": 6,
         "error": null
       }
     ]
@@ -409,6 +409,45 @@
       "timeline": [
         "2026-12-17 [데일리시큐] 침해사고 최초 수집",
         "2026-12-17 SQLite DB 저장 및 자동 분류 (공급망·서드파티 침해)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "INC-EFCC1431",
+      "dedupKey": "우리은행:2026-12",
+      "date": "2026-12-17",
+      "publishedAt": "2026-12-17T04:05:55+00:00",
+      "hoursAgo": 0,
+      "scope": "KR",
+      "country": "대한민국",
+      "isoNum": "410",
+      "lat": 37.56,
+      "lon": 126.97,
+      "company": "우리은행",
+      "industry": "금융",
+      "attackCategory": "웹·애플리케이션 취약점",
+      "vendor": "웹 서비스·DB",
+      "cve": null,
+      "verification": "언론 보도",
+      "dwellDays": 4,
+      "tteDays": null,
+      "threatActor": "미상",
+      "ttps": [
+        "T1190",
+        "T1505.003"
+      ],
+      "exposedData": [
+        "PII"
+      ],
+      "kisaAlert": true,
+      "pipc72h": true,
+      "regulator": "KISA·개보위",
+      "feedSource": "연합뉴스",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DSmtRampUbG9yZUZZYVpfeVZCcnVUNkUyMnEwYjAtZG4zcWUzeFp5Wm16MWlWWGhsUUY1eTFKQ1pSSTMxalpCRHdWektXY0lZajdrckRXMThGdlnSAWBBVV95cUxPSXZFazQ2eEs0NXcxamcxVG04ejNrc1dCaUFfc2JmQ0ROMm1RVXVCQUJtNUgxY2tFNWpINXhtZm04VExWVEJkYUwxTEdZTy16c3lPdWpRYzVOTlB0VXBsSU8?oc=5",
+      "summary": "우리은행도 AI 해킹피해…개인정보 1만4천건 유출(종합) 연합뉴스",
+      "timeline": [
+        "2026-12-17 [연합뉴스] 침해사고 최초 수집",
+        "2026-12-17 SQLite DB 저장 및 자동 분류 (웹·애플리케이션 취약점)"
       ],
       "actions": []
     },
@@ -7490,6 +7529,23 @@
       "checkpoints": []
     },
     {
+      "id": "NEWS-7B187634",
+      "origin": "KR",
+      "source": "연합뉴스",
+      "publishedAt": "2026-12-17T04:05:55+00:00",
+      "timeAgo": "35분 전",
+      "category": "개인정보 유출",
+      "severity": "HIGH",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DSmtRampUbG9yZUZZYVpfeVZCcnVUNkUyMnEwYjAtZG4zcWUzeFp5Wm16MWlWWGhsUUY1eTFKQ1pSSTMxalpCRHdWektXY0lZajdrckRXMThGdlnSAWBBVV95cUxPSXZFazQ2eEs0NXcxamcxVG04ejNrc1dCaUFfc2JmQ0ROMm1RVXVCQUJtNUgxY2tFNWpINXhtZm04VExWVEJkYUwxTEdZTy16c3lPdWpRYzVOTlB0VXBsSU8?oc=5",
+      "title": "우리은행도 AI 해킹피해…개인정보 1만4천건 유출(종합)",
+      "summary": "우리은행도 AI 해킹피해…개인정보 1만4천건 유출(종합) 연합뉴스",
+      "fullKo": "우리은행도 AI 해킹피해…개인정보 1만4천건 유출(종합) 연합뉴스",
+      "fullEn": null,
+      "impact": "개인정보 유출 대응 대상 자산",
+      "cve": null,
+      "checkpoints": []
+    },
+    {
       "id": "NEWS-08F06FED",
       "origin": "KR",
       "source": "구글뉴스(국내보안)",
@@ -10631,23 +10687,6 @@
       "fullKo": "[이슈] '보안 전담국' 뜬다...금감원 \"금융권 해킹, 사고 전 취약점 찾는다\" 오늘경제",
       "fullEn": null,
       "impact": "취약점·제로데이 대응 대상 자산",
-      "cve": null,
-      "checkpoints": []
-    },
-    {
-      "id": "NEWS-9D76B3DD",
-      "origin": "KR",
-      "source": "구글뉴스(국내보안)",
-      "publishedAt": "2026-12-15T00:21:11+00:00",
-      "timeAgo": "2일 전",
-      "category": "개인정보 유출",
-      "severity": "HIGH",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBXY25tY2QzZ04xLTNzRHBBY1RpN2pwMkRqdF8ybFd6d3lTX3hTRWFselAta0g5OUFFSTdYdTVKNmFJR2t3T2s1WUFRei1sZklDNDVEUjdpUk5RaFRSWl9JNmdOTVNmOEFscnZz?oc=5",
-      "title": "법무부, 하위 홈페이지 노린 해킹 공격 당해... 외국인 1.2만명 유출 - 보안뉴스",
-      "summary": "법무부, 하위 홈페이지 노린 해킹 공격 당해... 외국인 1.2만명 유출 보안뉴스",
-      "fullKo": "법무부, 하위 홈페이지 노린 해킹 공격 당해... 외국인 1.2만명 유출 보안뉴스",
-      "fullEn": null,
-      "impact": "개인정보 유출 대응 대상 자산",
       "cve": null,
       "checkpoints": []
     }
