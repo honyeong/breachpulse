@@ -3,9 +3,9 @@
     "version": "4.7",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-17T13:23:54.563958+09:00",
+    "generatedAt": "2026-12-17T13:24:31.161498+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 3.93,
+    "elapsedSeconds": 4.25,
     "counts": {
       "incidentsTotal": 154,
       "incidentsLast24h": 125,
@@ -17,35 +17,47 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 126,
+        "latencyMs": 325,
         "collected": 1850
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 813,
+        "latencyMs": 809,
         "collected": 12
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2739,
+        "latencyMs": 2732,
         "collected": 45
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 1293,
+        "latencyMs": 535,
         "collected": 90
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 132,
+        "latencyMs": 308,
         "collected": 28
       }
     ],
     "syncHistory": [
+      {
+        "id": 23,
+        "startedAt": "2026-12-17T13:24:26.908850+09:00",
+        "finishedAt": "2026-12-17T13:24:31.161498+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 4.25,
+        "incidentsAdded": 0,
+        "newsAdded": 1,
+        "error": null
+      },
       {
         "id": 22,
         "startedAt": "2026-12-17T13:23:50.630367+09:00",
@@ -152,18 +164,6 @@
         "elapsedSeconds": 5.67,
         "incidentsAdded": 0,
         "newsAdded": 4,
-        "error": null
-      },
-      {
-        "id": 13,
-        "startedAt": "2026-12-17T09:38:01.128644+09:00",
-        "finishedAt": "2026-12-17T09:38:08.328836+09:00",
-        "triggerType": "cli",
-        "status": "SUCCESS",
-        "llmProvider": "heuristic",
-        "elapsedSeconds": 7.2,
-        "incidentsAdded": 2,
-        "newsAdded": 20,
         "error": null
       }
     ]
@@ -2577,7 +2577,7 @@
       "dedupKey": "cityofomahaandsurroundin:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-16T17:24:00+00:00",
-      "hoursAgo": 10,
+      "hoursAgo": 11,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -5670,7 +5670,7 @@
       "dedupKey": "mdotinvestigatingaftercyb:2026-12",
       "date": "2026-12-14",
       "publishedAt": "2026-12-13T21:24:00+00:00",
-      "hoursAgo": 78,
+      "hoursAgo": 79,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -5923,7 +5923,9 @@
       "threatActor": "미상",
       "ttps": [
         "T1530",
-        "T1078.004"
+        "T1078.004",
+        "T1190",
+        "T1505.003"
       ],
       "exposedData": [
         "PII"
@@ -5936,7 +5938,8 @@
       "summary": "기아샵 고객 90만명 차량정보 유출... NHN클라우드 해킹 여파 보안뉴스",
       "timeline": [
         "2026-12-12 [보안뉴스] 침해사고 최초 수집",
-        "2026-12-12 SQLite DB 저장 및 자동 분류 (클라우드·권한 오구성)"
+        "2026-12-12 SQLite DB 저장 및 자동 분류 (클라우드·권한 오구성)",
+        "2026-12-11 [머니투데이] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -6101,7 +6104,7 @@
       "dedupKey": "lg전자:2026-12",
       "date": "2026-12-11",
       "publishedAt": "2026-12-11T05:24:03+00:00",
-      "hoursAgo": 142,
+      "hoursAgo": 143,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -7418,7 +7421,7 @@
       "origin": "KR",
       "source": "구글뉴스(국내보안)",
       "publishedAt": "2026-12-17T03:40:20+00:00",
-      "timeAgo": "43분 전",
+      "timeAgo": "44분 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE14OWJraEcyNnRyY25LaUY4eFpacFFhb0lNN2RpbDRNTWdhQXRtNWtPcWw2LVk3TnBobjcxZzNTSWpJYW9fTFA0eDc3TXFVdnNDbkhPYVF1SjhKbWRldFFQei12TlY5YllUT1hpRA?oc=5",
@@ -7894,7 +7897,7 @@
       "origin": "GLOBAL",
       "source": "The Record",
       "publishedAt": "2026-12-16T17:24:00+00:00",
-      "timeAgo": "10시간 전",
+      "timeAgo": "11시간 전",
       "category": "공급망·계정탈취",
       "severity": "HIGH",
       "url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack",
@@ -8744,7 +8747,7 @@
       "origin": "GLOBAL",
       "source": "The Hacker News",
       "publishedAt": "2026-12-16T10:24:02+00:00",
-      "timeAgo": "17시간 전",
+      "timeAgo": "18시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
