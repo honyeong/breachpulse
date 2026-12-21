@@ -3,9 +3,9 @@
     "version": "4.7",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-21T14:37:32.646716+09:00",
+    "generatedAt": "2026-12-21T15:03:50.649153+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 4.22,
+    "elapsedSeconds": 4.05,
     "counts": {
       "incidentsTotal": 250,
       "incidentsLast24h": 170,
@@ -17,35 +17,47 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 362,
+        "latencyMs": 309,
         "collected": 1861
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 833,
+        "latencyMs": 851,
         "collected": 12
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 2714,
+        "latencyMs": 2449,
         "collected": 45
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 829,
+        "latencyMs": 501,
         "collected": 90
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 185,
+        "latencyMs": 290,
         "collected": 52
       }
     ],
     "syncHistory": [
+      {
+        "id": 54,
+        "startedAt": "2026-12-21T15:03:46.595999+09:00",
+        "finishedAt": "2026-12-21T15:03:50.649153+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 4.05,
+        "incidentsAdded": 0,
+        "newsAdded": 0,
+        "error": null
+      },
       {
         "id": 53,
         "startedAt": "2026-12-21T14:37:28.424506+09:00",
@@ -152,18 +164,6 @@
         "elapsedSeconds": 3.94,
         "incidentsAdded": 3,
         "newsAdded": 2,
-        "error": null
-      },
-      {
-        "id": 44,
-        "startedAt": "2026-12-20T04:22:23.026673+09:00",
-        "finishedAt": "2026-12-20T04:22:26.768242+09:00",
-        "triggerType": "cli",
-        "status": "SUCCESS",
-        "llmProvider": "heuristic",
-        "elapsedSeconds": 3.74,
-        "incidentsAdded": 2,
-        "newsAdded": 1,
         "error": null
       }
     ]
@@ -440,7 +440,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. regional hospital system · United States | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -480,7 +481,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. regional hospital system · United States | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -520,7 +522,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. regional health system · United States | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -560,7 +563,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. university hospital system · Argentina | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -600,7 +604,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. statutory health insurer · Germany | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -640,7 +645,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. insurance company · Belgium | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -680,7 +686,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. hospital · Brazil | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -720,7 +727,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. public hospital · South Africa | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -760,7 +768,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. military hospital · Vietnam | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -800,7 +809,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. motor club and insurance · United States | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -840,7 +850,8 @@
       "summary": "N0n 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. health insurance · United States | [PENDING EXPOSURE]",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -880,7 +891,8 @@
       "summary": "Spirals 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. Vision Infonet Inc. is an Illinois-based provider of cutting-edge technologies and services for the healthcare industry. Our medical transcription, medical coding, medical billing,",
       "timeline": [
         "2026-12-21 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-21 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-21 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -1738,7 +1750,7 @@
       "dedupKey": "보안점검용이었는데ai도구아르텍스전:2026-12",
       "date": "2026-12-21",
       "publishedAt": "2026-12-20T16:43:19+00:00",
-      "hoursAgo": 12,
+      "hoursAgo": 13,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -1897,7 +1909,7 @@
       "dedupKey": "일본돈키호테그룹전자결제서비스:2026-12",
       "date": "2026-12-20",
       "publishedAt": "2026-12-20T13:57:04+00:00",
-      "hoursAgo": 15,
+      "hoursAgo": 16,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -2178,7 +2190,7 @@
       "dedupKey": "웅진씽크빅:2026-12",
       "date": "2026-12-20",
       "publishedAt": "2026-12-20T12:56:57+00:00",
-      "hoursAgo": 16,
+      "hoursAgo": 17,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -2219,7 +2231,7 @@
       "dedupKey": "한국경제신문영문플랫폼kedglobal:2026-12",
       "date": "2026-12-20",
       "publishedAt": "2026-12-20T12:51:07+00:00",
-      "hoursAgo": 16,
+      "hoursAgo": 17,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -2752,7 +2764,7 @@
       "dedupKey": "웹젠뮤모나크운영관리:2026-12",
       "date": "2026-12-20",
       "publishedAt": "2026-12-19T21:55:12+00:00",
-      "hoursAgo": 31,
+      "hoursAgo": 32,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -3320,7 +3332,7 @@
       "dedupKey": "서울대텝스:2026-12",
       "date": "2026-12-19",
       "publishedAt": "2026-12-19T07:52:00+00:00",
-      "hoursAgo": 45,
+      "hoursAgo": 46,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -3648,7 +3660,7 @@
       "dedupKey": "attsettlesfor90million:2026-12",
       "date": "2026-12-19",
       "publishedAt": "2026-12-19T01:56:08+00:00",
-      "hoursAgo": 51,
+      "hoursAgo": 52,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -3687,7 +3699,7 @@
       "dedupKey": "사랑:2026-12",
       "date": "2026-12-19",
       "publishedAt": "2026-12-18T21:55:24+00:00",
-      "hoursAgo": 55,
+      "hoursAgo": 56,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -4210,7 +4222,7 @@
       "dedupKey": "october2026healthcare:2026-12",
       "date": "2026-12-19",
       "publishedAt": "2026-12-18T15:55:14+00:00",
-      "hoursAgo": 61,
+      "hoursAgo": 62,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -4366,7 +4378,7 @@
       "dedupKey": "학원관리플랫폼에듀클릭:2026-12",
       "date": "2026-12-19",
       "publishedAt": "2026-12-18T15:00:57+00:00",
-      "hoursAgo": 62,
+      "hoursAgo": 63,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -4405,7 +4417,7 @@
       "dedupKey": "cttoreceive1mfrom59matt:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-18T14:57:23+00:00",
-      "hoursAgo": 62,
+      "hoursAgo": 63,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -4444,7 +4456,7 @@
       "dedupKey": "행사장비렌탈플랫폼한칸:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-18T14:54:59+00:00",
-      "hoursAgo": 62,
+      "hoursAgo": 63,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -4484,7 +4496,7 @@
       "dedupKey": "골프존카운티골프존클라우드잇따라:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-18T14:43:51+00:00",
-      "hoursAgo": 62,
+      "hoursAgo": 63,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -5130,7 +5142,7 @@
       "dedupKey": "정부ai:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-18T11:56:45+00:00",
-      "hoursAgo": 65,
+      "hoursAgo": 66,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -5288,7 +5300,7 @@
       "dedupKey": "콘텐츠플랫폼라이키믹스패널:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-18T08:43:54+00:00",
-      "hoursAgo": 68,
+      "hoursAgo": 69,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -6005,7 +6017,7 @@
       "dedupKey": "nevadahealthlink:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-18T01:56:00+00:00",
-      "hoursAgo": 75,
+      "hoursAgo": 76,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -6284,7 +6296,7 @@
       "dedupKey": "statedepartmenttakessyste:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-18T00:01:00+00:00",
-      "hoursAgo": 77,
+      "hoursAgo": 78,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -6323,7 +6335,7 @@
       "dedupKey": "랜섬웨어보다무서운데이터파괴공격이스라:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-17T23:56:37+00:00",
-      "hoursAgo": 77,
+      "hoursAgo": 78,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -6362,7 +6374,7 @@
       "dedupKey": "미국대형보험사잇따라:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-17T23:50:20+00:00",
-      "hoursAgo": 77,
+      "hoursAgo": 78,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -6401,7 +6413,7 @@
       "dedupKey": "스위스명품시계브랜드오메가미국법인:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-17T23:41:15+00:00",
-      "hoursAgo": 77,
+      "hoursAgo": 78,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -6519,7 +6531,7 @@
       "dedupKey": "금융지주은행:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-17T22:40:03+00:00",
-      "hoursAgo": 78,
+      "hoursAgo": 79,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -7086,7 +7098,7 @@
       "dedupKey": "zones:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-17T19:39:59+00:00",
-      "hoursAgo": 81,
+      "hoursAgo": 82,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -7164,7 +7176,7 @@
       "dedupKey": "canadasalbertaprovince:2026-12",
       "date": "2026-12-18",
       "publishedAt": "2026-12-17T17:45:00+00:00",
-      "hoursAgo": 83,
+      "hoursAgo": 84,
       "scope": "GLOBAL",
       "country": "캐나다",
       "isoNum": "124",
@@ -7764,7 +7776,7 @@
       "dedupKey": "fieldsinsuranceagency:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T14:46:45+00:00",
-      "hoursAgo": 86,
+      "hoursAgo": 87,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -7803,7 +7815,7 @@
       "dedupKey": "redisdevelopmentsystems:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T14:41:17+00:00",
-      "hoursAgo": 86,
+      "hoursAgo": 87,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -7922,7 +7934,7 @@
       "dedupKey": "sk쉴더스올해국내:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T12:40:20+00:00",
-      "hoursAgo": 88,
+      "hoursAgo": 89,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -8001,7 +8013,7 @@
       "dedupKey": "나이스정보통신:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T11:59:20+00:00",
-      "hoursAgo": 89,
+      "hoursAgo": 90,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -8209,7 +8221,7 @@
       "dedupKey": "광안이앤씨:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T10:54:59+00:00",
-      "hoursAgo": 90,
+      "hoursAgo": 91,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -8249,7 +8261,7 @@
       "dedupKey": "abbott:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T10:54:33+00:00",
-      "hoursAgo": 90,
+      "hoursAgo": 91,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -8290,7 +8302,7 @@
       "dedupKey": "vmwaretools인증우회취약점:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T09:47:37+00:00",
-      "hoursAgo": 91,
+      "hoursAgo": 92,
       "scope": "GLOBAL",
       "country": "미국",
       "isoNum": "840",
@@ -8408,7 +8420,7 @@
       "dedupKey": "현대해상화재보험:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T07:49:08+00:00",
-      "hoursAgo": 93,
+      "hoursAgo": 94,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -8568,7 +8580,7 @@
       "dedupKey": "우리은행sc제일은행:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T04:48:00+00:00",
-      "hoursAgo": 96,
+      "hoursAgo": 97,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -9791,7 +9803,7 @@
       "dedupKey": "switzerland:2026-12",
       "date": "2026-12-17",
       "publishedAt": "2026-12-17T00:00:00+00:00",
-      "hoursAgo": 101,
+      "hoursAgo": 102,
       "scope": "GLOBAL",
       "country": "스위스",
       "isoNum": "756",
@@ -12026,7 +12038,7 @@
       "origin": "GLOBAL",
       "source": "BleepingComputer",
       "publishedAt": "2026-12-21T03:53:54+00:00",
-      "timeAgo": "1시간 전",
+      "timeAgo": "2시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
@@ -12060,7 +12072,7 @@
       "origin": "KR",
       "source": "연합뉴스",
       "publishedAt": "2026-12-20T16:43:19+00:00",
-      "timeAgo": "12시간 전",
+      "timeAgo": "13시간 전",
       "category": "공급망·계정탈취",
       "severity": "HIGH",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5uTlUtenM1ajlqamFlbGJOTXg3c1NwbzlxNDNKblhNVklxYmVjbGdUb2tuWmZKbHNXWnlGU1V0MWxDTjU5M1Y2Rm5CWTJqRms4ZWZWdjg5YXVCS0nSAWBBVV95cUxNVWJKRTdKdUNscEJJMWoxRElVejZvRWtOV1FmcU9Ea2hFYU1DQzlrOWo3aE0tcWc4OGJzakdDeTFYVDJKWFVheTFLZko2Zk1vTXRnMmpDbVRTWGdMcExWa3U?oc=5",
@@ -12077,7 +12089,7 @@
       "origin": "GLOBAL",
       "source": "The Record",
       "publishedAt": "2026-12-20T16:43:00+00:00",
-      "timeAgo": "12시간 전",
+      "timeAgo": "13시간 전",
       "category": "공급망·계정탈취",
       "severity": "HIGH",
       "url": "https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump",
@@ -12145,7 +12157,7 @@
       "origin": "KR",
       "source": "데일리시큐",
       "publishedAt": "2026-12-20T14:54:20+00:00",
-      "timeAgo": "14시간 전",
+      "timeAgo": "15시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210384",
@@ -12162,7 +12174,7 @@
       "origin": "KR",
       "source": "데일리시큐",
       "publishedAt": "2026-12-20T14:40:07+00:00",
-      "timeAgo": "14시간 전",
+      "timeAgo": "15시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210383",
@@ -12230,7 +12242,7 @@
       "origin": "KR",
       "source": "데일리시큐",
       "publishedAt": "2026-12-20T13:57:04+00:00",
-      "timeAgo": "15시간 전",
+      "timeAgo": "16시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210379",
@@ -12247,7 +12259,7 @@
       "origin": "KR",
       "source": "보안뉴스",
       "publishedAt": "2026-12-20T13:46:00+00:00",
-      "timeAgo": "15시간 전",
+      "timeAgo": "16시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5vU1RKUFBNeGltc1g0SnpCRU1ZbHBXeG5OeXRyWkhZTDFoS3htMl9XQ1R0cGtrYnFIMHp4V0RZSEhoeHI4Vk1QcWZaWUNnMFlvVW9oejBKRFVRSjRZRWNxWlhzYVVGSzd0czhN?oc=5",
@@ -12332,7 +12344,7 @@
       "origin": "KR",
       "source": "데일리시큐",
       "publishedAt": "2026-12-20T12:56:57+00:00",
-      "timeAgo": "16시간 전",
+      "timeAgo": "17시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210374",
@@ -12349,7 +12361,7 @@
       "origin": "KR",
       "source": "데일리시큐",
       "publishedAt": "2026-12-20T12:51:07+00:00",
-      "timeAgo": "16시간 전",
+      "timeAgo": "17시간 전",
       "category": "개인정보 유출",
       "severity": "HIGH",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210373",
@@ -12366,7 +12378,7 @@
       "origin": "GLOBAL",
       "source": "SecurityWeek",
       "publishedAt": "2026-12-20T11:00:00+00:00",
-      "timeAgo": "18시간 전",
+      "timeAgo": "19시간 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
@@ -14049,7 +14061,7 @@
       "origin": "GLOBAL",
       "source": "The Hacker News",
       "publishedAt": "2026-12-18T06:00:54+00:00",
-      "timeAgo": "2일 전",
+      "timeAgo": "3일 전",
       "category": "취약점·제로데이",
       "severity": "HIGH",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
