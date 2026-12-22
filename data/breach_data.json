@@ -3,9 +3,9 @@
     "version": "4.7",
     "storage": "sqlite",
     "dbPath": "data/breach_pulse.db",
-    "generatedAt": "2026-12-22T10:15:04.012676+09:00",
+    "generatedAt": "2026-12-22T10:15:41.375939+09:00",
     "llmProvider": "heuristic",
-    "elapsedSeconds": 4.62,
+    "elapsedSeconds": 4.14,
     "counts": {
       "incidentsTotal": 250,
       "incidentsLast24h": 169,
@@ -17,35 +17,47 @@
       {
         "name": "CISA KEV",
         "status": "ONLINE",
-        "latencyMs": 346,
+        "latencyMs": 142,
         "collected": 1861
       },
       {
         "name": "Ransomware.live",
         "status": "ONLINE",
-        "latencyMs": 648,
+        "latencyMs": 692,
         "collected": 12
       },
       {
         "name": "국내 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 3221,
+        "latencyMs": 2898,
         "collected": 45
       },
       {
         "name": "해외 보안 RSS",
         "status": "ONLINE",
-        "latencyMs": 1238,
-        "collected": 90
+        "latencyMs": 539,
+        "collected": 75
       },
       {
         "name": "FIRST EPSS",
         "status": "ONLINE",
-        "latencyMs": 296,
+        "latencyMs": 329,
         "collected": 52
       }
     ],
     "syncHistory": [
+      {
+        "id": 58,
+        "startedAt": "2026-12-22T10:15:37.238497+09:00",
+        "finishedAt": "2026-12-22T10:15:41.375939+09:00",
+        "triggerType": "cli",
+        "status": "SUCCESS",
+        "llmProvider": "heuristic",
+        "elapsedSeconds": 4.14,
+        "incidentsAdded": 0,
+        "newsAdded": 0,
+        "error": null
+      },
       {
         "id": 57,
         "startedAt": "2026-12-22T10:14:59.392074+09:00",
@@ -152,18 +164,6 @@
         "elapsedSeconds": 3.26,
         "incidentsAdded": 5,
         "newsAdded": 6,
-        "error": null
-      },
-      {
-        "id": 48,
-        "startedAt": "2026-12-20T22:10:42.258910+09:00",
-        "finishedAt": "2026-12-20T22:10:45.678768+09:00",
-        "triggerType": "cli",
-        "status": "SUCCESS",
-        "llmProvider": "heuristic",
-        "elapsedSeconds": 3.42,
-        "incidentsAdded": 4,
-        "newsAdded": 4,
         "error": null
       }
     ]
@@ -480,7 +480,8 @@
       "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. 14,861 files expose students and staff far beyond ordinary course administration. Student identifiers, contact details, dates of birth and enrolment records sit alongside individua",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -520,7 +521,8 @@
       "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. 7,587 files expose Tonkin’s client economics and relationship strategy. Revenue forecasts identify projects, clients, responsible leaders, direct-labour and subconsultant costs, bi",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -560,7 +562,8 @@
       "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. 16,953 files expose the candidates and clients behind Barton’s executive-search business. Search records name candidates, career histories, compensation, availability and interview",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -600,7 +603,8 @@
       "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. 9,441 files expose clients’ tax and financial affairs. Tax returns contain personal identity and income information, while client rosters link family and business structures to tax",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -640,7 +644,8 @@
       "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. 13,312 files expose Securex’s customer relationships and the way it delivers payroll services. A customer register links businesses and sole traders to VAT identifiers, contract pe",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -680,7 +685,8 @@
       "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. 14,542 files expose the clinical and administrative machinery behind Sanatorium Kilchberg: suicide observation, restraint and custody procedures, medication consent, release of pat",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -720,7 +726,8 @@
       "summary": "2027 Dataleaks 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. 3,932 files expose the financial machinery behind PoloWorks and its clients. Payment logs link insurers, suppliers, invoices, policy references, values, approvers and clearing reco",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -760,7 +767,8 @@
       "summary": "rhysida 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. ClaimLion Law 3,897,652 files 2.9 TB70,117 clients (name, address, date of birth, phone, e-mail, creditor, status).36,917 e-mail addresses, 117,218 phone numbers, 64,525 postal cod",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -800,7 +808,8 @@
       "summary": "Aoqin 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. AHCCINC specializes in integrated logistics systems, providing advanced technology solutions across various industries including transportation, retail, government, manufacturing, ",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -840,7 +849,8 @@
       "summary": "Aoqin 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. Spring Run Golf Club is a vibrant bundled golf community providing superior value to its members. Desirably located close to all that Southwest Florida has to offer, we provide out",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -880,7 +890,8 @@
       "summary": "interlock 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. Stillman Law Office specializes in debt collection services, providing legal assistance to clients Despite a good reputation prior to this incident, they decided to cut corners on ",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -920,7 +931,8 @@
       "summary": "Dark Project 랜섬웨어 유출 사이트에 게시된 피해 기업입니다. About Dagmar Wensink Physio & Training Dagmar Wensink offers a wide range of professional therapeutic services specifically designed to achieve these goals—to improve and maintain ",
       "timeline": [
         "2026-12-22 [Ransomware.live] 침해사고 최초 수집",
-        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)"
+        "2026-12-22 SQLite DB 저장 및 자동 분류 (랜섬웨어·다중갈취)",
+        "2026-12-22 [Ransomware.live] 후속 정보 병합"
       ],
       "actions": []
     },
@@ -5811,7 +5823,7 @@
       "dedupKey": "경희대포털인포21:2026-12",
       "date": "2026-12-19",
       "publishedAt": "2026-12-18T21:15:37+00:00",
-      "hoursAgo": 75,
+      "hoursAgo": 76,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
@@ -6093,7 +6105,7 @@
       "dedupKey": "콘텐츠관리시스템:2026-12",
       "date": "2026-12-19",
       "publishedAt": "2026-12-18T17:15:33+00:00",
-      "hoursAgo": 79,
+      "hoursAgo": 80,
       "scope": "KR",
       "country": "대한민국",
       "isoNum": "410",
